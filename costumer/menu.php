@@ -31,12 +31,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
 
     <!-- Bootstrap framework and page scripts -->
-    <script src="bootstrap/bootstrap.min.js"></script>
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="/../assets/styles/bootstrap-custom-prefixed.css">
+    <script src="../assets/bootstrap/bootstrap.min.js"></script>
+    <script src="../assets/js/script.js" defer></script>
+    <link rel="stylesheet" href="../assets/styles/bootstrap-custom-prefixed.css">
 
     <!-- Shared site styles -->
-    <link rel="stylesheet" href="/../assets/styles/style.css">
+    <link rel="stylesheet" href="../assets/styles/style.css">
 
    
 </head>
@@ -48,7 +48,7 @@
             <div class="container">
                 <!-- Brand logo and name -->
                 <a class="navbar-brand text-dark fw-bold me-xl-5" href="home.html">
-                    <img src="image/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
+                    <img src="../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
 
                 <!-- Compact search shown beside the brand on mobile. -->
                 <form class="search-bar mobile-header-search d-lg-none" role="search">
@@ -71,7 +71,7 @@
                     <!-- Offcanvas header with brand, mobile search, and close control -->
                     <div class="offcanvas-header border-bottom mx-3 p-0">
                         <a class="navbar-brand fs-3 text-dark fw-bold" href="home.html">
-                        <img src="image/icon.jpg" alt="Logo" width="50" height="50" 
+                        <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50" 
                         class="d-inline-block align-text-center">Pastil sa Daet</a>
 
                         <!-- Mobile search -->
@@ -102,7 +102,7 @@
                                 <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="home.html">Home</a>
                             </li>
                             <li class="nav-item ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey" aria-current="page" href="menu.html">Menu &amp; Order</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey" aria-current="page" href="menu.php">Menu &amp; Order</a>
                             </li>
                             <li class="nav-item  ">
                                 <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="about.html">About us</a>
@@ -128,7 +128,7 @@
 
                         <!-- Mobile-only service note -->
                         <div class="d-lg-none d-flex flex-column justify-content-center align-items-center mt-auto">
-                            <img src="image/redpill.png" alt="redpill" width="35" height="7">
+                            <img src="../assets/images/redpill.png" alt="redpill" width="35" height="7">
                             <p class="my-2 text-grey">Serving Daet since 2023.</p>
                         </div>
                     </div>
@@ -180,7 +180,7 @@
                             <?php foreach ($products as $product): ?>
                                 <div class="menu-item col-12 col-md-6" data-category="<?= htmlspecialchars($product['category']) ?>">
                                     <article class="card occupied h-100">
-                                        <img class="card-img-top rounded-3 menu" src="image/photoplaceholder.png" alt="Pastil meal">
+                                        <img class="card-img-top rounded-3 menu" src="../assets/images/photoplaceholder.png" alt="Pastil meal">
                                         <div class="card-body p-0 pt-2">
                                             <?php if ($product['is_best_seller'] === 1): ?>
                                                 <span class="badge bg-secondary text-dark rounded py-1">● Best Seller</span>
@@ -268,7 +268,7 @@
                 <!-- Footer brand and service note -->
                 <div class="col-lg-9">
                     <h5 class="text-white">
-                        <img src="image/icon.jpg" alt="Icon" height="40" width="40" class="rounded-circle">
+                        <img src="../assets/images/icon.jpg" alt="Icon" height="40" width="40" class="rounded-circle">
                         Pastil sa Daet
                     </h5>
                     <p class="text-grey">Serving students in Daet since 2023.</p>
@@ -280,7 +280,7 @@
                             <ul class="col-6">
                                 <li><p class="text-primary m-0 fw-bold">Explore</p></li>
                                 <li><a href="home.html" class="footer-link text-grey">Home</a></li>
-                                <li><a href="menu.html" class="footer-link text-grey">Menu & Order</a></li>
+                                <li><a href="menu.php" class="footer-link text-grey">Menu & Order</a></li>
                                 <li><a href="about.html" class="footer-link text-grey">About us</a></li>
                                 <li><a href="contact.html" class="footer-link text-grey">News & Promos</a></li>
                             </ul>
