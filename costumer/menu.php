@@ -193,7 +193,7 @@
                                             <p class="card-text text-grey"><?= htmlspecialchars($product['description']) ?></p>
                                         </div>
                                         <div class="pricerow d-flex justify-content-between align-items-center px-3 my-2">
-                                            <p class="fw-bold m-0">₱29</p>
+                                            <p class="fw-bold m-0">₱<?= number_format((float)$product['price'], 2) ?></p>
                                             <button id="addBtn"type="button" class="greenbutton add btn fw-bold px-3 py-2 rounded-5">Add</button>
                                         </div>
                                     </article>

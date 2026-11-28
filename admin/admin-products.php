@@ -20,6 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
     $price    = (float)($_POST['price'] ?? 0);
     $desc     = trim($_POST['description'] ?? '');
     $avail    = isset($_POST['is_available']) ? 1 : 0;
+    $label    = $_POST['label'] ?? '';
+    $best     = $label === 'best_seller' ? 1 : 0;
+    $promo    = $label === 'daily_promo' ? 1 : 0;
 
     if ($name && $cat_id && $price > 0) {
         $image = '';
@@ -36,9 +39,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
             }
         }
 
-        $stmt = $pdo->prepare('INSERT INTO products (category_id, name, description, price, image, is_available)
-                                VALUES (?, ?, ?, ?, ?, ?)');
-        $stmt->execute([$cat_id, $name, $desc, $price, $image, $avail]);
+        $stmt = $pdo->prepare('INSERT INTO products (category_id, name, description, price, image, is_available, is_best_seller, is_daily_promo)
+                                VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute([$cat_id, $name, $desc, $price, $image, $avail, $best, $promo]);
         $success_msg = 'Product "' . htmlspecialchars($name) . '" added successfully!';
     } else {
         $error_msg = 'Please fill in all required fields (name, category, price).';
@@ -66,36 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     exit;
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_edit'])) {
-    $eid   = (int)$_POST['edit_id'];
-    $ename = trim($_POST['edit_name'] ?? '');
-    $ecat  = (int)($_POST['edit_category'] ?? 0);
-    $epx   = (float)($_POST['edit_price'] ?? 0);
-    $edesc = trim($_POST['edit_description'] ?? '');
-    $eavl  = isset($_POST['edit_available']) ? 1 : 0;
-
-    if ($ename && $ecat && $epx > 0) {
-        $image_sql = '';
-        $params    = [$ename, $ecat, $edesc, $epx, $eavl, $eid];
-        if (!empty($_FILES['edit_photo']['name']) && $_FILES['edit_photo']['error'] === UPLOAD_ERR_OK) {
-            $ext     = strtolower(pathinfo($_FILES['edit_photo']['name'], PATHINFO_EXTENSION));
-            $allowed = ['jpg','jpeg','png','webp'];
-            if (in_array($ext, $allowed)) {
-                $dir = __DIR__ . '/../assets/images/products/';
-                if (!is_dir($dir)) mkdir($dir, 0755, true);
-                $fname = 'prod_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
-                if (move_uploaded_file($_FILES['edit_photo']['tmp_name'], $dir . $fname)) {
-                    $image_sql = ', image = ?';
-                    array_splice($params, 5, 0, ['../assets/images/products/' . $fname]);
-                }
-            }
-        }
-        $pdo->prepare("UPDATE products SET name=?, category_id=?, description=?, price=?, is_available=?{$image_sql} WHERE id=?")
-            ->execute($params);
-        $success_msg = 'Product updated.';
-    } else {
-        $error_msg = 'Please fill in all required fields.';
-    }
+if (isset($_GET['updated'])) {
+    $success_msg = 'Product updated.';
 }
 
 $products = $pdo->query("
@@ -205,18 +180,8 @@ $products = $pdo->query("
                                 </form>
                             </td>
                             <td>
-                                <button class="btn-table-action"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#editModal"
-                                        data-id="<?= (int)$prod['id'] ?>"
-                                        data-name="<?= htmlspecialchars($prod['name'], ENT_QUOTES) ?>"
-                                        data-category="<?= (int)$prod['category_id'] ?>"
-                                        data-price="<?= number_format((float)$prod['price'], 2, '.', '') ?>"
-                                        data-desc="<?= htmlspecialchars($prod['description'] ?? '', ENT_QUOTES) ?>"
-                                        data-avail="<?= (int)$prod['is_available'] ?>"
-                                        data-img="<?= htmlspecialchars($prod['image'] ?? '', ENT_QUOTES) ?>">
-                                    Edit
-                                </button>
+                                <a class="btn-table-action text-decoration-none"
+                                   href="admin-edit-product.php?id=<?= (int)$prod['id'] ?>">Edit</a>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -270,6 +235,14 @@ $products = $pdo->query("
                                    placeholder="0.00" min="0" required>
                         </div>
                         <div class="col-12">
+                            <label class="form-label fw-semibold label-sm" for="addLabel">Menu label</label>
+                            <select name="label" id="addLabel" class="form-select">
+                                <option value="">None</option>
+                                <option value="best_seller">Best seller</option>
+                                <option value="daily_promo">Daily promo</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
                             <label class="form-label fw-semibold label-sm">Description</label>
                             <textarea name="description" class="form-control" rows="3"
                                       placeholder="Our signature dish and best seller."></textarea>
@@ -297,99 +270,8 @@ $products = $pdo->query("
     </div>
 </div>
 
-<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content rounded-4 border-0 modal-soft">
-            <form method="POST" enctype="multipart/form-data">
-                <input type="hidden" name="edit_id" id="editId">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title panel-title">Edit product</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-5">
-                            <label class="form-label fw-semibold label-sm">Product photo</label>
-                            <div class="position-relative">
-                                <img id="editCurrentImg" src="" alt=""
-                                     class="photo-current"
-                                     onerror="this.src='../assets/images/logo.png'">
-                                <label class="btn-table-action mt-2 d-inline-block">
-                                    <input type="file" name="edit_photo" accept=".jpg,.jpeg,.png,.webp"
-                                           class="visually-hidden"
-                                           onchange="previewPhoto(this,'editPreview','')">
-                                    Replace photo
-                                </label>
-                                <img id="editPreview" src="" alt="" class="photo-preview-edit d-none">
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-7">
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold label-sm">Product name *</label>
-                                <input type="text" name="edit_name" id="editName" class="form-control" required>
-                            </div>
-                            <div class="row g-2 mb-3">
-                                <div class="col-7">
-                                    <label class="form-label fw-semibold label-sm">Category *</label>
-                                    <select name="edit_category" id="editCategory" class="form-select" required>
-                                        <?php foreach ($categories as $cat): ?>
-                                        <option value="<?= (int)$cat['id'] ?>"><?= htmlspecialchars($cat['name']) ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                                <div class="col-5">
-                                    <label class="form-label fw-semibold label-sm">Price (&#8369;) *</label>
-                                    <input type="number" step="0.50" name="edit_price" id="editPrice"
-                                           class="form-control" placeholder="0.00" min="0" required>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold label-sm">Description</label>
-                                <textarea name="edit_description" id="editDescription" class="form-control" rows="3"
-                                          placeholder="Our signature dish and best seller."></textarea>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 mb-3 setting-box">
-                                <div class="fw-semibold label-sm">Available for ordering</div>
-                                <label class="switch">
-                                    <input type="checkbox" name="edit_available" id="editAvailable">
-                                    <span class="slider"></span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer border-0 pt-0 gap-2 flex-wrap">
-                    <button type="button" class="btn-outline-pill btn-pill-sm is-danger"
-                            onclick="confirmDeleteProduct(document.getElementById('editId').value)">
-                        Delete product
-                    </button>
-                    <button type="button" class="btn-outline-pill btn-pill-sm ms-auto" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" name="save_edit" class="btn-brand-red btn-gradient-red">Save changes</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<form method="POST" id="deleteProductForm" class="d-none">
-    <input type="hidden" name="delete_id" id="deleteProductId">
-</form>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-document.getElementById('editModal').addEventListener('show.bs.modal', function(e) {
-    const btn = e.relatedTarget;
-    document.getElementById('editId').value          = btn.dataset.id;
-    document.getElementById('editName').value        = btn.dataset.name;
-    document.getElementById('editCategory').value    = btn.dataset.category;
-    document.getElementById('editPrice').value       = btn.dataset.price;
-    document.getElementById('editDescription').value = btn.dataset.desc;
-    document.getElementById('editAvailable').checked = btn.dataset.avail === '1';
-    const img = document.getElementById('editCurrentImg');
-    img.src = btn.dataset.img || '../assets/images/logo.png';
-    document.getElementById('editPreview').classList.add('d-none');
-});
-
 function previewPhoto(input, previewId, dropBoxId) {
     const file = input.files[0];
     if (!file) return;
@@ -403,13 +285,6 @@ function previewPhoto(input, previewId, dropBoxId) {
         }
     };
     reader.readAsDataURL(file);
-}
-
-function confirmDeleteProduct(id) {
-    if (confirm('Delete this product? This cannot be undone.')) {
-        document.getElementById('deleteProductId').value = id;
-        document.getElementById('deleteProductForm').submit();
-    }
 }
 
 document.getElementById('productSearch')?.addEventListener('input', function() {

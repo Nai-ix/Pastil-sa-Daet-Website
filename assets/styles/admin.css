@@ -1384,3 +1384,8 @@ input:checked + .slider::before {
 @media (min-width: 576px) {
   .mobile-searchbar { display: none !important; }
 }
+/* Edit product page */
+.edit-card { max-width: 1100px; }
+.edit-card .photo-current { display: block; height: 220px; border: 2px dashed var(--border); }
+.edit-card .form-control,
+.edit-card .form-select { border-color: var(--search-border); }
