@@ -180,11 +180,10 @@
                             <?php foreach ($products as $product): ?>
                                 <div class="menu-item col-12 col-md-6" data-category="<?= htmlspecialchars($product['category']) ?>">
                                     <article class="card occupied h-100">
-                                        <img class="card-img-top rounded-3 menu" src="../assets/images/photoplaceholder.png" alt="Pastil meal">
+                                        <img class="card-img-top rounded-3 menu" src="<?= htmlspecialchars($product['image'])?>" alt="Pastil meal">
                                         <div class="card-body p-0 pt-2">
                                             <?php if ($product['is_best_seller'] === 1): ?>
                                                 <span class="badge bg-secondary text-dark rounded py-1">● Best Seller</span>
-
                                             <?php elseif ($product['is_daily_promo'] === 1): ?>
                                                 <span class="badge bg-warning text-white rounded py-1 px-2 mb-2">■ Daily promo</span>
                                             <?php endif; ?>
