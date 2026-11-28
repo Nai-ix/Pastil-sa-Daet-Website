@@ -1389,3 +1389,127 @@ input:checked + .slider::before {
 .edit-card .photo-current { display: block; height: 220px; border: 2px dashed var(--border); }
 .edit-card .form-control,
 .edit-card .form-select { border-color: var(--search-border); }
+
+/* ═════════ Match the admin design (kept last so it overrides earlier rules) ═════════ */
+:root {
+  --sidebar-bg: #111827;
+  --sidebar-width: 260px;
+  --lime: #A3E635;
+  --lime-soft: #ECFCCB;
+  --red: #B91C1C;
+  --text: #111827;
+  --text-muted: #4B5563;
+  --search-border: #6B7280;
+  --radius-card: 12px;
+}
+
+/* Sidebar */
+.admin-sidebar { padding: 24px 20px; }
+.sidebar-brand img { width: 50px; height: 50px; border-radius: 50%; background: #fff; }
+.admin-badge-pill { text-transform: none; letter-spacing: 0 !important; }
+.sidebar-nav-link { min-height: 46px; font-size: 1.05rem !important; border-radius: 8px !important; }
+.sidebar-nav-link.active { box-shadow: none !important; }
+.sidebar-nav-link .nav-icon { margin-right: 4px; }
+.nav-counter { min-width: 22px; text-align: center; }
+.sidebar-nav-link.active .nav-counter { background: #111827 !important; }
+.user-avatar-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #111827; box-shadow: none; }
+
+/* Top bar and page spacing */
+.admin-topbar { min-height: 107px; padding: 20px 40px; box-shadow: none; }
+.admin-page-title { font-size: 1.85rem; }
+.admin-page-subtitle { font-size: 1rem; margin-top: 4px; }
+.admin-topbar .admin-search-input { width: 280px; height: 40px; background: #fff; }
+@media (min-width: 1200px) { .admin-main > main { padding: 32px 40px !important; } }
+@media (max-width: 767.98px) {
+  .admin-topbar { min-height: 72px; padding: 12px 16px; }
+  .admin-topbar .admin-search-input { width: 180px; }
+}
+
+/* Cards */
+.admin-card, .stat-card, .visitors-card, .admin-card-message { box-shadow: none; padding: 20px; }
+.admin-card:hover, .stat-card:hover, .visitors-card:hover, .admin-card-message:hover { box-shadow: none; transform: none; }
+.stat-label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .95rem; }
+.stat-value { margin-top: 8px; }
+.stat-sub { font-size: .92rem; }
+.visitors-card, .admin-card-message { max-width: none; min-height: 0; }
+.visitors-card .card-head h3 { font-size: 1.25rem; font-weight: 700; }
+.visitors-card .chart { height: 120px; }
+.visitors-card .bar { border-width: 1px; border-radius: 4px; }
+
+/* Tables */
+.table-responsive:has(> .admin-table) { border: 1px solid var(--border); border-radius: 8px; }
+.admin-table th { background: #F9FAFB; text-transform: none; letter-spacing: 0; font-size: .85rem; padding: 12px 16px; }
+.admin-table td { padding: 14px 16px; font-size: .98rem; border-bottom: 1px solid var(--border); }
+.thumb-cell { border: 1px dashed #4D7C0F; background: var(--lime-soft); border-radius: 8px; }
+
+/* Status badges */
+.badge-status { padding: 5px 12px; border: 0; font-size: .82rem; }
+.badge-status::before { content: none; }
+.status-new { background: var(--lime-soft); color: #111827; }
+.status-lime, .status-preparing { background: var(--lime); color: #111827; }
+.status-ready { background: #111827; color: #fff; }
+.status-completed { background: #E5E7EB; color: #111827; }
+.status-cancelled { background: #B91C1C; color: #fff; }
+
+/* Buttons */
+.btn-table-action, .export {
+  min-height: 36px; padding: 6px 18px; font-size: .88rem; font-weight: 700;
+  border: 1.5px solid #8B8D93; border-radius: 999px;
+  background: linear-gradient(#FDFEF9, #EEF3E2); cursor: pointer; white-space: nowrap;
+}
+.btn-table-action.is-lime, .btn-gradient-lime { background: linear-gradient(#DCF9A4, #A3E635); }
+.btn-table-action.is-lime { border-color: transparent; }
+.btn-outline-pill { border-width: 1.5px; text-decoration: none; }
+.btn-pill-sm { min-height: 36px; padding: 0 16px; font-size: .88rem; }
+.panel-link { font-size: .95rem; }
+
+/* Filter pills */
+.filter-pill { border-color: transparent; background: transparent; box-shadow: none; }
+.filter-pill.active, .filter-pill.active:hover { background: linear-gradient(#DCF9A4, #A3E635); box-shadow: 0 3px 8px rgba(100, 163, 13, .25); }
+
+/* Toggle switches */
+.switch .slider { border: 1px solid #9CA3AF; background: #D1D5DB; }
+.switch .slider::before { left: 2px; bottom: 2px; border: 1px solid #111827; }
+.switch input:checked + .slider { background: var(--lime); border-color: #111827; }
+.switch input:focus-visible + .slider { outline: 2px solid #4D7C0F; outline-offset: 2px; }
+
+/* Customer profile */
+.avatar-lg {
+  width: 72px; height: 72px; flex-shrink: 0; border: 1px solid #111827; border-radius: 50%;
+  background: var(--lime); display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.profile-name { font-size: 1.5rem; font-weight: 700; }
+.profile-meta, .stat-mini-label { color: var(--text-muted); font-size: .92rem; }
+.profile-stats { gap: 16px 48px; margin-left: 16px; }
+.stat-mini-value, .stat-mini-value-sm, .stat-mini-text { font-size: 1.1rem; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Gallery */
+.gallery-dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px dashed #4D7C0F; border-radius: 12px; background: var(--lime-soft);
+}
+.dz-icon { display: none; }
+.gallery-dropzone .dz-text { font-weight: 700; }
+.gallery-new-img-wrap {
+  position: relative; width: auto; height: 170px; margin: 20px 20px 0;
+  border: 2px dashed #4D7C0F; border-radius: 12px;
+}
+.gallery-new-img { height: 100%; }
+.gallery-new-img-wrap.gallery-placeholder .gallery-new-img { display: none; }
+.gallery-new-img-wrap.gallery-placeholder::after {
+  content: "REAL PHOTO\A " attr(data-label); white-space: pre-line; width: 90%;
+  color: #3F6212; font-size: .85rem; letter-spacing: 0;
+}
+#photoGrid .p-3 { padding: 12px 20px 20px !important; }
+.gallery-cat-badge { background: #E5E7EB; color: #111827; border: 0; font-size: .85rem; font-weight: 700; padding: 4px 12px; }
+.gallery-card-title { font-size: 1.2rem; font-weight: 700; }
+
+/* Products: list on the left, add form on the right */
+.drop-photo-box { border-color: #4D7C0F; min-height: 130px; justify-content: center; }
+#addForm .form-control, #addForm .form-select { border-color: var(--search-border); }
+@media (min-width: 1400px) {
+  .products-list-col { flex: 1 0 0; width: auto; }
+  .products-add-col { flex: 0 0 400px; width: 400px; }
+}
+.admin-card-message .msg-unread-row { background: transparent; border-left: 0; border-radius: 0; padding-left: 0 !important; }
+.thumb-empty { font-size: .65rem; line-height: 1.1; text-align: center; }

@@ -150,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
                     </div>
                 </div>
 
-                <div class="ms-auto d-flex flex-wrap gap-4">
+                <div class="profile-stats d-flex flex-wrap">
                     <div>
                         <div class="stat-mini-label">Orders</div>
                         <div class="stat-mini-value"><?= (int)$customer['total_orders'] ?></div>
@@ -193,14 +193,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
                         <?php endif; ?>
                         <?php foreach ($orders as $o): ?>
                         <tr>
-                            <td><strong><?= htmlspecialchars($o['order_number']) ?></strong></td>
+                            <td>#<?= htmlspecialchars($o['order_number']) ?></td>
                             <td class="cell-ellipsis">
                                 <?= htmlspecialchars($o['items'] ?? '—') ?>
                             </td>
                             <td class="d-none d-sm-table-cell muted">
                                 <?= ucfirst(htmlspecialchars($o['service_type'] ?? '—')) ?>
                             </td>
-                            <td><strong>&#8369;<?= number_format((float)$o['total_amount'], 2) ?></strong></td>
+                            <td>&#8369;<?= number_format((float)$o['total_amount'], 2) ?></td>
                             <td>
                                 <span class="badge-status <?= $badge_class[$o['status']] ?? 'status-completed' ?>">
                                     <?= htmlspecialchars($status_map[$o['status']] ?? $o['status']) ?>

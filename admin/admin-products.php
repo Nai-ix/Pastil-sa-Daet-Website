@@ -127,12 +127,15 @@ $products = $pdo->query("
             <h2 class="panel-title">
                 All products (<?= count($products) ?>)
             </h2>
-            <button class="btn-brand-red" data-bs-toggle="modal" data-bs-target="#addModal">
+            <button type="button" class="btn-brand-red btn-gradient-red" id="showAddForm">
                 + Add new product
             </button>
         </div>
 
+        <div class="row g-4 align-items-start">
+        <div class="col-12 col-xxl-8 products-list-col">
         <div class="admin-card">
+            <h2 class="panel-title mb-3">Product list</h2>
             <div class="table-responsive">
                 <table class="admin-table">
                     <thead>
@@ -165,11 +168,11 @@ $products = $pdo->query("
                                 </div>
                                 <?php endif; ?>
                             </td>
-                            <td><strong><?= htmlspecialchars($prod['name']) ?></strong></td>
+                            <td><?= htmlspecialchars($prod['name']) ?></td>
                             <td class="d-none d-sm-table-cell muted">
                                 <?= htmlspecialchars($prod['category'] ?? '—') ?>
                             </td>
-                            <td><strong>&#8369;<?= number_format((float)$prod['price'], 2) ?></strong></td>
+                            <td>&#8369;<?= number_format((float)$prod['price'], 2) ?></td>
                             <td>
                                 <form method="POST" class="d-inline">
                                     <input type="hidden" name="toggle_id" value="<?= (int)$prod['id'] ?>">
@@ -189,18 +192,12 @@ $products = $pdo->query("
                 </table>
             </div>
         </div>
-    </main>
-</div>
-
-<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content rounded-4 border-0 modal-soft">
-            <form method="POST" enctype="multipart/form-data">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title panel-title" id="addModalLabel">Add new product</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
+        </div>
+        <div class="col-12 products-add-col">
+            <section class="admin-card" aria-labelledby="addTitle">
+                <h2 class="panel-title mb-3" id="addTitle">Add new product</h2>
+                <form method="POST" enctype="multipart/form-data" id="addForm">
+                <div>
                     <div class="row g-3">
                         <div class="col-12">
                             <label class="form-label fw-semibold label-sm">Product photo</label>
@@ -245,7 +242,7 @@ $products = $pdo->query("
                         <div class="col-12">
                             <label class="form-label fw-semibold label-sm">Description</label>
                             <textarea name="description" class="form-control" rows="3"
-                                      placeholder="Our signature dish and best seller."></textarea>
+                                      placeholder="Short description for the menu card"></textarea>
                         </div>
                         <div class="col-12">
                             <div class="d-flex align-items-center justify-content-between p-3 rounded-3 setting-box">
@@ -261,13 +258,15 @@ $products = $pdo->query("
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer border-0 pt-0 gap-2">
-                    <button type="button" class="btn-outline-pill btn-pill-sm" data-bs-dismiss="modal">Cancel</button>
+                <div class="d-grid gap-2 mt-3">
                     <button type="submit" name="add_product" class="btn-brand-red btn-gradient-red">Save product</button>
+                    <button type="reset" class="btn-outline-pill">Cancel</button>
                 </div>
             </form>
+            </section>
         </div>
-    </div>
+        </div>
+    </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -286,6 +285,19 @@ function previewPhoto(input, previewId, dropBoxId) {
     };
     reader.readAsDataURL(file);
 }
+
+document.getElementById('showAddForm').addEventListener('click', function () {
+    const field = document.querySelector('#addForm [name="product_name"]');
+    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    field.focus({ preventScroll: true });
+});
+
+document.getElementById('addForm').addEventListener('reset', function () {
+    const preview = document.getElementById('addPreview');
+    preview.removeAttribute('src');
+    preview.classList.add('d-none');
+    document.getElementById('addDropHint').classList.remove('d-none');
+});
 
 document.getElementById('productSearch')?.addEventListener('input', function() {
     const q = this.value.toLowerCase();

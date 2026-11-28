@@ -31,7 +31,7 @@ if (!in_array($current, $statuses, true)) {
 }
 
 $sql = "SELECT o.id, o.order_number, o.customer_name, o.total_amount,
-               o.status, o.created_at,
+               o.status, o.created_at, o.service_type, o.pickup_time,
                GROUP_CONCAT(CONCAT(oi.item_name, ' × ', oi.quantity)
                             ORDER BY oi.id SEPARATOR ', ') AS items
         FROM orders o
@@ -54,6 +54,8 @@ foreach ($stmt->fetchAll() as $row) {
         'id'         => $row['order_number'],
         'customer'   => $row['customer_name'],
         'items'      => $row['items'] ?? '—',
+        'service'    => ucfirst($row['service_type']),
+        'pickup'     => $row['pickup_time'],
         'total'      => '₱' . number_format((float)$row['total_amount'], 2),
         'status_key' => $row['status'],
         'status'     => $status_map[$row['status']] ?? $row['status'],
@@ -110,11 +112,12 @@ $orders = $visible;
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th>Order ID</th>
+                            <th>Order</th>
                             <th>Customer</th>
                             <th class="d-none d-md-table-cell">Items</th>
+                            <th class="d-none d-lg-table-cell">Service</th>
+                            <th class="d-none d-sm-table-cell">Pick-up</th>
                             <th>Total</th>
-                            <th class="d-none d-sm-table-cell">Date</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -122,30 +125,41 @@ $orders = $visible;
                     <tbody>
                         <?php if (empty($visible)): ?>
                         <tr>
-                            <td colspan="7" class="text-center text-muted py-4">No orders with this status.</td>
+                            <td colspan="8" class="text-center text-muted py-4">No orders with this status.</td>
                         </tr>
                         <?php endif; ?>
 
                         <?php foreach ($visible as $o): ?>
                         <tr data-search="<?= htmlspecialchars(mb_strtolower($o['id'] . ' ' . $o['customer'] . ' ' . $o['items'] . ' ' . $o['status'] . ' ' . $o['total'] . ' ' . $o['date'])) ?>">
-                            <td><strong><?= htmlspecialchars($o['id']) ?></strong></td>
+                            <td><a href="admin-order-details.php?id=<?= $o['db_id'] ?>" class="text-reset text-decoration-none">#<?= htmlspecialchars($o['id']) ?></a></td>
                             <td><?= htmlspecialchars($o['customer']) ?></td>
                             <td class="d-none d-md-table-cell"><?= htmlspecialchars($o['items']) ?></td>
+                            <td class="d-none d-lg-table-cell"><?= htmlspecialchars($o['service']) ?></td>
+                            <td class="d-none d-sm-table-cell"><?= htmlspecialchars($o['pickup']) ?></td>
                             <td><?= $o['total'] ?></td>
-                            <td class="d-none d-sm-table-cell cell-date"><?= $o['date'] ?></td>
                             <td>
                                 <span class="badge-status <?= $badge_class[$o['status_key']] ?? '' ?>">
                                     <?= htmlspecialchars($o['status']) ?>
                                 </span>
                             </td>
                             <td>
-                                <a href="admin-order-details.php?id=<?= $o['db_id'] ?>" class="btn-table-action">View</a>
+                                <?php if (in_array($o['status_key'], ['new', 'preparing'], true)): ?>
+                                    <!-- Uses the same status update as the order details page -->
+                                    <form method="post" action="admin-order-details.php?id=<?= $o['db_id'] ?>" class="m-0">
+                                        <input type="hidden" name="action" value="advance">
+                                        <button type="submit" class="btn-table-action is-lime">
+                                            <?= $o['status_key'] === 'new' ? 'Accept' : 'Mark ready' ?>
+                                        </button>
+                                    </form>
+                                <?php else: ?>
+                                    <a href="admin-order-details.php?id=<?= $o['db_id'] ?>" class="btn-table-action">View</a>
+                                <?php endif; ?>
                             </td>
                         </tr>
                         <?php endforeach; ?>
 
                         <tr class="d-none" data-search-empty>
-                            <td colspan="7" class="text-center text-muted py-4">No orders match your search.</td>
+                            <td colspan="8" class="text-center text-muted py-4">No orders match your search.</td>
                         </tr>
                     </tbody>
                 </table>

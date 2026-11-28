@@ -170,7 +170,7 @@ $max = max($visits) ?: 1;
             <?php endforeach; ?>
         </div>
 
-        <div class="row g-3 align-items-start">
+        <div class="row g-4 align-items-start">
 
             <div class="col-12 col-xl-8">
                 <div class="admin-card">
@@ -200,14 +200,14 @@ $max = max($visits) ?: 1;
                                 <tr>
                                     <td>
                                         <a href="admin-order-details.php?id=<?= (int)$o['id'] ?>" class="text-reset text-decoration-none">
-                                            <strong><?= htmlspecialchars($o['order_number']) ?></strong>
+                                            #<?= htmlspecialchars($o['order_number']) ?>
                                         </a>
                                     </td>
                                     <td><?= htmlspecialchars($o['customer_name']) ?></td>
                                     <td class="d-none d-md-table-cell muted">
                                         <?= htmlspecialchars($o['items'] ?? '—') ?>
                                     </td>
-                                    <td><strong>₱<?= number_format((float)$o['total_amount'], 2) ?></strong></td>
+                                    <td>₱<?= number_format((float)$o['total_amount'], 2) ?></td>
                                     <td>
                                         <span class="badge-status <?= $badge_class[$o['status']] ?? '' ?>">
                                             <?= htmlspecialchars($status_map[$o['status']] ?? $o['status']) ?>
@@ -233,7 +233,7 @@ $max = max($visits) ?: 1;
                         <div class="chart">
                             <?php foreach ($visits as $day => $count): ?>
                             <div class="chart-col" title="<?= htmlspecialchars($day) ?>: <?= $count ?> visitors">
-                                <div class="bar bar-h-<?= (int)round($count / $max * 100) ?>"></div>
+                                <div class="bar" style="height: <?= (int)round($count / $max * 100) ?>%"></div>
                             </div>
                             <?php endforeach; ?>
                         </div>
@@ -249,7 +249,7 @@ $max = max($visits) ?: 1;
 
                     <div class="admin-card-message">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h2 class="panel-title">Latest Messages</h2>
+                            <h2 class="panel-title">Latest messages</h2>
                             <a href="admin-messages.php" class="panel-link">View all</a>
                         </div>
 
@@ -268,7 +268,7 @@ $max = max($visits) ?: 1;
                                     <div class="msg-sender d-flex align-items-center justify-content-between">
                                         <span><?= htmlspecialchars($m['sender_name']) ?></span>
                                         <?php if (!$m['is_read']): ?>
-                                        <span class="badge-status status-new badge-xs">New</span>
+                                        <span class="unread-dot" title="Unread"></span>
                                         <?php endif; ?>
                                     </div>
                                     <div class="msg-subject"><?= htmlspecialchars($m['subject']) ?></div>

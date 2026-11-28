@@ -182,13 +182,13 @@ $total = (int)$pdo->query('SELECT COUNT(*) FROM gallery')->fetchColumn();
             <p class="muted">No photos in this category yet. Upload one above!</p>
         </div>
         <?php else: ?>
-        <div class="row g-3" id="photoGrid">
+        <div class="row g-4" id="photoGrid">
             <?php foreach ($photos as $photo): ?>
             <div class="col-12 col-sm-6 col-md-4 col-xl-4 gallery-card-wrap"
                  data-title="<?= htmlspecialchars(strtolower($photo['title'])) ?>">
                 <div class="admin-card p-0 overflow-hidden h-100">
 
-                    <div class="gallery-new-img-wrap">
+                    <div class="gallery-new-img-wrap" data-label="<?= htmlspecialchars($photo['title']) ?>">
                         <img src="<?= htmlspecialchars($photo['src']) ?>"
                              alt="<?= htmlspecialchars($photo['title']) ?>"
                              class="gallery-new-img"

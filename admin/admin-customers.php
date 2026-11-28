@@ -201,10 +201,7 @@ $stats = [
                         <tr data-search="<?= htmlspecialchars(mb_strtolower($c['name'] . ' ' . $c['email'] . ' ' . $c['phone'] . ' ' . $c['type'])) ?>">
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="user-avatar-circle avatar-sm">
-                                        <?= htmlspecialchars(mb_strtoupper(mb_substr($c['name'] ?: '?', 0, 1))) ?>
-                                    </div>
-                                    <strong><?= htmlspecialchars($c['name'] ?: 'Unknown') ?></strong>
+                                    <span><?= htmlspecialchars($c['name'] ?: 'Unknown') ?></span>
                                     <?php if ($c['type'] === 'Guest'): ?>
                                         <span class="badge-status status-completed badge-sm">Guest</span>
                                     <?php endif; ?>
