@@ -161,3 +161,23 @@ if (createAccountForm instanceof HTMLFormElement) {
         createAccountStatus.hidden = false;
     });
 }
+
+// Click a menu photo to see the whole picture
+document.addEventListener("click", (event) => {
+  const photo = event.target.closest("img.card-img-top.menu");
+  if (!photo) return;
+
+  const viewer = document.createElement("dialog");
+  viewer.className = "photo-viewer";
+
+  const full = document.createElement("img");
+  full.src = photo.src;
+  full.alt = photo.alt;
+  viewer.append(full);
+
+  viewer.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", () => viewer.remove());
+
+  document.body.append(viewer);
+  viewer.showModal();
+});

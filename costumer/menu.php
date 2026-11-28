@@ -206,7 +206,7 @@
                     </div>
 
                     <!-- Order form layout based on the supplied menu mockup. -->
-                    <aside class="col-12 col-lg-4" aria-labelledby="order-heading">
+                    <aside class="col-12 col-lg-4 order-panel" aria-labelledby="order-heading">
                         <form class="card order-form p-3 p-md-4" action="#">
                             <h2 id="order-heading" class="order-title fw-bold mb-3">Your order</h2>
                             <section class="order-summary mb-3" aria-label="Order items">

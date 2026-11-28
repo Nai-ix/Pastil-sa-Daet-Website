@@ -537,11 +537,38 @@ iframe.visit-us-map{
 .card-img-top{
   width: 100%;
   height: clamp(150px,16vh,160px);
+  object-fit: cover;
+  object-position: center;
 }
 
 .card-img-top.menu{
   width: 100%;
   height: clamp(160px,19.4vh,194px);
+  object-fit: cover;
+}
+
+img.card-img-top.menu{
+  cursor: zoom-in;
+}
+
+.photo-viewer{
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.photo-viewer img{
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  cursor: zoom-out;
+}
+
+.photo-viewer::backdrop{
+  background: rgba(0,0,0,.8);
 }
 
 .card-title{
@@ -680,3 +707,21 @@ img.icon{
   }
 }
 
+@media (min-width: 992px) and (min-height: 760px){
+  .order-panel{
+    position: sticky;
+    top: 100px;
+  }
+  .order-panel .order-form{ padding: 1rem 1.25rem !important; }
+  .order-panel .mb-3{ margin-bottom: .5rem !important; }
+  .order-panel .form-label{ margin-bottom: .2rem; }
+  .order-panel .form-control{
+    min-height: 2.4rem;
+    padding: .3rem .75rem;
+  }
+  .order-panel .order-form .btn{
+    min-height: 2.4rem;
+    padding-top: .3rem;
+    padding-bottom: .3rem;
+  }
+}
