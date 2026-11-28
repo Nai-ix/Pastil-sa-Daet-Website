@@ -226,7 +226,7 @@ function renderOrder() {
 }
 
 // --- Place Order ---
-document.querySelector(".myorder-btn").addEventListener("click", () => {
+document.querySelector(".place-order-btn").addEventListener("click", () => {   
     if (cart.length === 0) {
         alert("Your order is empty.");
         return;

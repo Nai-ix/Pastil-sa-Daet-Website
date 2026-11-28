@@ -151,7 +151,7 @@
                                 <span>Total</span>
                                 <span>₱0.00</span>
                             </div>
-                            <button type="button" class="btn redbutton myorder-btn rounded-pill w-100 mb-3">Place order</button>
+                            <button type="button" class="btn redbutton place-order-btn rounded-pill w-100 mb-3">Place order</button>   
                             <p class="delivery-apps-copy text-grey mb-3">Prefer delivery? We deliver through partner apps.</p>
                             <a href="#" class="btn greenbutton vfmenu delivery-apps-link rounded-pill w-100 text-decoration-none">See delivery apps</a>
                         </form>
