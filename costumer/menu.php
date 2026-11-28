@@ -43,99 +43,7 @@
 <body id="top">
     
     <!-- Site header and responsive navigation -->
-    <header class="bg-white shadow-sm sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-light ">
-            <div class="container">
-                <!-- Brand logo and name -->
-                <a class="navbar-brand text-dark fw-bold me-xl-5" href="home.html">
-                    <img src="../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
-
-                <!-- Compact search shown beside the brand on mobile. -->
-                <form class="search-bar mobile-header-search d-lg-none" role="search">
-                    <span class="material-symbols-outlined search-icon">search</span>
-                    <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search menu">
-                </form>
-
-                <!-- Mobile menu toggle -->
-                <button class="navbar-toggler shadow-none border border-2 border-dark"
-                type="button" data-bs-toggle="offcanvas" 
-                data-bs-target="#offcanvasNavbar" 
-                aria-controls="offcanvasNavbar" 
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Offcanvas navigation panel -->
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-                
-                    <!-- Offcanvas header with brand, mobile search, and close control -->
-                    <div class="offcanvas-header border-bottom mx-3 p-0">
-                        <a class="navbar-brand fs-3 text-dark fw-bold" href="home.html">
-                        <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50" 
-                        class="d-inline-block align-text-center">Pastil sa Daet</a>
-
-                        <!-- Mobile search -->
-                        <form class="search-bar off-can me-lg-3 ">
-                            <span class="material-symbols-outlined search-icon">search</span>
-                            <input class="form-control search-input " type="search" placeholder="Search" aria-label="Search">
-                        </form>
-
-                        <!-- Close the offcanvas panel -->
-                        <button type="button" class="btn-close border border-2 border-dark" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-
-                    </div>
-
-                    
-
-                    <!-- Offcanvas navigation and account actions -->
-                    <div class="offcanvas-body d-flex flex-column flex-lg-row px-xxl-5 pb-5 pb-lg-0">
-
-                        <!-- Mobile-only page indicator -->
-                         <div class="d-lg-none d-flex justify-content-between align-items-center mb-3">
-                            <h1 id="offcanvasNavbarLabel" class="fw-bold">Navigation</h1>
-                            <p class="my-2 text-grey">You're on Menu &amp; Order</p>
-                        </div>
-
-                        <!-- Main page navigation -->
-                        <ul class="navbar-nav justify-content-center align-items-stretch">
-                            <li class="nav-item d-flex flex-column">
-                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="home.html">Home</a>
-                            </li>
-                            <li class="nav-item ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey" aria-current="page" href="menu.php">Menu &amp; Order</a>
-                            </li>
-                            <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="about.html">About us</a>
-                            </li>
-                            <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="contact.html">Contact</a>
-                            </li>
-                        </ul>
-
-                        <hr class="d-block d-lg-none">
-                        <!-- Search, sign-in, and order links -->
-                        <div class="d-flex gap-lg-3 flex-lg-row flex-column ms-xxl-5 ">
-
-                            <!-- Desktop search -->
-                            <form class="search-bar d-none d-lg-flex" role="search">
-                                <span class="material-symbols-outlined search-icon">search</span>
-                                <input class="form-control search-input " type="search" placeholder="Search" aria-label="Search menu, orders, or help...">
-                            </form>
-                            <a href="index.html" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
-                            <a href="#" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My Orders</a>
-
-                       </div>
-
-                        <!-- Mobile-only service note -->
-                        <div class="d-lg-none d-flex flex-column justify-content-center align-items-center mt-auto">
-                            <img src="../assets/images/redpill.png" alt="redpill" width="35" height="7">
-                            <p class="my-2 text-grey">Serving Daet since 2023.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php include '../include/header-costumer.php';?> 
 
     <!-- Menu page content -->
     <main>
@@ -178,7 +86,7 @@
                         <!-- Product list: each data-category must match a filter value above. -->
                         <div class="row g-3" id="menu-items">
                             <?php foreach ($products as $product): ?>
-                                <div class="menu-item col-12 col-md-6" data-category="<?= htmlspecialchars($product['category']) ?>">
+                                <div class="menu-item col-12 col-md-6" data-category="<?= htmlspecialchars(strtolower($product['category'])) ?>">
                                     <article class="card occupied h-100">
                                         <img class="card-img-top rounded-3 menu" src="<?= htmlspecialchars($product['image'])?>" alt="Pastil meal">
                                         <div class="card-body p-0 pt-2">
@@ -187,14 +95,14 @@
                                             <?php elseif ($product['is_daily_promo'] === 1): ?>
                                                 <span class="badge bg-warning text-white rounded py-1 px-2 mb-2">■ Daily promo</span>
                                             <?php endif; ?>
-                                            <h2 class="card-title fw-bold mt-2">
+                                            <h2 data-id="<?= $product['id']?>" class="card-title fw-bold mt-2">
                                                 <?= htmlspecialchars($product['name']) ?>
                                             </h2>
                                             <p class="card-text text-grey"><?= htmlspecialchars($product['description']) ?></p>
                                         </div>
                                         <div class="pricerow d-flex justify-content-between align-items-center px-3 my-2">
                                             <p class="fw-bold m-0">₱<?= number_format((float)$product['price'], 2) ?></p>
-                                            <button id="addBtn"type="button" class="greenbutton add btn fw-bold px-3 py-2 rounded-5">Add</button>
+                                            <button type="button" class="greenbutton add btn fw-bold px-3 py-2 rounded-5">Add</button>
                                         </div>
                                     </article>
                                 </div>
@@ -210,15 +118,8 @@
                         <form class="card order-form p-3 p-md-4" action="#">
                             <h2 id="order-heading" class="order-title fw-bold mb-3">Your order</h2>
                             <section class="order-summary mb-3" aria-label="Order items">
-                                <div class="order-item">
-                                    <span>Pastil × 2</span>
-                                    <span>₱58</span>
-                                </div>
-                                <div class="order-item">
-                                    <span>Daily bundle × 1</span>
-                                    <span>₱69</span>
-                                </div>
-                            </section>
+                                <p class="text-grey mb-0">No items yet.</p>   
+                            </section>   
                             <!-- Radio buttons let the customer choose a service type. -->
                             <fieldset class="mb-3">
                                 <legend class="h6 fw-bold">Service</legend>
@@ -248,7 +149,7 @@
                             </div>
                             <div class="order-total d-flex justify-content-between align-items-center mb-3">
                                 <span>Total</span>
-                                <span>₱127</span>
+                                <span>₱0.00</span>
                             </div>
                             <button type="button" class="btn redbutton myorder-btn rounded-pill w-100 mb-3">Place order</button>
                             <p class="delivery-apps-copy text-grey mb-3">Prefer delivery? We deliver through partner apps.</p>

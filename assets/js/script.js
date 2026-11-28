@@ -164,20 +164,100 @@ if (createAccountForm instanceof HTMLFormElement) {
 
 // Click a menu photo to see the whole picture
 document.addEventListener("click", (event) => {
-  const photo = event.target.closest("img.card-img-top.menu");
-  if (!photo) return;
+    const photo = event.target.closest("img.card-img-top.menu");
+    if (!photo) return;
 
-  const viewer = document.createElement("dialog");
-  viewer.className = "photo-viewer";
+    const viewer = document.createElement("dialog");
+    viewer.className = "photo-viewer";
 
-  const full = document.createElement("img");
-  full.src = photo.src;
-  full.alt = photo.alt;
-  viewer.append(full);
+    const full = document.createElement("img");
+    full.src = photo.src;
+    full.alt = photo.alt;
+    viewer.append(full);
 
-  viewer.addEventListener("click", () => viewer.close());
-  viewer.addEventListener("close", () => viewer.remove());
+    viewer.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("close", () => viewer.remove());
 
-  document.body.append(viewer);
-  viewer.showModal();
+    document.body.append(viewer);
+    viewer.showModal();
 });
+
+// --- Add to Order ---
+let cart = [];
+
+document.getElementById("menu-items").addEventListener("click", (e) => {
+    if (!e.target.closest(".add")) return;
+
+    const card = e.target.closest(".menu-item");
+    const id = card.querySelector("[data-id]").dataset.id;
+    const name = card.querySelector(".card-title").textContent.trim();
+    const priceText = card.querySelector(".pricerow p").textContent.trim();
+    const price = parseFloat(priceText.replace("₱", "").replace(/,/g, ""));
+
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ id, name, price, qty: 1 });
+    }
+
+    renderOrder();
+});
+
+function renderOrder() {
+    const summary = document.querySelector(".order-summary");
+    const totalEl = document.querySelector(".order-total span:last-child");
+
+    if (cart.length === 0) {
+        summary.innerHTML = '<p class="text-grey mb-0">No items yet.</p>';
+        totalEl.textContent = "₱0.00";
+        return;
+    }
+
+    summary.innerHTML = cart.map(item => `
+        <div class="order-item d-flex justify-content-between">
+        <span>${item.name} × ${item.qty}</span>
+        <span>₱${(item.price * item.qty).toFixed(2)}</span>
+        </div>
+    `).join("");
+
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    totalEl.textContent = `₱${total.toFixed(2)}`;
+}
+
+// --- Place Order ---
+document.querySelector(".myorder-btn").addEventListener("click", () => {
+    if (cart.length === 0) {
+        alert("Your order is empty.");
+        return;
+    }
+
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile-num").value.trim();
+    const pickupTime = document.getElementById("pick-up-time").value;
+    const service = document.querySelector('input[name="service"]:checked').value;
+
+    if (!name || !mobile || !pickupTime) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    fetch("../include/place_order.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: cart, name, mobile, pickup_time: pickupTime, service })
+    })   
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+        alert("Order placed! Pickup: " + pickupTime);
+        cart = [];
+        renderOrder();
+        document.getElementById("name").value = "";
+        document.getElementById("mobile-num").value = "";
+        } else {
+        alert(data.message || "Something went wrong.");
+        }
+    })
+    .catch(() => alert("Network error. Try again."));
+});   
