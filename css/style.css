@@ -1,11 +1,21 @@
 
 body{
   padding:0;
-  font-family: "Alegreya", serif;
+  font-family: Arial, sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+  font-family: "Alegreya", serif;
+}
+
 html{
   scroll-behavior: smooth;
 }
@@ -397,16 +407,6 @@ html{
   margin-top: 0.35rem;
 }
 
-@media (max-width: 575.98px){
-  .signin-section{
-    padding: 2rem 0;
-  }
-
-  .signin-card{
-    padding: 1.25rem;
-  }
-}
-
 .greenbutton:hover{
   box-shadow: 0px 1px 10px 0px #FFFFFF;
   background-color: rgba(255, 255, 255, 0.16);
@@ -653,6 +653,19 @@ img.icon{
   height: auto;
 }
 
+.policy-section{
+  scroll-margin-top: 5.5rem;
+}
+
+.policy-toc-link{
+  color: #b91c1c;
+  text-decoration: none;
+}
+
+.policy-toc-link:hover{
+  text-decoration: underline;
+}
+
 @media (min-width: 1200px){
   
 .search-bar{
@@ -681,5 +694,15 @@ img.icon{
     bottom: 1rem;
   }
 
+}
+
+@media (max-width: 575.98px){
+  .signin-section{
+    padding: 2rem 0;
+  }
+
+  .signin-card{
+    padding: 1.25rem;
+  }
 }
 

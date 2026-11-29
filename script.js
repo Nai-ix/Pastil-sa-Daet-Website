@@ -1,56 +1,60 @@
-// ==================== Menu Category Filter ====================
-// Get the category filters, menu items, and empty-state message from the DOM.
-const categoryFilters = document.querySelectorAll('input[name="menu-category"]');
-const menuItems = document.querySelectorAll(".menu-item[data-category]");
-const emptyState = document.querySelector("#menu-empty-state");
+// ==================== Reusable Radio Filter ====================
+// Toggle matching items and optional empty-state message when a radio filter changes.
+const setupRadioFilter = ({ inputName, itemSelector, datasetKey, emptySelector }) => {
+    const filters = document.querySelectorAll(`input[name="${inputName}"]`);
+    const items = document.querySelectorAll(itemSelector);
+    const emptyState = emptySelector ? document.querySelector(emptySelector) : null;
 
-// Run the filter again whenever a different category is selected.
-categoryFilters.forEach((filter) => {
-    filter.addEventListener("change", () => {
-        let visibleCount = 0;
+    if (!filters.length || !items.length) {
+        return;
+    }
 
-        // Show all items for "all"; otherwise, match each item's category.
-        menuItems.forEach((item) => {
-            const isVisible = filter.value === "all" || item.dataset.category === filter.value;
-            // Add or remove Bootstrap's d-none class to hide or show the item.
-            item.classList.toggle("d-none", !isVisible);
+    filters.forEach((filter) => {
+        filter.addEventListener("change", () => {
+            let visibleCount = 0;
 
-            if (isVisible) {
-                visibleCount += 1;
+            items.forEach((item) => {
+                const isVisible = filter.value === "all" || item.dataset[datasetKey] === filter.value;
+                item.classList.toggle("d-none", !isVisible);
+
+                if (isVisible) {
+                    visibleCount += 1;
+                }
+            });
+
+            if (emptyState) {
+                emptyState.hidden = visibleCount > 0;
             }
         });
-
-        // Show the empty-state message when no items match.
-        emptyState.hidden = visibleCount > 0;
     });
+};
+
+setupRadioFilter({
+    inputName: "menu-category",
+    itemSelector: ".menu-item[data-category]",
+    datasetKey: "category",
+    emptySelector: "#menu-empty-state"
 });
 
-// ==================== My Orders Filter ====================
-// Get the order status filters, order records, and empty-state message.
-const orderFilters = document.querySelectorAll('input[name="order-status"]');
-const orderRecords = document.querySelectorAll(".order-record[data-order-status]");
-const ordersEmptyState = document.querySelector("#orders-empty-state");
+setupRadioFilter({
+    inputName: "order-status",
+    itemSelector: ".order-record[data-order-status]",
+    datasetKey: "orderStatus",
+    emptySelector: "#orders-empty-state"
+});
 
-// Show orders that match the selected status.
-orderFilters.forEach((filter) => {
-    filter.addEventListener("change", () => {
-        let visibleCount = 0;
+setupRadioFilter({
+    inputName: "faq-category",
+    itemSelector: ".faq-item[data-faq-category]",
+    datasetKey: "faqCategory",
+    emptySelector: "#faq-empty-state"
+});
 
-        orderRecords.forEach((order) => {
-            const isVisible =
-                filter.value === "all" || order.dataset.orderStatus === filter.value;
-            order.classList.toggle("d-none", !isVisible);
-
-            if (isVisible) {
-                visibleCount += 1;
-            }
-        });
-
-        // Show a message when there are no orders in the selected status.
-        if (ordersEmptyState) {
-            ordersEmptyState.hidden = visibleCount > 0;
-        }
-    });
+setupRadioFilter({
+    inputName: "news-category",
+    itemSelector: ".news-item[data-news-category]",
+    datasetKey: "newsCategory",
+    emptySelector: "#news-empty-state"
 });
 
 // ==================== Back-to-Top Button ====================
