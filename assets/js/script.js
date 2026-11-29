@@ -126,7 +126,7 @@ async function sendAuth(data) {
 }
 
 // Send a sign-in or create-account form, then open the menu if it works.
-function connectAuthForm(form, action) {
+function connectAuthForm(form, action, nextPage, extra = {}) {
     if (!(form instanceof HTMLFormElement)) return;
     const status = form.querySelector(".signin-status");
     const button = form.querySelector(".signin-submit");
@@ -136,9 +136,9 @@ function connectAuthForm(form, action) {
         button.disabled = true;
         status.hidden = true;
         try {
-            const result = await sendAuth({ ...Object.fromEntries(new FormData(form)), action });
+            const result = await sendAuth({ ...Object.fromEntries(new FormData(form)), ...extra, action });
             if (result.success) {
-                window.location.href = "menu.php";
+                window.location.href = nextPage;
                 return;
             }
             status.textContent = result.message;
@@ -150,7 +150,8 @@ function connectAuthForm(form, action) {
     });
 }
 
-connectAuthForm(document.querySelector("#signin-form"), "login");
+connectAuthForm(document.querySelector("#signin-form"), "login", "menu.php");
+connectAuthForm(document.querySelector("#forgot-form"), "forgot", "reset-link-sent.html");
 
 const createAccountForm = document.querySelector("#create-account-form");
 
@@ -166,7 +167,30 @@ if (createAccountForm instanceof HTMLFormElement) {
 
     accountPassword.addEventListener("input", validatePasswordMatch);
     confirmPassword.addEventListener("input", validatePasswordMatch);
-    connectAuthForm(createAccountForm, "register");
+    connectAuthForm(createAccountForm, "register", "account-created.html");
+}
+
+const resetForm = document.querySelector("#reset-form");
+
+if (resetForm instanceof HTMLFormElement) {
+    const token = new URLSearchParams(window.location.search).get("token") || "";
+    const newPassword = resetForm.querySelector("#reset-password");
+    const repeatPassword = resetForm.querySelector("#reset-confirm-password");
+    const checkMatch = () => {
+        const matches = !repeatPassword.value || repeatPassword.value === newPassword.value;
+        repeatPassword.setCustomValidity(matches ? "" : "Passwords do not match.");
+    };
+    newPassword.addEventListener("input", checkMatch);
+    repeatPassword.addEventListener("input", checkMatch);
+    connectAuthForm(resetForm, "reset", "index.php?reset=1", { token });
+}
+
+// Message shown on the sign-in page after a password change.
+const signinNotice = document.querySelector("#signin-status");
+
+if (signinNotice && new URLSearchParams(window.location.search).has("reset")) {
+    signinNotice.textContent = "Password changed. You can sign in now.";
+    signinNotice.hidden = false;
 }
 
 // When signed in, the header "Sign-in" button becomes "Sign out".

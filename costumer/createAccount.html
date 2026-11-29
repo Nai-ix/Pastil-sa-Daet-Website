@@ -143,38 +143,51 @@
                             <p class="signin-card-description">All fields are required.</p>
 
                             <div class="mb-3">
-                                <label class="form-label" for="create-account-name">Full name</label>
+                                <label class="form-label" for="create-account-name">Full name *</label>
                                 <input
                                     class="form-control signin-control"
                                     type="text"
                                     id="create-account-name"
                                     name="fullName"
-                                    placeholder="Your full name"
+                                    placeholder="Your name"
                                     autocomplete="name"
                                     required>
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label" for="create-account-identity">Email or mobile number</label>
+                                <label class="form-label" for="create-account-mobile">Mobile number *</label>
                                 <input
                                     class="form-control signin-control"
-                                    type="text"
-                                    id="create-account-identity"
-                                    name="identity"
+                                    type="tel"
+                                    id="create-account-mobile"
+                                    name="mobile"
+                                    placeholder="09XX XXX XXXX"
+                                    autocomplete="tel"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="create-account-email">Email *</label>
+                                <input
+                                    class="form-control signin-control"
+                                    type="email"
+                                    id="create-account-email"
+                                    name="email"
                                     placeholder="you@example.com"
-                                    autocomplete="username"
+                                    autocomplete="email"
                                     required>
                             </div>
 
                             <div class="mb-2">
-                                <label class="form-label mb-1" for="create-account-password">Password</label>
+                                <label class="form-label mb-1" for="create-account-password">Password *</label>
                                 <div class="signin-password-control">
                                     <input
                                         class="form-control"
                                         type="password"
                                         id="create-account-password"
                                         name="password"
-                                        placeholder="Create a password"
+                                        placeholder="At least 8 characters"
+                                        minlength="8" maxlength="72"
                                         autocomplete="new-password"
                                         required>
                                     <button
@@ -188,7 +201,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label mb-1" for="create-account-confirm-password">Confirm password</label>
+                                <label class="form-label mb-1" for="create-account-confirm-password">Confirm password *</label>
                                 <div class="signin-password-control">
                                     <input
                                         class="form-control"
@@ -206,6 +219,11 @@
                                         aria-label="Show confirm password"
                                         aria-pressed="false">Show</button>
                                 </div>
+                            </div>
+
+                            <div class="form-check signin-remember">
+                                <input class="form-check-input" type="checkbox" id="create-account-agree" name="agree" required>
+                                <label class="form-check-label" for="create-account-agree">I agree to the <a class="signin-text-link" href="#">Privacy Policy</a> and to being contacted about my account.</label>
                             </div>
 
                             <button class="signin-submit" type="submit">Create account</button>

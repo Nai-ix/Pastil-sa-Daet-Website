@@ -160,7 +160,7 @@
                             <div class="mb-2">
                                 <div class="d-flex justify-content-between align-items-center gap-2">
                                     <label class="form-label mb-1" for="signin-password">Password</label>
-                                    <a class="signin-text-link" href="#">Forgot password?</a>
+                                    <a class="signin-text-link" href="forgot-password.html">Forgot password?</a>
                                 </div>
                                 <div class="signin-password-control">
                                     <input

@@ -725,3 +725,15 @@ img.icon{
     padding-bottom: .3rem;
   }
 }
+/* Account result and password pages */
+.auth-narrow, .auth-result { max-width: 560px; margin-inline: auto; }
+.auth-result { text-align: center; }
+.auth-result-icon{
+  width: 72px; height: 72px; margin: 0 auto 20px; border: 1.5px solid #111827; border-radius: 50%;
+  background: #A3E635; display: flex; align-items: center; justify-content: center; font-size: 2rem;
+}
+.auth-result h1, .auth-form-title { font-size: 2rem; font-weight: 700; }
+.signin-card .auth-result-btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; margin: 0; padding-inline: 24px; text-decoration: none;
+}
