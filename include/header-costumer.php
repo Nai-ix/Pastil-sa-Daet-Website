@@ -1,13 +1,3 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
-
-<!-- Bootstrap framework and page scripts -->
-<script src="../assets/bootstrap/bootstrap.min.js"></script>
-<script src="../assets/js/script.js" defer></script>
-<link rel="stylesheet" href="../assets/styles/bootstrap-custom-prefixed.css">
-
 <!-- Shared site styles -->
 <link rel="stylesheet" href="../assets/styles/style.css">
 

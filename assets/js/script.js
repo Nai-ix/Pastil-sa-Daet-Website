@@ -113,37 +113,50 @@ passwordToggles.forEach((toggle) => {
     });
 });
 
-const signinForm = document.querySelector("#signin-form");
+// --- Customer accounts ---
+const AUTH_URL = "../include/customer-auth.php";
 
-if (signinForm instanceof HTMLFormElement) {
-    const signinStatus = signinForm.querySelector("#signin-status");
+async function sendAuth(data) {
+    const response = await fetch(AUTH_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    return response.json();
+}
 
-    if (!(signinStatus instanceof HTMLElement)) {
-        throw new Error("Sign-in form status element is missing.");
-    }
+// Send a sign-in or create-account form, then open the menu if it works.
+function connectAuthForm(form, action) {
+    if (!(form instanceof HTMLFormElement)) return;
+    const status = form.querySelector(".signin-status");
+    const button = form.querySelector(".signin-submit");
 
-    signinForm.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        signinStatus.textContent =
-            "Sign-in is not connected yet. Your account details were not sent.";
-        signinStatus.hidden = false;
+        button.disabled = true;
+        status.hidden = true;
+        try {
+            const result = await sendAuth({ ...Object.fromEntries(new FormData(form)), action });
+            if (result.success) {
+                window.location.href = "menu.php";
+                return;
+            }
+            status.textContent = result.message;
+        } catch (error) {
+            status.textContent = "Could not connect. Check that Apache and MySQL are running.";
+        }
+        status.hidden = false;
+        button.disabled = false;
     });
 }
+
+connectAuthForm(document.querySelector("#signin-form"), "login");
 
 const createAccountForm = document.querySelector("#create-account-form");
 
 if (createAccountForm instanceof HTMLFormElement) {
-    const createAccountStatus = createAccountForm.querySelector("#create-account-status");
     const accountPassword = createAccountForm.querySelector("#create-account-password");
     const confirmPassword = createAccountForm.querySelector("#create-account-confirm-password");
-
-    if (!(createAccountStatus instanceof HTMLElement)) {
-        throw new Error("Create account form status element is missing.");
-    }
-
-    if (!(accountPassword instanceof HTMLInputElement) || !(confirmPassword instanceof HTMLInputElement)) {
-        throw new Error("Create account password fields are missing.");
-    }
 
     const validatePasswordMatch = () => {
         const passwordsMatch =
@@ -153,13 +166,28 @@ if (createAccountForm instanceof HTMLFormElement) {
 
     accountPassword.addEventListener("input", validatePasswordMatch);
     confirmPassword.addEventListener("input", validatePasswordMatch);
+    connectAuthForm(createAccountForm, "register");
+}
 
-    createAccountForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        createAccountStatus.textContent =
-            "Account creation is not connected yet. Your details were not sent.";
-        createAccountStatus.hidden = false;
-    });
+// When signed in, the header "Sign-in" button becomes "Sign out".
+const signInLinks = document.querySelectorAll("a.sign-in-btn");
+
+if (signInLinks.length) {
+    fetch(AUTH_URL, { cache: "no-store" })
+        .then((response) => response.json())
+        .then(({ name }) => {
+            if (!name) return;
+            signInLinks.forEach((link) => {
+                link.textContent = "Sign out";
+                link.title = "Signed in as " + name;
+                link.addEventListener("click", async (event) => {
+                    event.preventDefault();
+                    await sendAuth({ action: "logout" });
+                    window.location.href = "home.html";
+                });
+            });
+        })
+        .catch(() => {});
 }
 
 // Click a menu photo to see the whole picture
@@ -185,7 +213,7 @@ document.addEventListener("click", (event) => {
 // --- Add to Order ---
 let cart = [];
 
-document.getElementById("menu-items").addEventListener("click", (e) => {
+document.getElementById("menu-items")?.addEventListener("click", (e) => {
     if (!e.target.closest(".add")) return;
 
     const card = e.target.closest(".menu-item");
@@ -226,7 +254,7 @@ function renderOrder() {
 }
 
 // --- Place Order ---
-document.querySelector(".place-order-btn").addEventListener("click", () => {   
+document.querySelector(".place-order-btn")?.addEventListener("click", () => {   
     if (cart.length === 0) {
         alert("Your order is empty.");
         return;

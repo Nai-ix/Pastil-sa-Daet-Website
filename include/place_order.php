@@ -33,8 +33,8 @@ $orderNumber = 'PD-' . $nextNum;
 $total = array_sum(array_map(fn($i) => $i['price'] * $i['qty'], $items));
 
 // Insert order
-$stmt = $pdo->prepare("INSERT INTO orders (order_number, customer_name, customer_phone, service_type, pickup_time, total_amount) VALUES (?, ?, ?, ?, ?, ?)");
-$stmt->execute([$orderNumber, $name, $mobile, $service, $pickupTime, $total]);
+$stmt = $pdo->prepare("INSERT INTO orders (order_number, user_id, customer_name, customer_phone, service_type, pickup_time, total_amount) VALUES (?, ?, ?, ?, ?, ?, ?)");
+$stmt->execute([$orderNumber, $_SESSION['user_id'] ?? null, $name, $mobile, $service, $pickupTime, $total]);
 
 // Get the auto-increment ID for the FK
 $orderId = (int)$pdo->lastInsertId();
