@@ -1,3 +1,4 @@
+<?php $on_orders = basename($_SERVER['SCRIPT_NAME']) === 'myorders.php'; ?>
 <!-- Shared site styles -->
 <link rel="stylesheet" href="../assets/styles/style.css">
 
@@ -53,7 +54,7 @@
                     <!-- Mobile-only page indicator -->
                     <div class="d-lg-none d-flex justify-content-between align-items-center mb-3">
                         <h1 id="offcanvasNavbarLabel" class="fw-bold">Navigation</h1>
-                        <p class="my-2 text-grey">You're on Menu &amp; Order</p>
+                        <p class="my-2 text-grey">You're on <?= $on_orders ? 'My Orders' : 'Menu &amp; Order' ?></p>
                     </div>
 
                     <!-- Main page navigation -->
@@ -63,8 +64,8 @@
                                 href="home.html">Home</a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey"
-                                aria-current="page" href="menu.php">Menu &amp; Order</a>
+                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $on_orders ? '' : 'active' ?> text-grey"
+                                <?= $on_orders ? '' : 'aria-current="page"' ?> href="menu.php">Menu &amp; Order</a>
                         </li>
                         <li class="nav-item  ">
                             <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey"
@@ -88,7 +89,7 @@
                         </form>
                         <a href="index.php"
                             class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
-                        <a href="#"
+                        <a href="myorders.php"
                             class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My
                             Orders</a>
 

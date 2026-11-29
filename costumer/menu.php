@@ -14,6 +14,30 @@
                                 LEFT JOIN categories c ON c.id = p.category_id
                                 ORDER BY p.id DESC
                             ")->fetchAll();
+
+    // "Order again" from My Orders: only the signed-in customer's own order.
+    $reorder = null;
+    $reorder_id = filter_input(INPUT_GET, 'reorder', FILTER_VALIDATE_INT);
+    if ($reorder_id && !empty($_SESSION['user_id'])) {
+        $stmt = $pdo->prepare('SELECT i.quantity, p.id, p.name, p.price, p.is_available
+                               FROM order_items i
+                               JOIN orders o ON o.id = i.order_id
+                               LEFT JOIN products p ON p.id = i.product_id
+                               WHERE o.id = ? AND o.user_id = ?');
+        $stmt->execute([$reorder_id, $_SESSION['user_id']]);
+        if ($rows = $stmt->fetchAll()) {
+            $reorder = ['items' => [], 'skipped' => 0];
+            foreach ($rows as $row) {
+                if ($row['id'] === null || !$row['is_available']) {
+                    $reorder['skipped']++;
+                    continue;
+                }
+                // Today's price, not the price on the old order.
+                $reorder['items'][] = ['id' => (string)$row['id'], 'name' => $row['name'],
+                                       'price' => (float)$row['price'], 'qty' => min(99, (int)$row['quantity'])];
+            }
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -102,7 +126,11 @@
                                         </div>
                                         <div class="pricerow d-flex justify-content-between align-items-center px-3 my-2">
                                             <p class="fw-bold m-0">₱<?= number_format((float)$product['price'], 2) ?></p>
-                                            <button type="button" class="greenbutton add btn fw-bold px-3 py-2 rounded-5">Add</button>
+                                            <?php if ($product['is_available']): ?>
+                                                <button type="button" class="greenbutton add btn fw-bold px-3 py-2 rounded-5">Add</button>
+                                            <?php else: ?>
+                                                <button type="button" class="greenbutton btn fw-bold px-3 py-2 rounded-5" disabled>Sold out</button>
+                                            <?php endif; ?>
                                         </div>
                                     </article>
                                 </div>
@@ -160,6 +188,10 @@
             </div>
         </section>
     </main>
+
+    <?php if ($reorder): ?>
+        <script type="application/json" id="reorder-data"><?= json_encode($reorder, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+    <?php endif; ?>
 
     <!-- Site footer -->
     <footer class="bg-dark py-4">

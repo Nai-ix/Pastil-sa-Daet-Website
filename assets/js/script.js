@@ -256,6 +256,12 @@ document.getElementById("menu-items")?.addEventListener("click", (e) => {
     renderOrder();
 });
 
+function escapeHtml(text) {
+    const box = document.createElement("div");
+    box.textContent = text;
+    return box.innerHTML;
+}
+
 function renderOrder() {
     const summary = document.querySelector(".order-summary");
     const totalEl = document.querySelector(".order-total span:last-child");
@@ -268,7 +274,7 @@ function renderOrder() {
 
     summary.innerHTML = cart.map(item => `
         <div class="order-item d-flex justify-content-between">
-        <span>${item.name} × ${item.qty}</span>
+        <span>${escapeHtml(item.name)} × ${item.qty}</span>
         <span>₱${(item.price * item.qty).toFixed(2)}</span>
         </div>
     `).join("");
@@ -277,8 +283,27 @@ function renderOrder() {
     totalEl.textContent = `₱${total.toFixed(2)}`;
 }
 
+// --- Order again (sent here from My Orders) ---
+const reorderData = document.querySelector("#reorder-data");
+
+if (reorderData) {
+    const { items, skipped } = JSON.parse(reorderData.textContent);
+    cart = items;
+    renderOrder();
+    if (skipped) {
+        const note = document.createElement("p");
+        note.className = "small text-danger";
+        note.setAttribute("role", "status");
+        note.textContent = "Some items from that order are not available now, so they were not added.";
+        document.querySelector(".order-summary").after(note);
+    }
+    // Refreshing the page should not add the old order again.
+    history.replaceState(null, "", "menu.php");
+}
+
 // --- Place Order ---
-document.querySelector(".place-order-btn")?.addEventListener("click", () => {   
+document.querySelector(".place-order-btn")?.addEventListener("click", (event) => {
+    const orderButton = event.currentTarget;
     if (cart.length === 0) {
         alert("Your order is empty.");
         return;
@@ -294,6 +319,8 @@ document.querySelector(".place-order-btn")?.addEventListener("click", () => {
         return;
     }
 
+    orderButton.disabled = true;   // prevents a double order from a double click
+
     fetch("../include/place_order.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -302,7 +329,8 @@ document.querySelector(".place-order-btn")?.addEventListener("click", () => {
     .then(res => res.json())
     .then(data => {
         if (data.success) {
-        alert("Order placed! Pickup: " + pickupTime);
+        alert(`Order ${data.order_number} placed!\nTotal: ₱${Number(data.total).toFixed(2)}\nPick-up: ${pickupTime}`
+            + (data.signed_in ? "\nYou can track it in My Orders." : ""));
         cart = [];
         renderOrder();
         document.getElementById("name").value = "";
@@ -311,5 +339,21 @@ document.querySelector(".place-order-btn")?.addEventListener("click", () => {
         alert(data.message || "Something went wrong.");
         }
     })
-    .catch(() => alert("Network error. Try again."));
-});   
+    .catch(() => alert("Network error. Try again."))
+    .finally(() => { orderButton.disabled = false; });
+});
+
+// --- My Orders status filter ---
+const orderFilters = document.querySelectorAll('input[name="order-status"]');
+
+orderFilters.forEach((filter) => {
+    filter.addEventListener("change", () => {
+        let visibleCount = 0;
+        document.querySelectorAll(".order-record").forEach((order) => {
+            const isVisible = filter.value === "all" || order.dataset.orderStatus === filter.value;
+            order.classList.toggle("d-none", !isVisible);
+            if (isVisible) visibleCount += 1;
+        });
+        document.querySelector("#orders-empty-state").hidden = visibleCount > 0;
+    });
+});
