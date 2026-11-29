@@ -1,3 +1,14 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
+
+<!-- Bootstrap framework and page scripts -->
+<script src="../assets/bootstrap/bootstrap.min.js"></script>
+<script src="../assets/js/script.js" defer></script>
+<link rel="stylesheet" href="../assets/styles/bootstrap-custom-prefixed.css">
+
+<!-- Shared site styles -->
 <link rel="stylesheet" href="../assets/styles/style.css">
 
 <header class="bg-white shadow-sm sticky-top">
@@ -85,7 +96,7 @@
                             <input class="form-control search-input " type="search" placeholder="Search"
                                 aria-label="Search menu, orders, or help...">
                         </form>
-                        <a href="index.html"
+                        <a href="index.php"
                             class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
                         <a href="#"
                             class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My
