@@ -1,8 +1,7 @@
 <?php
-// Sends email through SMTP using PHP's cURL extension. Settings: config/mail.php
 
 function mail_settings(): ?array {
-    $file = __DIR__ . '/../config/mail.php';
+    $file = __DIR__ . '/../config/mail.example.php';
     return is_file($file) ? require $file : null;
 }
 

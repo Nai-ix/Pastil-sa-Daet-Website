@@ -1,4 +1,20 @@
-<?php $on_orders = basename($_SERVER['SCRIPT_NAME']) === 'myorders.php'; ?>
+<?php
+    // Which nav link is highlighted, and the "You're on ..." label, for each page.
+    $nav_pages = [
+        'home.php'        => ['home',    'Home'],
+        'menu.php'        => ['menu',    'Menu & Order'],
+        'about.html'      => ['about',   'About us'],
+        'contact.php'    => ['contact', 'Contact'],
+        'myorders.php'    => ['',        'My Orders'],
+        'order-details.php' => ['',      'Order details'],
+        'faq.php'         => ['',        'FAQ'],
+        'news-promos.php' => ['',        'News & Promos'],
+        'delivery-apps.php' => ['',      'Delivery apps'],
+        'privacy-policy.php' => ['',     'Privacy Policy'],
+    ];
+    [$nav_active, $nav_label] = $nav_pages[basename($_SERVER['SCRIPT_NAME'])] ?? ['', 'Pastil sa Daet'];
+    $on_orders = $nav_label === 'My Orders';
+?>
 <!-- Shared site styles -->
 <link rel="stylesheet" href="../assets/styles/style.css">
 
@@ -54,26 +70,26 @@
                     <!-- Mobile-only page indicator -->
                     <div class="d-lg-none d-flex justify-content-between align-items-center mb-3">
                         <h1 id="offcanvasNavbarLabel" class="fw-bold">Navigation</h1>
-                        <p class="my-2 text-grey">You're on <?= $on_orders ? 'My Orders' : 'Menu &amp; Order' ?></p>
+                        <p class="my-2 text-grey">You're on <?= htmlspecialchars($nav_label, ENT_QUOTES, 'UTF-8') ?></p>
                     </div>
 
                     <!-- Main page navigation -->
                     <ul class="navbar-nav justify-content-center align-items-stretch">
                         <li class="nav-item d-flex flex-column">
-                            <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold"
-                                href="home.php">Home</a>
+                            <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn <?= $nav_active === 'home' ? 'active ' : '' ?>text-dark fw-bold"
+                                <?= $nav_active === 'home' ? 'aria-current="page"' : '' ?> href="home.php">Home</a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $on_orders ? '' : 'active' ?> text-grey"
-                                <?= $on_orders ? '' : 'aria-current="page"' ?> href="menu.php">Menu &amp; Order</a>
+                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $nav_active === 'menu' ? 'active' : '' ?> text-grey"
+                                <?= $nav_active === 'menu' ? 'aria-current="page"' : '' ?> href="menu.php">Menu &amp; Order</a>
                         </li>
                         <li class="nav-item  ">
-                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey"
-                                href="about.html">About us</a>
+                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $nav_active === 'about' ? 'active' : '' ?> text-grey"
+                                <?= $nav_active === 'about' ? 'aria-current="page"' : '' ?> href="about.html">About us</a>
                         </li>
                         <li class="nav-item  ">
-                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey"
-                                href="contact.html">Contact</a>
+                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $nav_active === 'contact' ? 'active' : '' ?> text-grey"
+                                <?= $nav_active === 'contact' ? 'aria-current="page"' : '' ?> href="contact.php">Contact</a>
                         </li>
                     </ul>
 

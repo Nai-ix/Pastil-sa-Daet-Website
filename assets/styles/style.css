@@ -520,6 +520,7 @@ img.home-story{
 }
 
 iframe.visit-us-map{
+  border: 1.2px solid #FFFFFF;
   width: 100%;
   height: clamp(220px,40vh,400px);
 }
