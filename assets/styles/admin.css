@@ -1507,9 +1507,17 @@ input:checked + .slider::before {
 /* Products: list on the left, add form on the right */
 .drop-photo-box { border-color: #4D7C0F; min-height: 130px; justify-content: center; }
 #addForm .form-control, #addForm .form-select { border-color: var(--search-border); }
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .products-list-col { flex: 1 0 0; width: auto; }
   .products-add-col { flex: 0 0 400px; width: 400px; }
 }
 .admin-card-message .msg-unread-row { background: transparent; border-left: 0; border-radius: 0; padding-left: 0 !important; }
 .thumb-empty { font-size: .65rem; line-height: 1.1; text-align: center; }
+
+/* Orders: the table sits directly on the page */
+.orders-table { background: #fff; border-radius: 8px; }
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .products-list-col { min-width: 0; }
+  .products-add-col { flex-basis: 340px; width: 340px; }
+  .products-list-col .admin-table th, .products-list-col .admin-table td { padding-left: 10px; padding-right: 10px; }
+}

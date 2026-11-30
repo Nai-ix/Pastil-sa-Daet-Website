@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Card -->
     <div class="login-card mt-7">
         <div class="mb-3">
-            <span class="admin-badge-login">Admin Dashboard</span>
+            <span class="admin-badge-login">Admin dashboard</span>
         </div>
         <h2>Admin sign in</h2>
         <p class="login-desc">For Pastil sa Daet staff only.</p>
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="password" class="form-label">
                         <b>Password</b>
                     </label>
-                    <a href="" class="redline">Forgot Password?</a>
+                    <a href="" class="redline">Forgot password?</a>
                 </div>
                     <div class="passField">
                         <input type="password"
@@ -97,12 +97,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </script>
             </div>
             <button type="submit" class="btn-login">Sign in</button>
-            <a href="#" class="redline text-center d-block pt-3">Back to  website</a>
+            <a href="costumer/home.php" class="redline text-center d-block pt-3">Back to website</a>
         </form>
-    </div>
-
-    <div class="login-footer">
-        © 2026 Pastil sa Daet · Admin Panel
     </div>
 </div>
 

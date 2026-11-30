@@ -276,14 +276,13 @@ $current_index = $order ? array_search($order['status'], $step_keys, true) : fal
                             <div class="mb-2"><?= htmlspecialchars(ucfirst($order['service_type'] ?? 'take-out')) ?></div>
 
                             <div class="small text-muted">Pick-up time</div>
-                            <div class="<?= array_key_exists('notes', $order) ? 'mb-2' : '' ?>">
-                                <?= htmlspecialchars($order['pickup_time'] ?: 'As soon as possible') ?>
+                            <div class="mb-2">
+                                <?php $pickup = $order['pickup_time'] ?: 'As soon as possible'; ?>
+                                <?= htmlspecialchars(preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $pickup) ? date('g:i A', strtotime($pickup)) : $pickup) ?>
                             </div>
 
-                            <?php if (array_key_exists('notes', $order)): ?>
-                                <div class="small text-muted">Notes</div>
-                                <div><?= $order['notes'] ? nl2br(htmlspecialchars($order['notes'])) : 'No notes from the customer' ?></div>
-                            <?php endif; ?>
+                            <div class="small text-muted">Notes</div>
+                            <div><?= !empty($order['notes']) ? nl2br(htmlspecialchars($order['notes'])) : 'No notes from the customer' ?></div>
                         </div>
 
                     </div>

@@ -1,5 +1,5 @@
 <?php
-$current = $active_page ?? basename($_SERVER['PHP_SELF']);
+$sidebar_current = $active_page ?? basename($_SERVER['PHP_SELF']);
 $unread_messages = isset($pdo)
     ? (int)$pdo->query('SELECT COUNT(*) FROM messages WHERE is_read = 0')->fetchColumn()
     : 0;
@@ -17,7 +17,7 @@ $nav_items = [
     ['file' => 'admin-gallery.php',   'icon' => '', 'label' => 'Gallery'],
 ];
 
-function render_sidebar_inner($current, $nav_items, $nav_counts) { ?>
+function render_sidebar_inner($sidebar_current, $nav_items, $nav_counts) { ?>
     
     <!-- Brand -->
     <a href="admin-dashboard.php" class="sidebar-brand mb-2 ">
@@ -31,7 +31,7 @@ function render_sidebar_inner($current, $nav_items, $nav_counts) { ?>
     <!-- Nav -->
     <ul class="list-unstyled d-flex flex-column gap-1 flex-grow-1 mb-0">
         <?php foreach ($nav_items as $item):
-            $active = ($current === $item['file']);
+            $active = ($sidebar_current === $item['file']);
         ?>
         <li>
             <a href="<?= $item['file'] ?>"
@@ -61,7 +61,7 @@ function render_sidebar_inner($current, $nav_items, $nav_counts) { ?>
 <?php } ?>
 
 <aside class="admin-sidebar d-none d-lg-flex flex-column">
-    <?php render_sidebar_inner($current, $nav_items, $nav_counts); ?>
+    <?php render_sidebar_inner($sidebar_current, $nav_items, $nav_counts); ?>
 </aside>
 
 <div class="offcanvas offcanvas-start admin-offcanvas d-flex flex-column p-3"
@@ -77,7 +77,7 @@ function render_sidebar_inner($current, $nav_items, $nav_counts) { ?>
                 aria-label="Close"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column p-0 pt-1">
-        <?php render_sidebar_inner($current, $nav_items, $nav_counts); ?>
+        <?php render_sidebar_inner($sidebar_current, $nav_items, $nav_counts); ?>
     </div>
 </div>
 <script src="../assets/js/admin-search.js" defer></script>

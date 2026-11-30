@@ -55,7 +55,8 @@ foreach ($stmt->fetchAll() as $row) {
         'customer'   => $row['customer_name'],
         'items'      => $row['items'] ?? '—',
         'service'    => ucfirst($row['service_type']),
-        'pickup'     => $row['pickup_time'],
+        // Saved as 13:05; shown as 1:05 PM.
+        'pickup'     => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $row['pickup_time']) ? date('g:i A', strtotime($row['pickup_time'])) : $row['pickup_time'],
         'total'      => '₱' . number_format((float)$row['total_amount'], 2),
         'status_key' => $row['status'],
         'status'     => $status_map[$row['status']] ?? $row['status'],
@@ -107,7 +108,7 @@ $orders = $visible;
                 </button>
         </nav>
 
-        <div class="admin-card">
+        <div class="orders-table">
             <div class="table-responsive">
                 <table class="admin-table">
                     <thead>
@@ -131,11 +132,11 @@ $orders = $visible;
 
                         <?php foreach ($visible as $o): ?>
                         <tr data-search="<?= htmlspecialchars(mb_strtolower($o['id'] . ' ' . $o['customer'] . ' ' . $o['items'] . ' ' . $o['status'] . ' ' . $o['total'] . ' ' . $o['date'])) ?>">
-                            <td><a href="admin-order-details.php?id=<?= $o['db_id'] ?>" class="text-reset text-decoration-none">#<?= htmlspecialchars($o['id']) ?></a></td>
+                            <td class="text-nowrap"><a href="admin-order-details.php?id=<?= $o['db_id'] ?>" class="text-reset text-decoration-none">#<?= htmlspecialchars($o['id']) ?></a></td>
                             <td><?= htmlspecialchars($o['customer']) ?></td>
                             <td class="d-none d-md-table-cell"><?= htmlspecialchars($o['items']) ?></td>
-                            <td class="d-none d-lg-table-cell"><?= htmlspecialchars($o['service']) ?></td>
-                            <td class="d-none d-sm-table-cell"><?= htmlspecialchars($o['pickup']) ?></td>
+                            <td class="d-none d-lg-table-cell text-nowrap"><?= htmlspecialchars($o['service']) ?></td>
+                            <td class="d-none d-sm-table-cell text-nowrap"><?= htmlspecialchars($o['pickup']) ?></td>
                             <td><?= $o['total'] ?></td>
                             <td>
                                 <span class="badge-status <?= $badge_class[$o['status_key']] ?? '' ?>">

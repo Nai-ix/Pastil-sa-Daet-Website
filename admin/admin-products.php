@@ -238,7 +238,7 @@ $products = $pdo->query("
                             <input type="text" name="product_name" class="form-control"
                                    placeholder="e.g. Pastil" required>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <label class="form-label fw-semibold label-sm">Category *</label>
                             <select name="category_id" class="form-select" required>
                                 <option value="" disabled selected>Select a category</option>
@@ -247,7 +247,7 @@ $products = $pdo->query("
                                 <?php endforeach; ?>
                             </select>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-12">
                             <label class="form-label fw-semibold label-sm">Price (&#8369;) *</label>
                             <input type="number" step="0.50" name="price" class="form-control"
                                    placeholder="0.00" min="0" required>
@@ -261,7 +261,7 @@ $products = $pdo->query("
                             </select>
                         </div>
                         <div class="col-12">
-                            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 setting-box">
+                            <div class="d-flex align-items-center justify-content-between">
                                 <div>
                                     <div class="fw-semibold label-sm">Show in Customer favorites</div>
                                     <div class="hint-text">Home page, up to 3 products</div>
@@ -278,10 +278,9 @@ $products = $pdo->query("
                                       placeholder="Short description for the menu card"></textarea>
                         </div>
                         <div class="col-12">
-                            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 setting-box">
+                            <div class="d-flex align-items-center justify-content-between">
                                 <div>
                                     <div class="fw-semibold label-sm">Available for ordering</div>
-                                    <div class="hint-text">Customers can order this item</div>
                                 </div>
                                 <label class="switch">
                                     <input type="checkbox" name="is_available" checked>
