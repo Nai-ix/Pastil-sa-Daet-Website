@@ -65,7 +65,7 @@
                     <div class="accordion-item faq-item" data-faq-category="pickup">
                         <h2 class="accordion-header" id="faq-heading-1">
                             <button class="accordion-button text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-collapse-1" aria-expanded="true" aria-controls="faq-collapse-1">
-                                Can I order ahead for pick-up?
+                                Can I Order Now for pick-up?
                             </button>
                         </h2>
                         <div id="faq-collapse-1" class="accordion-collapse collapse show" aria-labelledby="faq-heading-1">
@@ -83,7 +83,7 @@
                         </h2>
                         <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2">
                             <div class="accordion-body text-grey">
-                                Yes. Our partner, Delive Ren, delivers. Message our Facebook page, Pastil sa Daet CNSC Branch, to arrange it. See the <a href="delivery-apps.php" class="text-danger text-decoration-underline">Delivery</a> page. You can also order ahead for pick-up or dine in at our shop.
+                                Yes. Our partner, Delive Ren, delivers. Message our Facebook page, Pastil sa Daet CNSC Branch, to arrange it. See the <a href="delivery-apps.php" class="text-danger text-decoration-underline">Delivery</a> page. You can also Order Now for pick-up or dine in at our shop.
                             </div>
                         </div>
                     </div>
@@ -135,7 +135,7 @@
                         </h2>
                         <div id="faq-collapse-6" class="accordion-collapse collapse" aria-labelledby="faq-heading-6">
                             <div class="accordion-body text-grey">
-                                You can pay in person when you pick up or dine in at our shop. For delivery, the payment details are arranged with us and our delivery partner when you message our Facebook page.
+                                You can pay in person when you pick up or dine in at our shop. For delivery, you can pay by GCash or cash on delivery (COD) with our delivery partner, Delive Ren.
                             </div>
                         </div>
                     </div>

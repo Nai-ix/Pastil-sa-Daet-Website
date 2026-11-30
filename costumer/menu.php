@@ -89,7 +89,7 @@
             <div class="container">
                 <div class="row">
                     <h1 class="text-primary fw-bold">Menu & Order</h1>
-                    <p class="text-primary">Order ahead and pick it up when it suits you.</p>
+                    <p class="text-primary">Order Now and pick it up when it suits you.</p>
                 </div>
             </div>
         </section>

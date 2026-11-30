@@ -158,18 +158,18 @@
                         
                         <div class="titlebar">
                             <h1 class="my-4 hero-title">Pastil made fresh, ready when you are.</h1>
-                            <p class="text-white">Order ahead for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
+                            <p class="text-white">Order Now for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
                         </div>
 
                         <div class="hero-btn mb-4">
-                            <a href="menu.php" class="greenbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none ">Orders ahead</a>
+                            <a href="menu.php" class="greenbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none ">Order Now</a>
                             <a href="menu.php" class="stmbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none   ">See the menu</a>
                         </div>
                         
                     </div>
 
                     <div class="col-lg-6 col-sm-12">
-                        <img class="rounded hero-img" src="../assets/images/photoplaceholder.png" alt="Hero food image" >
+                        <img class="rounded hero-img" src="../assets/images/Foods/070c365e-4b44-4abc-8041-1cbfddc72b7c.jpg" alt="Hero food image" >
                     </div>
                 </div>
             </div>
@@ -279,7 +279,7 @@
             <div class="container">
                 <div class="row px-lg-5">
                     <div class="col-lg-12">
-                        <h2 class="fw-bold ">Order ahead in three steps</h2>
+                        <h2 class="fw-bold ">Order Now in three steps</h2>
                         <p class="text-grey m-0">Skip the wait. Choose your items, set a pick-up time, and we’ll have it ready.</p>
                     </div>
                 </div>
@@ -376,25 +376,12 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="faq-heading-one">
                                 <button class="accordion-button text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-one" aria-expanded="true" aria-controls="faq-one">
-                                    Can I order ahead for pick-up?
+                                    Can I Order Now for pick-up?
                                 </button>
                                 </h2>
                                 <div id="faq-one" class="accordion-collapse collapse show" aria-labelledby="faq-heading-one">
                                 <div class="accordion-body text-grey">
                                     Yes. Choose your items, set a pick-up time that fits your schedule, and we’ll have your order ready.
-                                </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="faq-heading-two">
-                                <button class="accordion-button collapsed text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-two" aria-expanded="false" aria-controls="faq-two">
-                                    Do you deliver?
-                                </button>
-                                </h2>
-                                <div id="faq-two" class="accordion-collapse collapse" aria-labelledby="faq-heading-two">
-                                <div class="accordion-body text-grey">
-                                    Yes
                                 </div>
                                 </div>
                             </div>
@@ -407,10 +394,24 @@
                                 </h2>
                                 <div id="faq-three" class="accordion-collapse collapse" aria-labelledby="faq-heading-three">
                                 <div class="accordion-body text-grey">
-                                    Di ko rin alam, ikaw alam mo?    
+                                    Our bundle promo is offered every day. Ask for today’s bundle or order it ahead.    
                                 </div>
                                 </div>
                             </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq-heading-two">
+                                <button class="accordion-button collapsed text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-two" aria-expanded="false" aria-controls="faq-two">
+                                    Do you deliver?
+                                </button>
+                                </h2>
+                                <div id="faq-two" class="accordion-collapse collapse" aria-labelledby="faq-heading-two">
+                                <div class="accordion-body text-grey">
+                                    Yes. For delivery, order through our partners.
+                                </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>                    
                 </div>

@@ -660,6 +660,10 @@ img.card-img-top.menu{
   padding-right:0;
 }
 
+.red {
+  font: #B91C1C;
+}
+
 .search-bar.off-can{
   display: flex;
   width: 136px;

@@ -59,9 +59,9 @@
                         <p class="text-grey my-2 ms-0">Ask about visiting the shop, the daily bundle, or share feedback on your meal.</p>
 
                         <p class="card-text text-grey m-0">Phone</p>
-                        <p class="card-text">[Phone number to be confirmed]</p>
+                        <p class="card-text">09083428205</p>
                         <p class="card-text text-grey m-0">Email</p>
-                        <p class="card-text ">[Email address to be confirmed]</p>
+                        <p class="card-text ">ericocta2424@gmail.com</p>
                         <p class="card-text text-grey m-0">Social</p>
                         <p class="card-text ">Facebook / Messenger: Pastil sa Daet CNSC Branch</p>
                         <div class="bg-whitegreen p-3 rounded">
@@ -151,10 +151,10 @@
                 <div class="row justify-content-center align-items-center px-lg-5">
                     <div class="col-lg-9">
                         <h2 class="fw-bold mb-2">A meal that fits your day.</h2>
-                        <p class="mb-0">Dine in, take it to go, or order ahead for pick-up. For delivery, message our Facebook page.</p>
+                        <p class="mb-0">Dine in, take it to go, or Order Now for pick-up. For delivery, message our Facebook page.</p>
                     </div>
                     <div class="col-lg-3 d-flex justify-content-lg-end mt-3 mt-lg-0">
-                        <a href="menu.php" class="btn redbutton fw-bold px-4 py-2 rounded-pill text-decoration-none">Order ahead</a>
+                        <a href="menu.php" class="btn redbutton fw-bold px-4 py-2 rounded-pill text-decoration-none">Order Now</a>
                     </div>
                 </div>
             </div>

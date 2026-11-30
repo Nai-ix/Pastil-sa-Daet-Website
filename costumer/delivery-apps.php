@@ -45,7 +45,7 @@
                     <div class="col-12 col-md-8 col-lg-6">
                         <article class="card h-100">
                             <div class="card-body p-3 p-md-4 d-flex flex-column align-items-start">
-                                <span class="badge bg-whitegreen text-dark border rounded-3 px-3 py-2 mb-3">Delivery partner</span>
+                                <img src="../assets/images/Delive_Ren.jpg" alt="Delive Ren Services logo" width="140" height="140" class="rounded-circle border mb-3">
                                 <h2 class="h5 fw-bold mb-2">Delive Ren</h2>
                                 <p class="text-grey mb-2">Delive Ren delivers Pastil sa Daet orders.</p>
                                 <ol class="text-grey mb-4 ps-3">
@@ -53,7 +53,12 @@
                                     <li>Tell us what you want to order and where to deliver it.</li>
                                     <li>We confirm your order and arrange the delivery with Delive Ren.</li>
                                 </ol>
-                                <!-- TODO: put the Facebook page link in the href below -->
+                                <dl class="row w-100 small mb-4">
+                                    <dt class="col-5 text-grey fw-normal">Delive Ren contact</dt>
+                                    <dd class="col-7 fw-bold">0963 028 3936</dd>
+                                    <dt class="col-5 text-grey fw-normal mb-0">Payment</dt>
+                                    <dd class="col-7 fw-bold mb-0">GCash or cash on delivery (COD)</dd>
+                                </dl>
                                 <a href="https://www.facebook.com/messages/t/100070679665906" class="btn redbutton rounded-pill fw-bold px-4 mt-auto">Message us on Messenger</a>
                             </div>
                         </article>
@@ -61,7 +66,7 @@
                 </div>
 
                 <div class="card bg-whitegreen border-0 rounded-4 p-3 p-md-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-                    <p class="mb-0 fw-bold">Prefer to pick up? Order ahead on Menu &amp; Order and skip the wait.</p>
+                    <p class="mb-0 fw-bold">Prefer to pick up? Order Now on Menu &amp; Order and skip the wait.</p>
                     <a href="menu.php" class="btn greenbutton vfmenu rounded-pill fw-bold px-4 text-nowrap">Menu &amp; Order</a>
                 </div>
             </div>
