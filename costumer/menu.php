@@ -15,8 +15,20 @@
                                 ORDER BY p.id DESC
                             ")->fetchAll();
 
-    // "Order again" from My Orders: only the signed-in customer's own order.
+    // "Add" buttons on the Home page open the menu with that item in the order.
     $reorder = null;
+    $add_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
+    if ($add_id) {
+        $reorder = ['items' => [], 'skipped' => 1, 'note' => 'That item is not available right now.'];
+        foreach ($products as $row) {
+            if ((int)$row['id'] === $add_id && $row['is_available']) {
+                $reorder = ['items' => [['id' => (string)$row['id'], 'name' => $row['name'],
+                                         'price' => (float)$row['price'], 'qty' => 1]], 'skipped' => 0];
+            }
+        }
+    }
+
+    // "Order again" from My Orders: only the signed-in customer's own order.
     $reorder_id = filter_input(INPUT_GET, 'reorder', FILTER_VALIDATE_INT);
     if ($reorder_id && !empty($_SESSION['user_id'])) {
         $stmt = $pdo->prepare('SELECT i.quantity, p.id, p.name, p.price, p.is_available
@@ -211,7 +223,7 @@
                         <div class="row">
                             <ul class="col-6">
                                 <li><p class="text-primary m-0 fw-bold">Explore</p></li>
-                                <li><a href="home.html" class="footer-link text-grey">Home</a></li>
+                                <li><a href="home.php" class="footer-link text-grey">Home</a></li>
                                 <li><a href="menu.php" class="footer-link text-grey">Menu & Order</a></li>
                                 <li><a href="about.html" class="footer-link text-grey">About us</a></li>
                                 <li><a href="contact.html" class="footer-link text-grey">News & Promos</a></li>

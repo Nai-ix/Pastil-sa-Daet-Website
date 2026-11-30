@@ -6,7 +6,7 @@
     <nav class="navbar navbar-expand-lg navbar-light ">
         <div class="container">
             <!-- Brand logo and name -->
-            <a class="navbar-brand text-dark fw-bold me-xl-5" href="home.html">
+            <a class="navbar-brand text-dark fw-bold me-xl-5" href="home.php">
                 <img src="../assets/images/icon.jpg" alt="Logo"
                     class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
 
@@ -29,7 +29,7 @@
 
                 <!-- Offcanvas header with brand, mobile search, and close control -->
                 <div class="offcanvas-header border-bottom mx-3 p-0">
-                    <a class="navbar-brand fs-3 text-dark fw-bold" href="home.html">
+                    <a class="navbar-brand fs-3 text-dark fw-bold" href="home.php">
                         <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50"
                             class="d-inline-block align-text-center">Pastil sa Daet</a>
 
@@ -61,7 +61,7 @@
                     <ul class="navbar-nav justify-content-center align-items-stretch">
                         <li class="nav-item d-flex flex-column">
                             <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold"
-                                href="home.html">Home</a>
+                                href="home.php">Home</a>
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $on_orders ? '' : 'active' ?> text-grey"

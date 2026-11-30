@@ -24,6 +24,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
     $best     = $label === 'best_seller' ? 1 : 0;
     $promo    = $label === 'daily_promo' ? 1 : 0;
 
+    $favorite  = isset($_POST['is_favorite']) ? 1 : 0;
+    $fav_full  = false;
+    if ($favorite && (int)$pdo->query('SELECT COUNT(*) FROM products WHERE is_favorite = 1')->fetchColumn() >= 3) {
+        $favorite = 0;
+        $fav_full = true;
+    }
+
     if ($name && $cat_id && $price > 0) {
         $image = '';
         if (!empty($_FILES['photo_file']['name']) && $_FILES['photo_file']['error'] === UPLOAD_ERR_OK) {
@@ -39,10 +46,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_product'])) {
             }
         }
 
-        $stmt = $pdo->prepare('INSERT INTO products (category_id, name, description, price, image, is_available, is_best_seller, is_daily_promo)
-                                VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-        $stmt->execute([$cat_id, $name, $desc, $price, $image, $avail, $best, $promo]);
+        $stmt = $pdo->prepare('INSERT INTO products (category_id, name, description, price, image, is_available, is_best_seller, is_daily_promo, is_favorite)
+                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute([$cat_id, $name, $desc, $price, $image, $avail, $best, $promo, $favorite]);
         $success_msg = 'Product "' . htmlspecialchars($name) . '" added successfully!';
+        if ($fav_full) {
+            $success_msg .= ' Customer favorites already has 3 products, so this one was not added there.';
+        }
     } else {
         $error_msg = 'Please fill in all required fields (name, category, price).';
     }
@@ -74,7 +84,8 @@ if (isset($_GET['updated'])) {
 }
 
 $products = $pdo->query("
-    SELECT p.id, p.name, c.name AS category, p.price, p.is_available, p.image, p.description, p.category_id
+    SELECT p.id, p.name, c.name AS category, p.price, p.is_available, p.image, p.description, p.category_id,
+           p.is_best_seller, p.is_daily_promo, p.is_favorite
     FROM products p
     LEFT JOIN categories c ON c.id = p.category_id
     ORDER BY p.id DESC
@@ -168,7 +179,17 @@ $products = $pdo->query("
                                 </div>
                                 <?php endif; ?>
                             </td>
-                            <td><?= htmlspecialchars($prod['name']) ?></td>
+                            <td>
+                                <?= htmlspecialchars($prod['name']) ?>
+                                <?php $tags = array_filter([
+                                    $prod['is_favorite'] ? '★ Favorite' : '',
+                                    $prod['is_best_seller'] ? 'Best seller' : '',
+                                    $prod['is_daily_promo'] ? 'Daily promo' : '',
+                                ]); ?>
+                                <?php if ($tags): ?>
+                                <div class="hint-text"><?= htmlspecialchars(implode(' · ', $tags)) ?></div>
+                                <?php endif; ?>
+                            </td>
                             <td class="d-none d-sm-table-cell muted">
                                 <?= htmlspecialchars($prod['category'] ?? '—') ?>
                             </td>
@@ -238,6 +259,18 @@ $products = $pdo->query("
                                 <option value="best_seller">Best seller</option>
                                 <option value="daily_promo">Daily promo</option>
                             </select>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex align-items-center justify-content-between p-3 rounded-3 setting-box">
+                                <div>
+                                    <div class="fw-semibold label-sm">Show in Customer favorites</div>
+                                    <div class="hint-text">Home page, up to 3 products</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" name="is_favorite" aria-label="Show in Customer favorites">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-semibold label-sm">Description</label>

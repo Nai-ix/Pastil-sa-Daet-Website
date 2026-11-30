@@ -207,7 +207,7 @@ if (signInLinks.length) {
                 link.addEventListener("click", async (event) => {
                     event.preventDefault();
                     await sendAuth({ action: "logout" });
-                    window.location.href = "home.html";
+                    window.location.href = "home.php";
                 });
             });
         })
@@ -287,14 +287,14 @@ function renderOrder() {
 const reorderData = document.querySelector("#reorder-data");
 
 if (reorderData) {
-    const { items, skipped } = JSON.parse(reorderData.textContent);
+    const { items, skipped, note: skippedNote } = JSON.parse(reorderData.textContent);
     cart = items;
     renderOrder();
     if (skipped) {
         const note = document.createElement("p");
         note.className = "small text-danger";
         note.setAttribute("role", "status");
-        note.textContent = "Some items from that order are not available now, so they were not added.";
+        note.textContent = skippedNote || "Some items from that order are not available now, so they were not added.";
         document.querySelector(".order-summary").after(note);
     }
     // Refreshing the page should not add the old order again.

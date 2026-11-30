@@ -32,9 +32,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $best   = $label === 'best_seller' ? 1 : 0;
     $promo  = $label === 'daily_promo' ? 1 : 0;
     $image  = $product['image'];
+    $favorite = isset($_POST['is_favorite']) ? 1 : 0;
+
+    $others = $pdo->prepare('SELECT COUNT(*) FROM products WHERE is_favorite = 1 AND id <> ?');
+    $others->execute([$id]);
+    $fav_full = $favorite && (int)$others->fetchColumn() >= 3;
 
     if (!$name || !$cat_id || $price <= 0) {
         $error_msg = 'Please fill in all required fields (name, category, price).';
+    } elseif ($fav_full) {
+        $error_msg = 'Customer favorites already has 3 products. Turn it off on one of them first.';
     } elseif (!empty($_FILES['photo']['name'])) {
         $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION));
         $ok  = $_FILES['photo']['error'] === UPLOAD_ERR_OK
@@ -57,9 +64,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$error_msg) {
         $pdo->prepare('UPDATE products
                        SET name = ?, category_id = ?, description = ?, price = ?, image = ?,
-                           is_available = ?, is_best_seller = ?, is_daily_promo = ?
+                           is_available = ?, is_best_seller = ?, is_daily_promo = ?, is_favorite = ?
                        WHERE id = ?')
-            ->execute([$name, $cat_id, $desc, $price, $image, $avail, $best, $promo, $id]);
+            ->execute([$name, $cat_id, $desc, $price, $image, $avail, $best, $promo, $favorite, $id]);
         header('Location: admin-products.php?updated=1');
         exit;
     }
@@ -68,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $product = array_merge($product, [
         'name' => $name, 'category_id' => $cat_id, 'price' => $price, 'description' => $desc,
         'is_available' => $avail, 'is_best_seller' => $best, 'is_daily_promo' => $promo,
+        'is_favorite' => $favorite,
     ]);
 }
 ?>
@@ -159,6 +167,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <option value="best_seller" <?= $product['is_best_seller'] ? 'selected' : '' ?>>Best seller</option>
                             <option value="daily_promo" <?= !$product['is_best_seller'] && $product['is_daily_promo'] ? 'selected' : '' ?>>Daily promo</option>
                         </select>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div>
+                            <span class="fw-semibold label-sm">Show in Customer favorites</span>
+                            <div class="hint-text">Home page, up to 3 products</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" name="is_favorite" aria-label="Show in Customer favorites" <?= !empty($product['is_favorite']) ? 'checked' : '' ?>>
+                            <span class="slider"></span>
+                        </label>
                     </div>
 
                     <div class="d-flex align-items-center justify-content-between mb-3">
