@@ -9,7 +9,7 @@
         'order-details.php' => ['',      'Order details'],
         'faq.php'         => ['',        'FAQ'],
         'news-promos.php' => ['',        'News & Promos'],
-        'delivery-apps.php' => ['',      'Delivery apps'],
+        'delivery-apps.php' => ['',      'Delivery'],
         'privacy-policy.php' => ['',     'Privacy Policy'],
     ];
     [$nav_active, $nav_label] = $nav_pages[basename($_SERVER['SCRIPT_NAME'])] ?? ['', 'Pastil sa Daet'];

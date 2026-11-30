@@ -108,7 +108,11 @@ try {
         }
     }
 
-    echo json_encode(['success' => true, 'order_number' => $orderNumber, 'total' => $total, 'signed_in' => $userId !== null]);
+    // Remember this order for this browser, so guests can open Order Placed / Order Details.
+    $_SESSION['last_order_id']  = $orderId;
+    $_SESSION['placed_orders']  = array_slice(array_merge($_SESSION['placed_orders'] ?? [], [$orderId]), -20);
+
+    echo json_encode(['success' => true, 'redirect' => 'order-placed.php', 'order_number' => $orderNumber, 'total' => $total, 'signed_in' => $userId !== null]);
 } catch (PDOException $e) {
     error_log($e->getMessage());
     fail('Something went wrong. Please try again.', 500);

@@ -4,7 +4,7 @@
     <!-- Page metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastil sa Daet | Delivery Apps</title>
+    <title>Pastil sa Daet | Delivery</title>
 
     <!-- External fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,8 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        <h1 class="text-primary fw-bold">Delivery apps</h1>
-                        <p class="text-primary mb-0">Prefer delivery? Order through our partner apps.</p>
+                        <h1 class="text-primary fw-bold">Delivery</h1>
+                        <p class="text-primary mb-0">Prefer delivery? Arrange it through our Facebook page with our partner, Delive Ren.</p>
                     </div>
                 </div>
             </div>
@@ -41,25 +41,20 @@
         <!-- Partner delivery app cards and pick-up fallback -->
         <section class="py-5">
             <div class="container">
-                <div class="row g-4 mb-4">
-                    <div class="col-12 col-md-6">
+                <div class="row g-4 mb-4 justify-content-center">
+                    <div class="col-12 col-md-8 col-lg-6">
                         <article class="card h-100">
                             <div class="card-body p-3 p-md-4 d-flex flex-column align-items-start">
-                                <span class="badge bg-whitegreen text-dark border rounded-3 px-3 py-2 mb-3">LOGO</span>
-                                <h2 class="h5 fw-bold mb-2">[Delivery partner 1]</h2>
-                                <p class="text-grey mb-4">Order Pastil sa Daet on [Delivery partner 1]. Delivery fees and times are set by the app.</p>
-                                <a href="#" class="btn redbutton rounded-pill fw-bold px-4 mt-auto">Open [Delivery partner 1]</a>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <article class="card h-100">
-                            <div class="card-body p-3 p-md-4 d-flex flex-column align-items-start">
-                                <span class="badge bg-whitegreen text-dark border rounded-3 px-3 py-2 mb-3">LOGO</span>
-                                <h2 class="h5 fw-bold mb-2">[Delivery partner 2]</h2>
-                                <p class="text-grey mb-4">Order Pastil sa Daet on [Delivery partner 2]. Delivery fees and times are set by the app.</p>
-                                <a href="#" class="btn redbutton rounded-pill fw-bold px-4 mt-auto">Open [Delivery partner 2]</a>
+                                <span class="badge bg-whitegreen text-dark border rounded-3 px-3 py-2 mb-3">Delivery partner</span>
+                                <h2 class="h5 fw-bold mb-2">Delive Ren</h2>
+                                <p class="text-grey mb-2">Delive Ren delivers Pastil sa Daet orders.</p>
+                                <ol class="text-grey mb-4 ps-3">
+                                    <li>Message our Facebook page, <b>Pastil sa Daet CNSC Branch</b>, on Messenger.</li>
+                                    <li>Tell us what you want to order and where to deliver it.</li>
+                                    <li>We confirm your order and arrange the delivery with Delive Ren.</li>
+                                </ol>
+                                <!-- TODO: put the Facebook page link in the href below -->
+                                <a href="https://www.facebook.com/messages/t/100070679665906" class="btn redbutton rounded-pill fw-bold px-4 mt-auto">Message us on Messenger</a>
                             </div>
                         </article>
                     </div>

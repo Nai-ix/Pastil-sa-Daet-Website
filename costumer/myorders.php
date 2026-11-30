@@ -31,28 +31,7 @@
         }
     }
 
-    $statuses = ['new' => 'Order placed', 'preparing' => 'Preparing', 'ready' => 'Ready for pick-up',
-                 'completed' => 'Completed', 'cancelled' => 'Cancelled'];
-    $steps    = ['new' => 'Order placed', 'preparing' => 'Preparing', 'ready' => 'Ready for pick-up', 'completed' => 'Picked up'];
-
-    function e($text): string { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
-    function peso($amount): string { return '₱' . number_format((float)$amount, 2); }
-
-    function placed_label(int $time): string {
-        $zone   = new DateTimeZone('Asia/Manila');
-        $placed = (new DateTime('@' . $time))->setTimezone($zone);
-        $today  = new DateTime('now', $zone);
-        $clock  = $placed->format('g:i A');
-        if ($placed->format('Y-m-d') === $today->format('Y-m-d')) return "Today · placed $clock";
-        if ($placed->format('Y-m-d') === (clone $today)->modify('-1 day')->format('Y-m-d')) return "Yesterday · $clock";
-        $format = $placed->format('Y') === $today->format('Y') ? 'D, M j' : 'D, M j, Y';
-        return $placed->format($format) . " · $clock";
-    }
-
-    // The order form saves times like 13:05; show them as 1:05 PM.
-    function pickup_label(string $text): string {
-        return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $text) ? date('g:i A', strtotime($text)) : $text;
-    }
+    require __DIR__ . '/../include/order-helpers.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -182,6 +161,7 @@
                                     </div>
                                 </details>
 
+                                <a href="order-details.php?id=<?= (int)$order['id'] ?>" class="btn greenbutton vfmenu rounded-pill px-3">Order page</a>
                                 <a href="menu.php?reorder=<?= (int)$order['id'] ?>" class="btn greenbutton rounded-pill px-3">Order again</a>
                             </div>
                         </article>

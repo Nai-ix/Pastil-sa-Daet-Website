@@ -83,7 +83,7 @@
                         </h2>
                         <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2">
                             <div class="accordion-body text-grey">
-                                Yes. For delivery, order through our partner delivery apps on the <a href="delivery-apps.php" class="text-danger text-decoration-underline">Delivery apps</a> page. You can also order ahead for pick-up or dine in at our shop.
+                                Yes. Our partner, Delive Ren, delivers. Message our Facebook page, Pastil sa Daet CNSC Branch, to arrange it. See the <a href="delivery-apps.php" class="text-danger text-decoration-underline">Delivery</a> page. You can also order ahead for pick-up or dine in at our shop.
                             </div>
                         </div>
                     </div>
@@ -135,7 +135,7 @@
                         </h2>
                         <div id="faq-collapse-6" class="accordion-collapse collapse" aria-labelledby="faq-heading-6">
                             <div class="accordion-body text-grey">
-                                You can pay in person when you pick up or dine in at our shop. Delivery orders are paid through our partner delivery apps.
+                                You can pay in person when you pick up or dine in at our shop. For delivery, the payment details are arranged with us and our delivery partner when you message our Facebook page.
                             </div>
                         </div>
                     </div>

@@ -63,7 +63,7 @@
                         <p class="card-text text-grey m-0">Email</p>
                         <p class="card-text ">[Email address to be confirmed]</p>
                         <p class="card-text text-grey m-0">Social</p>
-                        <p class="card-text ">[Social account / link to be confirmed]</p>
+                        <p class="card-text ">Facebook / Messenger: Pastil sa Daet CNSC Branch</p>
                         <div class="bg-whitegreen p-3 rounded">
                             <h5 class="fw-bold">Ready to order?</h5>
                             <p>Choose your meal and set a pick-up time on our Menu & Order page.</p>
@@ -128,9 +128,9 @@
                                 <div class="card h-100 p-3 p-md-4">
                                     <h3 class="h5 card-title fw-bold">Plan your visit</h3>
                                     <p class="card-text text-grey m-0">Address</p>
-                                    <p class="card-text">[Brgy. II F. Pimentel Ave., Daet, Camarines Norte]</p>
+                                    <p class="card-text">F. Pimentel Avenue, Barangay 2, in front of the CNSC waiting shed, behind Pet’s N Hooman, Daet, Camarines Norte</p>
                                     <p class="card-text text-grey m-0">Hours</p>
-                                    <p class="card-text">[Opening hours: to be confirmed with the owner]</p>
+                                    <p class="card-text">8:00 AM – 8:00 PM</p>
                                     <p class="card-text text-grey m-0">Services</p>
                                     <p class="card-text mb-0">Dine-in · Take-out</p>
                                 </div>
@@ -151,7 +151,7 @@
                 <div class="row justify-content-center align-items-center px-lg-5">
                     <div class="col-lg-9">
                         <h2 class="fw-bold mb-2">A meal that fits your day.</h2>
-                        <p class="mb-0">Dine in, take it to go, or order ahead for pick-up. For delivery, use our partner apps.</p>
+                        <p class="mb-0">Dine in, take it to go, or order ahead for pick-up. For delivery, message our Facebook page.</p>
                     </div>
                     <div class="col-lg-3 d-flex justify-content-lg-end mt-3 mt-lg-0">
                         <a href="menu.php" class="btn redbutton fw-bold px-4 py-2 rounded-pill text-decoration-none">Order ahead</a>

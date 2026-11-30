@@ -1,3 +1,17 @@
+<?php
+    // Order Placed: shows the order this browser just placed.
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    header('Cache-Control: no-store');
+    require __DIR__ . '/../db/pastil_db.php';
+    require __DIR__ . '/../include/order-helpers.php';
+
+    $order = !empty($_SESSION['last_order_id']) ? load_order($pdo, (int)$_SESSION['last_order_id']) : null;
+    if (!$order) {            // opened without placing an order
+        header('Location: menu.php');
+        exit;
+    }
+    $signed_in = !empty($_SESSION['user_id']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,25 +47,33 @@
                         <div class="signin-card text-center">
                             <span class="badge oasbadge bg-secondary text-dark rounded-circle fs-5 mb-3" aria-hidden="true">✓</span>
                             <h1 id="order-placed-title" class="h3 fw-bold mb-2">Order placed</h1>
-                            <p class="text-grey mb-4">Thank you! Your order #PD-1047 is placed. We'll have it ready at your pick-up time.</p>
+                            <p class="text-grey mb-4">Thank you, <?= e($order['customer_name']) ?>! Your order #<?= e($order['order_number']) ?> is placed. We'll have it ready at your pick-up time.</p>
 
                             <div class="bg-whitegreen rounded-3 p-3 text-start mb-4 small">
                                 <div class="d-flex justify-content-between mb-1">
                                     <span class="text-grey">Service</span>
-                                    <span class="fw-bold">Take-out</span>
+                                    <span class="fw-bold"><?= e(ucfirst($order['service_type'])) ?></span>
                                 </div>
                                 <div class="d-flex justify-content-between mb-1">
                                     <span class="text-grey">Pick-up time</span>
-                                    <span class="fw-bold">12:30 PM</span>
+                                    <span class="fw-bold"><?= e(pickup_label($order['pickup_time'])) ?></span>
                                 </div>
                                 <div class="d-flex justify-content-between">
                                     <span class="text-grey">Total</span>
-                                    <span class="fw-bold">₱127</span>
+                                    <span class="fw-bold"><?= peso($order['total_amount']) ?></span>
                                 </div>
                             </div>
 
+                            <?php if (!$signed_in): ?>
+                                <p class="text-grey small mb-3">Tip: <a href="index.php" class="text-danger text-decoration-underline">sign in</a> next time to keep all your orders in My Orders.</p>
+                            <?php endif; ?>
+
                             <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
-                                <a href="myorders.php" class="btn redbutton rounded-pill fw-bold px-4">View my orders</a>
+                                <?php if ($signed_in): ?>
+                                    <a href="myorders.php" class="btn redbutton rounded-pill fw-bold px-4">View my orders</a>
+                                <?php else: ?>
+                                    <a href="order-details.php?id=<?= (int)$order['id'] ?>" class="btn redbutton rounded-pill fw-bold px-4">Track my order</a>
+                                <?php endif; ?>
                                 <a href="menu.php" class="btn greenbutton vfmenu rounded-pill fw-bold px-4">Back to menu</a>
                             </div>
                         </div>

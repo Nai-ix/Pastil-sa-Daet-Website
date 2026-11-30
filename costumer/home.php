@@ -158,7 +158,7 @@
                         
                         <div class="titlebar">
                             <h1 class="my-4 hero-title">Pastil made fresh, ready when you are.</h1>
-                            <p class="text-white">Order ahead for pick-up, dine in at our shop, or get it delivered through our partner apps.</p>
+                            <p class="text-white">Order ahead for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
                         </div>
 
                         <div class="hero-btn mb-4">
@@ -188,7 +188,7 @@
                     <div class="col-lg-4 ">
                         <div class="d-flex gap-2">
                             <img src="../assets/images/triangle.png" alt="triangle" height="20" width="20">
-                            <p class="m-0"><b>Delivery via partners</b><br><span class="text-grey">Order on our partner delivery apps.</span></p>
+                            <p class="m-0"><b>Delivery via Delive Ren</b><br><span class="text-grey">Arrange delivery through our Facebook page.</span></p>
                         </div>
                     </div>
                     <div class="col-lg-4 ">
@@ -310,7 +310,7 @@
                             <div class="card-body">
                                 <span class="badge oasbadge bg-secondary text-dark  rounded-circle">3</span>
                                 <h5 class="card-title fw-bold mt-3">Pick up, dine in, or get it delivered</h5>
-                                <p class="text-grey">Take-out and dine-in at our shop. For delivery, order through our partner apps.</p>
+                                <p class="text-grey">Take-out and dine-in at our shop. For delivery, message our Facebook page.</p>
                             </div>
                         </div>
                     </div>
@@ -345,15 +345,14 @@
                             <div class="card-body">
                                 <h4 class="card-title fw-bold">Visit Us</h4>
                                 <p class="card-text text-grey m-0">Address</p>
-                                <p class="card-text">[Street address, Daet, Camarines Norte]</p>
+                                <p class="card-text">F. Pimentel Avenue, Barangay 2, in front of the CNSC waiting shed, behind Pet’s N Hooman, Daet, Camarines Norte</p>
                                 <p class="card-text text-grey m-0">Hours</p>
-                                <p class="card-text ">[Opening hours: to be confirmed with the owner]</p>
+                                <p class="card-text ">8:00 AM – 8:00 PM</p>
                                 <p class="card-text text-grey m-0">Services</p>
-                                <p class="card-text ">Dine-in · Take-out · Delivery through partner apps</p>
+                                <p class="card-text ">Dine-in · Take-out · Delivery through Delive Ren</p>
                                 <div class="card-button d-flex flex-column" id="delivery-apps">
                                     <a href="#" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Get directions</a>
-                                    <a href="#" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Order on [Delivery partner 1]</a>
-                                    <a href="#" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Order on [Delivery partner 2]</a>
+                                    <a href="delivery-apps.php" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Arrange delivery</a>
                                 </div>
                             </div>
                         </div>

@@ -99,7 +99,7 @@
                         <article id="section-4" class="policy-section">
                             <h2 class="h4 fw-bold mb-2">4. Sharing your information</h2>
                             <p class="text-grey mb-0">
-                                We do not sell your personal information. We share it only when it is needed to complete your order, such as with a delivery partner app when you choose delivery, or when the law requires it. [Delivery partner names to be confirmed]
+                                We do not sell your personal information. We share it only when it is needed to complete your order, such as with our delivery partner, Delive Ren, when you choose delivery, or when the law requires it.
                             </p>
                         </article>
 

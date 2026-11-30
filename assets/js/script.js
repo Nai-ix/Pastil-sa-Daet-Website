@@ -312,12 +312,10 @@ document.querySelector(".place-order-btn")?.addEventListener("click", (event) =>
     .then(res => res.json())
     .then(data => {
         if (data.success) {
-        alert(`Order ${data.order_number} placed!\nTotal: ₱${Number(data.total).toFixed(2)}\nPick-up: ${pickupTime}`
-            + (data.signed_in ? "\nYou can track it in My Orders." : ""));
         cart = [];
         renderOrder();
-        document.getElementById("name").value = "";
-        document.getElementById("mobile-num").value = "";
+        window.location.href = data.redirect || "order-placed.php";
+        return;
         } else {
         alert(data.message || "Something went wrong.");
         }
