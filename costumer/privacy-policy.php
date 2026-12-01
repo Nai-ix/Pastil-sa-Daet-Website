@@ -43,15 +43,15 @@
         <!-- Privacy Policy content -->
         <section class="py-5">
             <div class="container">
-                <p class="text-grey small mb-4">Last updated: [date to be confirmed]</p>
+                <p class="text-grey small mb-4">Last updated: December 2, 2026</p>
 
                 <div class="row g-4 g-lg-5 align-items-start">
                     <!-- On this page (table of contents) -->
                     <aside class="col-12 col-lg-3" aria-labelledby="policy-toc-heading">
-                        <div class="card border-0 rounded-4 p-3 p-md-4">
+                        <div class="card bg-whitegreen border-0 rounded-4 p-3 p-md-4">
                             <h2 id="policy-toc-heading" class="h6 fw-bold mb-3">On this page</h2>
                             <nav aria-label="Privacy policy sections">
-                                <ol class="list-unstyled red d-grid gap-2 mb-0 small">
+                                <ol class="list-unstyled d-grid gap-2 mb-0 small">
                                     <li><a href="#section-1" class="policy-toc-link">1. Who we are</a></li>
                                     <li><a href="#section-2" class="policy-toc-link">2. Information we collect</a></li>
                                     <li><a href="#section-3" class="policy-toc-link">3. How we use your information</a></li>

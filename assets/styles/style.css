@@ -1,13 +1,17 @@
 
 body{
   padding:0;
-  font-family: "Alegreya", serif;
+  font-family: sans-serif, Arial;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }
 html{
   scroll-behavior: smooth;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family: "Alegreya", serif;
 }
 .back-to-top{
   position: fixed;
@@ -183,7 +187,7 @@ html{
   min-height: 26rem;
   padding: 3rem 0;
   background-color: #F7FEE7;
-  font-family: Arial, sans-serif;
+  font-family: sans-serif, Arial;
 }
 
 .signin-intro{
@@ -391,9 +395,6 @@ html{
   text-align: center;
 }
 
-.signin-staff-link{
-  margin-top: 0.35rem;
-}
 
 @media (max-width: 575.98px){
   .signin-section{
@@ -412,7 +413,7 @@ html{
 }
 
 .greenbutton.add:hover{
-  box-shadow: 0px 1px 10px 0px #111827;
+  box-shadow: 0px 1px 10px 0px #A3E635;
   background-color: rgba(255, 255, 255, 0.16);
   color: #111827;
 }
@@ -473,7 +474,9 @@ footer li{
 .footer-link.active{
   font-weight: bold;
 }
-
+.footer-link:hover{
+  color: #FFFFFF;
+}
 .text-grey{
   color:#4B5563;
 }
@@ -533,6 +536,11 @@ iframe.visit-us-map{
 
 .card.occupied{
   min-height: clamp(337.4px, 35.04vh, 350.4px);
+  box-shadow:inset 0px 30px 40px 0px #FFFFFF; 
+}
+
+.card:hover{
+  box-shadow: 0px 0px 10px 0px #a2e6357e;
 }
 
 .card-img-top{
@@ -581,18 +589,17 @@ img.card-img-top.menu{
   gap: 0.75rem;
 }
 
+.brand-name{
+  font-family: "Alegreya", serif;
+}
+
 .navbar .nav-link{
-  box-shadow: inset 0px 20px 30px 0px  #DCF9A456, 0px 5px 10px 0px  #11182725;
-  border: 1.2px solid #96999F95;
-  background-color: #E4FBBA73;
-  border-radius: 30px;
   margin-right:10px;
   margin-bottom: 10px;
 }
 
 
 .navbar .nav-link.sign-in-btn{
-  box-shadow: inset 0px 20px 30px 0px  #DCF9A456, 0px 5px 10px 0px  #11182725;
   border: 1.2px solid #96999F95;
   background-color: #E4FBBA73;
   border-radius: 30px;
@@ -600,21 +607,18 @@ img.card-img-top.menu{
 }
 
 .navbar .nav-link:hover{
-  box-shadow: inset 0px 10px 20px 0px  #A3E635F2,  0px 10px 20px 0px  #64a30d67;
   border: 1.2px solid #96999F95;
   background-color: #D9F99DA6;
   border-radius: 30px;
 }
 
 .navbar .nav-link.active{
-  box-shadow: inset 0px 10px 20px 0px  #A3E635F2, 0px 10px 20px 0px  #64a30d67;
   border: 1.2px solid #96999F95;
   background-color: #D9F99DA6;
   border-radius: 30px;
 }
 
 .redbutton.myorder-btn{
-  box-shadow: inset 0px 20px 40px 0px  #F05252, 0px 10px 20px 0px  #B81A1A61;
   border: 1.2px solid #FFFFFF;
   background-color: #b91c1c;
   color: #FFFFFF;
@@ -658,10 +662,6 @@ img.card-img-top.menu{
   border: none;
   padding-left: 4px;
   padding-right:0;
-}
-
-.red {
-  font: #B91C1C;
 }
 
 .search-bar.off-can{

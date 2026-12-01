@@ -58,7 +58,7 @@
                 <div class="row g-4">
                     <div class="col-12 col-md-6 col-lg-4 news-item" data-news-category="promos">
                         <article class="card h-100">
-                            <img class="card-img-top rounded-3" src="../assets/images/photoplaceholder.png" alt="Daily bundle promo">
+                            <img class="card-img-top rounded-3" src="../assets/images/Foods/dailybundle.png" alt="Daily bundle promo">
                             <div class="card-body d-flex flex-column p-0 pt-3">
                                 <div>
                                     <span class="badge bg-warning text-white rounded py-1 px-2">Promo</span>
@@ -74,13 +74,13 @@
 
                     <div class="col-12 col-md-6 col-lg-4 news-item" data-news-category="promos">
                         <article class="card h-100">
-                            <img class="card-img-top rounded-3" src="../assets/images/photoplaceholder.png" alt="Promo photo">
+                            <img class="card-img-top rounded-3" src="../assets/images/Foods/010a356d-44f0-47cf-bfce-4ae2a72e2767.jpg" alt="Promo photo">
                             <div class="card-body d-flex flex-column p-0 pt-3">
                                 <div>
                                     <span class="badge bg-warning text-white rounded py-1 px-2">Promo</span>
                                 </div>
-                                <h2 class="card-title h5 fw-bold mt-2">[Promo title]</h2>
-                                <p class="card-text text-grey">[Add promo details and dates]</p>
+                                <h2 class="card-title h5 fw-bold mt-2">Pastil sa Daet 6+1 Forever Promo</h2>
+                                <p class="card-text text-grey">Buy 6 of any variety and get 1 for FREE</p>
                                 <div class="mt-auto pt-2">
                                     <a href="menu.php" class="btn greenbutton fw-bold px-3 py-2 rounded-5">Order now</a>
                                 </div>
@@ -95,8 +95,8 @@
                                 <div>
                                     <span class="badge bg-secondary text-dark rounded py-1 px-2">News</span>
                                 </div>
-                                <h2 class="card-title h5 fw-bold mt-2">[News title]</h2>
-                                <p class="card-text text-grey">[Add a short update about the shop]</p>
+                                <h2 class="card-title h5 fw-bold mt-2">Extended Dining</h2>
+                                <p class="card-text text-grey">The need for more space, gives new opportunities that’ll make our shop grow.</p>
                                 <div class="mt-auto pt-2">
                                     <a href="about.html" class="btn greenbutton vfmenu fw-bold px-3 py-2 rounded-5">Read more</a>
                                 </div>

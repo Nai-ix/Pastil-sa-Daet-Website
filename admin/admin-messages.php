@@ -153,7 +153,7 @@ function message_full_time(int $days, string $created_at): string
                         </nav>
                     </div>
 
-                    <div class="border-top overflow-auto inbox-list-scroll">
+                    <div class="border-top inbox-list-scroll">
                         <?php if (empty($messages)): ?>
                             <p class="text-muted p-4 mb-0">No messages here.</p>
                         <?php endif; ?>

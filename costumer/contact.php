@@ -63,7 +63,7 @@
                         <p class="card-text text-grey m-0">Email</p>
                         <p class="card-text ">ericocta2424@gmail.com</p>
                         <p class="card-text text-grey m-0">Social</p>
-                        <p class="card-text ">Facebook / Messenger: Pastil sa Daet CNSC Branch</p>
+                        <p class="card-text ">Facebook / Messenger: <a href="https://www.facebook.com/profile.php?id=100084821563219" class="card-text text-grey m-0">Pastil sa Daet CNSC Branch</a></p>
                         <div class="bg-whitegreen p-3 rounded">
                             <h5 class="fw-bold">Ready to order?</h5>
                             <p>Choose your meal and set a pick-up time on our Menu & Order page.</p>

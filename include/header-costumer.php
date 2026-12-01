@@ -22,9 +22,11 @@
     <nav class="navbar navbar-expand-lg navbar-light ">
         <div class="container">
             <!-- Brand logo and name -->
-            <a class="navbar-brand text-dark fw-bold me-xl-5" href="home.php">
+            <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="home.php">
                 <img src="../assets/images/icon.jpg" alt="Logo"
-                    class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
+                    class="me-2 icon d-inline-block align-text-center ">
+                Pastil sa Daet
+            </a>
 
             <!-- Compact search shown beside the brand on mobile. -->
             <form class="search-bar mobile-header-search d-lg-none" role="search">

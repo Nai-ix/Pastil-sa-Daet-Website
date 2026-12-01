@@ -51,99 +51,7 @@
 <body id="top">
 
     <!-- Site header and responsive navigation -->
-    <header class="bg-white shadow-sm sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-light ">
-            <div class="container">
-                <!-- Brand logo and name -->
-                <a class="navbar-brand text-dark fw-bold me-xl-5" href="home.php">
-                    <img src="../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
-
-                <!-- Compact search shown beside the brand on mobile. -->
-                <form class="search-bar mobile-header-search d-lg-none" role="search">
-                    <span class="material-symbols-outlined search-icon">search</span>
-                    <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search menu">
-                </form>
-
-                <!-- Mobile menu toggle -->
-                <button class="navbar-toggler shadow-none border border-2 border-dark"
-                type="button" data-bs-toggle="offcanvas" 
-                data-bs-target="#offcanvasNavbar" 
-                aria-controls="offcanvasNavbar" 
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Offcanvas navigation panel -->
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-                
-                    <!-- Offcanvas header with brand, mobile search, and close control -->
-                    <div class="offcanvas-header border-bottom mx-xxl-3 mx-lg-0 p-0">
-                        <a class="navbar-brand fs-3 text-dark fw-bold" href="home.php">
-                        <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50" 
-                        class="d-inline-block align-text-center">Pastil sa Daet</a>
-
-                        <!-- Mobile search -->
-                        <form class="search-bar off-can me-lg-3">
-                            <span class="material-symbols-outlined search-icon">search</span>
-                            <input class="form-control search-input " type="search" placeholder="Search" aria-label="Search">
-                        </form>
-
-                        <!-- Close the offcanvas panel -->
-                        <button type="button" class="btn-close ms-0 border border-2 border-dark" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-
-                    </div>
-
-                    
-
-                    <!-- Offcanvas navigation and account actions -->
-                    <div class="offcanvas-body d-flex flex-column flex-lg-row px-5 pb-5 pb-lg-0 ">
-
-                        <!-- Mobile-only page indicator -->
-                         <div class="d-lg-none d-flex justify-content-between align-items-center mb-3">
-                            <h1 id="offcanvasNavbarLabel" class="fw-bold">Navigation</h1>
-                            <p class="my-2 text-grey">You're on Home</p>
-                        </div>
-
-                        <!-- Main page navigation -->
-                        <ul class="navbar-nav justify-content-center align-items-stretch">
-                            <li class="nav-item d-flex flex-column">
-                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn active text-dark fw-bold" aria-current="page" href="home.php">Home</a>
-                            </li>
-                            <li class="nav-item ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey " href="menu.php">Menu & Order</a>
-                            </li>
-                            <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="about.html">About us</a>
-                            </li>
-                            <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="contact.php">Contact</a>
-                            </li>
-                        </ul>
-
-                        <hr class="d-block d-lg-none">
-                        <!-- Search, sign-in, and order links -->
-                        <div class="d-flex gap-lg-3 flex-lg-row flex-column ms-xxl-5 ">
-
-                            <!-- Desktop search -->
-                            <form class="search-bar d-none d-lg-flex" role="search">
-                                <span class="material-symbols-outlined search-icon">search</span>
-                                <input class="form-control search-input " type="search" placeholder="Search" aria-label="Search menu, orders, or help...">
-                            </form>
-                            
-                            <a href="index.php" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
-                            <a href="myorders.php" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My Orders</a>
-
-                       </div>
-                        <!-- Mobile-only service note -->
-                        <div class="d-lg-none d-flex flex-column justify-content-center align-items-center mt-auto">
-                            <img src="../assets/images/redpill.png" alt="redpill" width="35" height="7">
-                            <p class="my-2 text-grey">Serving Daet since 2023.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php include '../include/header-costumer.php'; ?>
 
     <!-- Homepage content -->
     <main>
@@ -158,18 +66,18 @@
                         
                         <div class="titlebar">
                             <h1 class="my-4 hero-title">Pastil made fresh, ready when you are.</h1>
-                            <p class="text-white">Order Now for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
+                            <p class="text-white">Order ahead for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
                         </div>
 
                         <div class="hero-btn mb-4">
-                            <a href="menu.php" class="greenbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none ">Order Now</a>
+                            <a href="menu.php" class="greenbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none ">Orders ahead</a>
                             <a href="menu.php" class="stmbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none   ">See the menu</a>
                         </div>
                         
                     </div>
 
                     <div class="col-lg-6 col-sm-12">
-                        <img class="rounded hero-img" src="../assets/images/Foods/070c365e-4b44-4abc-8041-1cbfddc72b7c.jpg" alt="Hero food image" >
+                        <img class="rounded hero-img" src="../assets/images/photoplaceholder.png" alt="Hero food image" >
                     </div>
                 </div>
             </div>
@@ -181,19 +89,19 @@
                 <div class="row px-lg-4">
                     <div class="col-lg-4 ">
                         <div class="d-flex gap-2">
-                            <img src="../assets/images/circle.png" alt="circle" height="20" width="20">
+                            <img src="../assets/images/Dine_in_Take_out.png" alt="Dine-in" height="50" width="50">
                             <p class="m-0 "><b>Dine-in & take-out</b><br><span class="text-grey">Eat in our shop or grab it to go.</span></p>
                         </div>
                     </div>
                     <div class="col-lg-4 ">
                         <div class="d-flex gap-2">
-                            <img src="../assets/images/triangle.png" alt="triangle" height="20" width="20">
+                            <img src="../assets/images/feature-delivery.png" alt="Delivery" height="50" width="50">
                             <p class="m-0"><b>Delivery via Delive Ren</b><br><span class="text-grey">Arrange delivery through our Facebook page.</span></p>
                         </div>
                     </div>
                     <div class="col-lg-4 ">
                         <div class="d-flex gap-2">
-                            <img src="../assets/images/square.png" alt="square" height="20" width="20">
+                            <img src="../assets/images/feature-bundle.png" alt="Daily bundle" height="50" width="50">
                             <p class="m-0"><b>Daily bundle</b><br><span class="text-grey">A bundle promo, every single day.</span></p>
                         </div>
                     </div>
@@ -279,7 +187,7 @@
             <div class="container">
                 <div class="row px-lg-5">
                     <div class="col-lg-12">
-                        <h2 class="fw-bold ">Order Now in three steps</h2>
+                        <h2 class="fw-bold ">Order ahead in three steps</h2>
                         <p class="text-grey m-0">Skip the wait. Choose your items, set a pick-up time, and we’ll have it ready.</p>
                     </div>
                 </div>
@@ -376,25 +284,12 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="faq-heading-one">
                                 <button class="accordion-button text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-one" aria-expanded="true" aria-controls="faq-one">
-                                    Can I Order Now for pick-up?
+                                    Can I order ahead for pick-up?
                                 </button>
                                 </h2>
                                 <div id="faq-one" class="accordion-collapse collapse show" aria-labelledby="faq-heading-one">
                                 <div class="accordion-body text-grey">
                                     Yes. Choose your items, set a pick-up time that fits your schedule, and we’ll have your order ready.
-                                </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="faq-heading-three">
-                                <button class="accordion-button collapsed text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-three" aria-expanded="false" aria-controls="faq-three">
-                                    What is the daily bundle?
-                                </button>
-                                </h2>
-                                <div id="faq-three" class="accordion-collapse collapse" aria-labelledby="faq-heading-three">
-                                <div class="accordion-body text-grey">
-                                    Our bundle promo is offered every day. Ask for today’s bundle or order it ahead.    
                                 </div>
                                 </div>
                             </div>
@@ -407,11 +302,23 @@
                                 </h2>
                                 <div id="faq-two" class="accordion-collapse collapse" aria-labelledby="faq-heading-two">
                                 <div class="accordion-body text-grey">
-                                    Yes. For delivery, order through our partners.
+                                    Yes
                                 </div>
                                 </div>
                             </div>
 
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq-heading-three">
+                                <button class="accordion-button collapsed text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-three" aria-expanded="false" aria-controls="faq-three">
+                                    What is the daily bundle?
+                                </button>
+                                </h2>
+                                <div id="faq-three" class="accordion-collapse collapse" aria-labelledby="faq-heading-three">
+                                <div class="accordion-body text-grey">
+                                    Di ko rin alam, ikaw alam mo?    
+                                </div>
+                                </div>
+                            </div>
                         </div>
                     </div>                    
                 </div>
