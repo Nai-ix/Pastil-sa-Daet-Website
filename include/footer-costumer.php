@@ -11,9 +11,15 @@
                 <p class="text-grey">Serving students in Daet since 2023.</p>
             </div>
             <!-- Footer navigation links -->
-            <div class="col-lg-3">
+            <div class="col-lg-4">
                 <div class="container-fluid">
                     <div class="row">
+                        <ul class="col-6">
+                            <li><p class="text-primary m-0 fw-bold">Contact</p></li>
+                            <li><a href="" class="footer-link text-grey">Pastil sa Daet CNSC Branch</a></li>
+                            <li><a href="" class="footer-link text-grey">09083428205</a></li>
+                            <li><a href="" class="footer-link text-grey">ericocta2424@gmail.com</a></li>
+                        </ul>
                         <ul class="col-6">
                             <li><p class="text-primary m-0 fw-bold">Explore</p></li>
                             <li><a href="home.php" class="footer-link text-grey">Home</a></li>
