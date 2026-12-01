@@ -13,12 +13,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
 
     <!-- Bootstrap framework and page scripts -->
-    <script src="bootstrap/bootstrap.min.js"></script>
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="css/bootstrap-custom-prefixed.css">
+    <script src="../../assets/vendor/bootstrap/bootstrap.min.js"></script>
+    <script src="../../assets/js/script.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/bootstrap-custom-prefixed.css">
 
     <!-- Shared site styles -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
 
    
 </head>
@@ -29,8 +29,8 @@
         <nav class="navbar navbar-expand-lg navbar-light ">
             <div class="container">
                 <!-- Brand logo and name -->
-                <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="index.html">
-                    <img src="image/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">
+                <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="../../index.html">
+                    <img src="../../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">
                     Pastil sa Daet
                     </a>
 
@@ -54,8 +54,8 @@
                 
                     <!-- Offcanvas header with brand, mobile search, and close control -->
                     <div class="offcanvas-header border-bottom mx-3 p-0">
-                        <a class="navbar-brand fs-3 text-dark fw-bold" href="index.html">
-                        <img src="image/icon.jpg" alt="Logo" width="50" height="50" 
+                        <a class="navbar-brand fs-3 text-dark fw-bold" href="../../index.html">
+                        <img src="../../assets/images/icon.jpg" alt="Logo" width="50" height="50"
                         class="d-inline-block align-text-center">Pastil sa Daet</a>
 
                         <!-- Mobile search -->
@@ -83,16 +83,16 @@
                         <!-- Main page navigation -->
                         <ul class="navbar-nav justify-content-center align-items-stretch">
                             <li class="nav-item d-flex flex-column">
-                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="index.html">Home</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="../../index.html">Home</a>
                             </li>
                             <li class="nav-item ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn  text-grey" aria-current="page" href="menu.html">Menu &amp; Order</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn  text-grey" aria-current="page" href="../orders/menu.html">Menu &amp; Order</a>
                             </li>
                             <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn  text-grey" href="about.html">About us</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn  text-grey" href="./about.html">About us</a>
                             </li>
                             <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey" href="contact.html">Contact</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey" href="./contact.html">Contact</a>
                             </li>
                         </ul>
 
@@ -105,14 +105,14 @@
                                 <span class="material-symbols-outlined search-icon">search</span>
                                 <input class="form-control search-input " type="search" placeholder="Search" aria-label="Search menu, orders, or help...">
                             </form>
-                            <a href="signin.html" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
-                            <a href="myorders.html" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My Orders</a>
+                            <a href="../account/signin.html" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
+                            <a href="../orders/myorders.html" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My Orders</a>
 
                        </div>
 
                         <!-- Mobile-only service note -->
                         <div class="d-lg-none d-flex flex-column justify-content-center align-items-center mt-auto">
-                            <img src="image/redpill.png" alt="redpill" width="35" height="7">
+                            <img src="../../assets/images/redpill.png" alt="redpill" width="35" height="7">
                             <p class="my-2 text-grey">Serving Daet since 2023.</p>
                         </div>
                     </div>
@@ -150,7 +150,7 @@
                         <div class="bg-whitegreen p-3 rounded">
                             <h5 class="fw-bold">Ready to order?</h5>
                             <p>Choose your meal and set a pick-up time on our Menu & Order page.</p>
-                            <a class="greenbutton vfmenu tbundle btn fw-bold px-4 py-2 rounded-5 text-decoration-none" href="menu.html">Menu & Order</a>
+                            <a class="greenbutton vfmenu tbundle btn fw-bold px-4 py-2 rounded-5 text-decoration-none" href="../orders/menu.html">Menu & Order</a>
                         </div>
                         
                    </div>
@@ -184,12 +184,12 @@
                             <div class="form-check mb-3">
                                 <input class="form-check-input" type="checkbox" id="contact-consent" name="consent" required>
                                 <label class="form-check-label" for="contact-consent">
-                                    I agree to the <a href="privacypolicy.html" class="text-danger text-decoration-underline">Privacy Policy</a> and to being contacted about my message. <span aria-hidden="true">*</span>
+                                    I agree to the <a href="./privacypolicy.html" class="text-danger text-decoration-underline">Privacy Policy</a> and to being contacted about my message. <span aria-hidden="true">*</span>
                                 </label>
                             </div>
                             <button type="submit" class="btn redbutton rounded-pill w-100">Send message</button>
                             <p id="contact-form-status" class="text-grey small mt-2 mb-0" role="status" aria-live="polite" hidden></p>
-                            <p class="text-grey small mt-2 mb-0">For food orders, please use <a href="menu.html" class="text-danger text-decoration-underline">Menu &amp; Order</a>. This form is for inquiries, not order confirmation. Message sending will be available when the contact service is connected.</p>
+                            <p class="text-grey small mt-2 mb-0">For food orders, please use <a href="../orders/menu.html" class="text-danger text-decoration-underline">Menu &amp; Order</a>. This form is for inquiries, not order confirmation. Message sending will be available when the contact service is connected.</p>
                         </form>
                     </div>
                 </div>
@@ -234,7 +234,7 @@
                         <p class="mb-0">Dine in, take it to go, or order now for pick-up. For delivery, use our partner apps.</p>
                     </div>
                     <div class="col-lg-3 d-flex justify-content-lg-end mt-3 mt-lg-0">
-                        <a href="menu.html" class="btn redbutton fw-bold px-4 py-2 rounded-pill text-decoration-none">Order now</a>
+                        <a href="../orders/menu.html" class="btn redbutton fw-bold px-4 py-2 rounded-pill text-decoration-none">Order now</a>
                     </div>
                 </div>
             </div>
@@ -248,7 +248,7 @@
                 <!-- Footer brand and service note -->
                 <div class="col-lg-9">
                     <h5 class="text-white">
-                        <img src="image/icon.jpg" alt="Icon" height="40" width="40" class="rounded-circle">
+                        <img src="../../assets/images/icon.jpg" alt="Icon" height="40" width="40" class="rounded-circle">
                         Pastil sa Daet
                     </h5>
                     <p class="text-grey">Serving students in Daet since 2023.</p>
@@ -259,16 +259,16 @@
                         <div class="row">
                             <ul class="col-6">
                                 <li><p class="text-primary m-0 fw-bold">Explore</p></li>
-                                <li><a href="index.html" class="footer-link text-grey">Home</a></li>
-                                <li><a href="menu.html" class="footer-link text-grey">Menu & Order</a></li>
-                                <li><a href="about.html" class="footer-link text-grey">About us</a></li>
-                                <li><a href="newspromos.html" class="footer-link text-grey">News &amp; Promos</a></li>
+                                <li><a href="../../index.html" class="footer-link text-grey">Home</a></li>
+                                <li><a href="../orders/menu.html" class="footer-link text-grey">Menu & Order</a></li>
+                                <li><a href="./about.html" class="footer-link text-grey">About us</a></li>
+                                <li><a href="./newspromos.html" class="footer-link text-grey">News &amp; Promos</a></li>
                             </ul>
                             <ul class="col-6">
                                 <li><p class="text-primary m-0 fw-bold">Help</p></li>
-                                <li><a href="contact.html" class="footer-link text-grey">Contact</a></li>
-                                <li><a href="faq.html" class="footer-link text-grey">FAQ</a></li>
-                                <li><a href="privacypolicy.html" class="footer-link text-grey">Privacy Policy</a></li>
+                                <li><a href="./contact.html" class="footer-link text-grey">Contact</a></li>
+                                <li><a href="./faq.html" class="footer-link text-grey">FAQ</a></li>
+                                <li><a href="./privacypolicy.html" class="footer-link text-grey">Privacy Policy</a></li>
                             </ul>
                         </div>
                     </div>

@@ -4,7 +4,7 @@
     <!-- Page metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastil sa Daet | Message Sent</title>
+    <title>Pastil sa Daet | Order Placed</title>
 
     <!-- External fonts and icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,12 +13,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
 
     <!-- Bootstrap framework -->
-    <script src="bootstrap/bootstrap.min.js"></script>
-    <script src="script.js" defer></script>
-    <link rel="stylesheet" href="css/bootstrap-custom-prefixed.css">
+    <script src="../../assets/vendor/bootstrap/bootstrap.min.js"></script>
+    <script src="../../assets/js/script.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/bootstrap-custom-prefixed.css">
 
     <!-- Shared site styles -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body id="top">
 
@@ -26,8 +26,8 @@
     <header class="bg-white shadow-sm sticky-top">
         <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container">
-                <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="index.html">
-                    <img src="image/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">
+                <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="../../index.html">
+                    <img src="../../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center">
                     Pastil sa Daet
                 </a>
 
@@ -46,8 +46,8 @@
 
                 <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvas-nav-title">
                     <div class="offcanvas-header border-bottom mx-xxl-3 mx-lg-0 p-0">
-                        <a class="navbar-brand fs-3 text-dark fw-bold" href="index.html">
-                        <img src="image/icon.jpg" alt="Logo" width="50" height="50"
+                        <a class="navbar-brand fs-3 text-dark fw-bold" href="../../index.html">
+                        <img src="../../assets/images/icon.jpg" alt="Logo" width="50" height="50"
                         class="d-inline-block align-text-center">Pastil sa Daet</a>
 
                         <form class="search-bar off-can me-lg-3">
@@ -61,21 +61,21 @@
                     <div class="offcanvas-body d-flex flex-column flex-lg-row px-5 pb-5 pb-lg-0">
                         <div class="d-lg-none d-flex justify-content-between align-items-center mb-3">
                             <h1 id="offcanvas-nav-title" class="fw-bold">Navigation</h1>
-                            <p class="my-2 text-grey">You're on Message sent</p>
+                            <p class="my-2 text-grey">You're on Order placed</p>
                         </div>
 
                         <ul class="navbar-nav justify-content-center align-items-stretch">
                             <li class="nav-item d-flex flex-column">
-                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="index.html">Home</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="../../index.html">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="menu.html">Menu &amp; Order</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="./menu.html">Menu &amp; Order</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="about.html">About us</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="../info/about.html">About us</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="contact.html">Contact</a>
+                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="../info/contact.html">Contact</a>
                             </li>
                         </ul>
 
@@ -86,12 +86,12 @@
                                 <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search menu, orders, or help...">
                             </form>
 
-                            <a href="signin.html" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none">Sign-in</a>
-                            <a href="myorders.html" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none">My Orders</a>
+                            <a href="../account/signin.html" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none">Sign-in</a>
+                            <a href="./myorders.html" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none">My Orders</a>
                         </div>
 
                         <div class="d-lg-none d-flex flex-column justify-content-center align-items-center mt-auto">
-                            <img src="image/redpill.png" alt="redpill" width="35" height="7">
+                            <img src="../../assets/images/redpill.png" alt="redpill" width="35" height="7">
                             <p class="my-2 text-grey">Serving Daet since 2023.</p>
                         </div>
                     </div>
@@ -101,18 +101,33 @@
     </header>
 
     <main>
-        <section class="signin-section" aria-labelledby="message-sent-title">
+        <section class="signin-section" aria-labelledby="order-placed-title">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-12 col-md-8 col-lg-5">
                         <div class="signin-card text-center">
                             <span class="badge oasbadge bg-secondary text-dark rounded-circle fs-5 mb-3" aria-hidden="true">✓</span>
-                            <h1 id="message-sent-title" class="h3 fw-bold mb-2">Message sent</h1>
-                            <p class="text-grey mb-4">Thanks for reaching out. We'll reply to your email or mobile number soon.</p>
+                            <h1 id="order-placed-title" class="h3 fw-bold mb-2">Order placed</h1>
+                            <p class="text-grey mb-4">Thank you! Your order #PD-1047 is placed. We'll have it ready at your pick-up time.</p>
+
+                            <div class="bg-whitegreen rounded-3 p-3 text-start mb-4 small">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-grey">Service</span>
+                                    <span class="fw-bold">Take-out</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-grey">Pick-up time</span>
+                                    <span class="fw-bold">12:30 PM</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-grey">Total</span>
+                                    <span class="fw-bold">₱127</span>
+                                </div>
+                            </div>
 
                             <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
-                                <a href="index.html" class="btn redbutton rounded-pill fw-bold px-4">Back to home</a>
-                                <a href="menu.html" class="btn greenbutton vfmenu rounded-pill fw-bold px-4">Menu &amp; Order</a>
+                                <a href="./myorders.html" class="btn redbutton rounded-pill fw-bold px-4">View my orders</a>
+                                <a href="./menu.html" class="btn greenbutton vfmenu rounded-pill fw-bold px-4">Back to menu</a>
                             </div>
                         </div>
                     </div>
@@ -127,7 +142,7 @@
             <div class="row px-lg-5">
                 <div class="col-lg-9">
                     <h5 class="text-white">
-                        <img src="image/icon.jpg" alt="Icon" height="40" width="40" class="rounded-circle">
+                        <img src="../../assets/images/icon.jpg" alt="Icon" height="40" width="40" class="rounded-circle">
                         Pastil sa Daet
                     </h5>
                     <p class="text-grey">Serving students in Daet since 2023.</p>
@@ -137,16 +152,16 @@
                         <div class="row">
                             <ul class="col-6">
                                 <li><p class="text-primary m-0 fw-bold">Explore</p></li>
-                                <li><a href="index.html" class="footer-link text-grey">Home</a></li>
-                                <li><a href="menu.html" class="footer-link text-grey">Menu &amp; Order</a></li>
-                                <li><a href="about.html" class="footer-link text-grey">About us</a></li>
-                                <li><a href="newspromos.html" class="footer-link text-grey">News &amp; Promos</a></li>
+                                <li><a href="../../index.html" class="footer-link text-grey">Home</a></li>
+                                <li><a href="./menu.html" class="footer-link text-grey">Menu &amp; Order</a></li>
+                                <li><a href="../info/about.html" class="footer-link text-grey">About us</a></li>
+                                <li><a href="../info/newspromos.html" class="footer-link text-grey">News &amp; Promos</a></li>
                             </ul>
                             <ul class="col-6">
                                 <li><p class="text-primary m-0 fw-bold">Help</p></li>
-                                <li><a href="contact.html" class="footer-link text-grey">Contact</a></li>
-                                <li><a href="faq.html" class="footer-link text-grey">FAQ</a></li>
-                                <li><a href="privacypolicy.html" class="footer-link text-grey">Privacy Policy</a></li>
+                                <li><a href="../info/contact.html" class="footer-link text-grey">Contact</a></li>
+                                <li><a href="../info/faq.html" class="footer-link text-grey">FAQ</a></li>
+                                <li><a href="../info/privacypolicy.html" class="footer-link text-grey">Privacy Policy</a></li>
                             </ul>
                         </div>
                     </div>
