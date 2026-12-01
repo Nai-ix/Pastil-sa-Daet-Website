@@ -1,7 +1,4 @@
 <?php
-// Sets the admin username and password. Run it from a terminal, not a browser:
-//   D:\xampp\php\php.exe tools\set-admin-password.php
-// It saves config/admin.php (ignored by Git). Run it again to change the password.
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

@@ -105,9 +105,12 @@
 
                         <article id="section-5" class="policy-section">
                             <h2 class="h4 fw-bold mb-2">5. How long we keep it</h2>
-                            <p class="text-grey mb-0">
-                                We keep account, order and message records only as long as we need them for the purposes above. [Retention period to be confirmed with the owner]
-                            </p>
+                            <p class="text-grey">We keep personal information only as long as needed for the purposes above, for legal claims or legitimate business purposes, or as the law allows or requires.</p>
+                            <ul class="text-grey mb-0">
+                                <li><strong>Account details:</strong> while you have an account. If you ask us to delete it, we will delete them within 30 days, unless we need to keep some for the reasons above.</li>
+                                <li><strong>Order records:</strong> records needed for tax or accounting are kept for at least 5 years, counted as tax rules require, and longer if a related tax case is still open. Other order details are deleted once no longer needed for the reasons above.</li>
+                                <li><strong>Messages:</strong> up to 1 year after our last contact with you about them, unless we need them longer for the reasons above.</li>
+                            </ul>
                         </article>
 
                         <article id="section-6" class="policy-section">
@@ -141,7 +144,7 @@
                         <article id="section-10" class="policy-section">
                             <h2 class="h4 fw-bold mb-2">10. Contact us</h2>
                             <p class="text-grey mb-0">
-                                Questions or requests: [Email address to be confirmed] · [Phone number to be confirmed]. [Data protection contact to be confirmed]
+                                Questions or requests: ericocta2424@gmail.com · 09083428205
                             </p>
                         </article>
                     </div>
