@@ -158,18 +158,18 @@
                         
                         <div class="titlebar">
                             <h1 class="my-4 hero-title">Pastil made fresh, ready when you are.</h1>
-                            <p class="text-white">Order ahead for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
+                            <p class="text-white">Order now for pick-up, dine in at our shop, or get it delivered by our partner, Delive Ren.</p>
                         </div>
 
                         <div class="hero-btn mb-4">
-                            <a href="menu.php" class="greenbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none ">Orders ahead</a>
+                            <a href="menu.php" class="greenbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none ">Order now</a>
                             <a href="menu.php" class="stmbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none   ">See the menu</a>
                         </div>
                         
                     </div>
 
                     <div class="col-lg-6 col-sm-12">
-                        <img class="rounded hero-img" src="../assets/images/photoplaceholder.png" alt="Hero food image" >
+                        <img class="rounded hero-img" src="../assets/images/Foods/070c365e-4b44-4abc-8041-1cbfddc72b7c.jpg" alt="Hero food image" >
                     </div>
                 </div>
             </div>
@@ -181,8 +181,7 @@
                 <div class="row px-lg-4">
                     <div class="col-lg-4 ">
                         <div class="d-flex gap-2">
-                            <img src="../assets/images/feature-dine-in.png" alt="Dine-in" height="50" width="50">
-                            <img src="../assets/images/feature-take-out.png" alt="Take-out" height="50" width="50">
+                            <img src="../assets/images/Dine_in_Take_out.png" alt="Dine-in" height="50" width="50">
                             <p class="m-0 "><b>Dine-in & take-out</b><br><span class="text-grey">Eat in our shop or grab it to go.</span></p>
                         </div>
                     </div>
@@ -280,7 +279,7 @@
             <div class="container">
                 <div class="row px-lg-5">
                     <div class="col-lg-12">
-                        <h2 class="fw-bold ">Order ahead in three steps</h2>
+                        <h2 class="fw-bold ">Order in three steps</h2>
                         <p class="text-grey m-0">Skip the wait. Choose your items, set a pick-up time, and we’ll have it ready.</p>
                     </div>
                 </div>
@@ -377,7 +376,7 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="faq-heading-one">
                                 <button class="accordion-button text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-one" aria-expanded="true" aria-controls="faq-one">
-                                    Can I order ahead for pick-up?
+                                    Can I Order now for pick-up?
                                 </button>
                                 </h2>
                                 <div id="faq-one" class="accordion-collapse collapse show" aria-labelledby="faq-heading-one">
@@ -395,7 +394,7 @@
                                 </h2>
                                 <div id="faq-two" class="accordion-collapse collapse" aria-labelledby="faq-heading-two">
                                 <div class="accordion-body text-grey">
-                                    Yes
+                                    Yes. We offer delivery through our partner delivery apps. You can also order now for pick-up or dine in at our shop.
                                 </div>
                                 </div>
                             </div>
@@ -408,7 +407,7 @@
                                 </h2>
                                 <div id="faq-three" class="accordion-collapse collapse" aria-labelledby="faq-heading-three">
                                 <div class="accordion-body text-grey">
-                                    Di ko rin alam, ikaw alam mo?    
+                                    The daily bundle is our everyday promo meal deal. Ask our staff for today's bundle inclusions or check the Menu & Order page for the latest offer.    
                                 </div>
                                 </div>
                             </div>

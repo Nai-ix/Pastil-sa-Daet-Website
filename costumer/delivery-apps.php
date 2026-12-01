@@ -66,7 +66,7 @@
                 </div>
 
                 <div class="card bg-whitegreen border-0 rounded-4 p-3 p-md-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-                    <p class="mb-0 fw-bold">Prefer to pick up? Order ahead on Menu &amp; Order and skip the wait.</p>
+                    <p class="mb-0 fw-bold">Prefer to pick up? Order now on Menu &amp; Order and skip the wait.</p>
                     <a href="menu.php" class="btn greenbutton vfmenu rounded-pill fw-bold px-4 text-nowrap">Menu &amp; Order</a>
                 </div>
             </div>

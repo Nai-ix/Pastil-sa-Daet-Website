@@ -108,7 +108,7 @@
                         <!-- Desktop search -->
                         <form class="search-bar d-none d-lg-flex" role="search" method="get" action="menu.php">
                             <span class="material-symbols-outlined search-icon">search</span>
-                            <input class="form-control search-input " type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search for Pastil"
+                            <input class="form-control search-input " type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search"
                                 aria-label="Search the menu">
                         </form>
                         <a href="index.php"
