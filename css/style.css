@@ -501,7 +501,7 @@ footer li{
 
 img.hero-img{
   width: 100%;
-  height: clamp(220px,46vh,460px);
+  height: clamp(220px,55vh,550px);
 }
 
 img.todaybundle-img{
@@ -536,7 +536,7 @@ iframe.visit-us-map{
 
 .card-img-top{
   width: 100%;
-  height: clamp(150px,16vh,160px);
+  height: clamp(150px,36vh,360px);
 }
 
 .card-img-top.menu{
