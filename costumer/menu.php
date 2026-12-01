@@ -15,6 +15,18 @@
                                 ORDER BY p.id DESC
                             ")->fetchAll();
 
+    // Search box (?q=...): match the name, description or category.
+    $q = mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60);
+    $shown = $products;
+    if ($q !== '') {
+        $shown = array_values(array_filter($products, function ($p) use ($q) {
+            foreach ([$p['name'], $p['description'], $p['category']] as $field) {
+                if (mb_stripos((string)$field, $q) !== false) return true;
+            }
+            return false;
+        }));
+    }
+
     // "Add" buttons on the Home page open the menu with that item in the order.
     $reorder = null;
     $add_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
@@ -89,7 +101,7 @@
             <div class="container">
                 <div class="row">
                     <h1 class="text-primary fw-bold">Menu & Order</h1>
-                    <p class="text-primary">Order Now and pick it up when it suits you.</p>
+                    <p class="text-primary">Order ahead and pick it up when it suits you.</p>
                 </div>
             </div>
         </section>
@@ -99,6 +111,14 @@
             <div class="container">
                 <div class="row g-4 align-items-start">
                     <div class="col-12 col-lg-8">
+                        <?php if ($q !== ''): ?>
+                            <p class="mb-3" role="status">
+                                <?= count($shown) ?> <?= count($shown) === 1 ? 'result' : 'results' ?> for
+                                <strong>“<?= htmlspecialchars($q) ?>”</strong>
+                                <a href="menu.php" class="text-danger text-decoration-underline ms-2">Clear search</a>
+                            </p>
+                        <?php endif; ?>
+
                         <!-- Category radio buttons are read by script.js. -->
                         <fieldset class="mb-3">
                             <legend class="visually-hidden">Filter menu by category</legend>
@@ -121,7 +141,7 @@
                         </fieldset>
                         <!-- Product list: each data-category must match a filter value above. -->
                         <div class="row g-3" id="menu-items">
-                            <?php foreach ($products as $product): ?>
+                            <?php foreach ($shown as $product): ?>
                                 <div class="menu-item col-12 col-md-6" data-category="<?= htmlspecialchars(strtolower($product['category'])) ?>">
                                     <article class="card occupied h-100">
                                         <img class="card-img-top rounded-3 menu" src="<?= htmlspecialchars($product['image'])?>" alt="Pastil meal">
@@ -147,6 +167,11 @@
                                     </article>
                                 </div>
                             <?php endforeach; ?>
+                            <?php if ($q !== '' && !$shown): ?>
+                                <p class="col-12 text-center text-grey py-3" role="status">
+                                    No items match “<?= htmlspecialchars($q) ?>”. Try another word, or <a href="menu.php" class="text-danger text-decoration-underline">see the full menu</a>.
+                                </p>
+                            <?php endif; ?>
                             <p id="menu-empty-state" class="col-12 text-center text-grey py-3" role="status" aria-live="polite" hidden>
                                 No items are available in this category yet.
                             </p>

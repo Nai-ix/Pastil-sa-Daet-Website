@@ -15,6 +15,14 @@
     [$nav_active, $nav_label] = $nav_pages[basename($_SERVER['SCRIPT_NAME'])] ?? ['', 'Pastil sa Daet'];
     $on_orders = $nav_label === 'My Orders';
 ?>
+<?php
+    // Search box: keep what was searched while on the menu page.
+    if (!function_exists('e')) {
+        function e($text): string { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
+    }
+    $search_q = basename($_SERVER['SCRIPT_NAME']) === 'menu.php'
+        ? mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60) : '';
+?>
 <!-- Shared site styles -->
 <link rel="stylesheet" href="../assets/styles/style.css">
 
@@ -24,14 +32,12 @@
             <!-- Brand logo and name -->
             <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="home.php">
                 <img src="../assets/images/icon.jpg" alt="Logo"
-                    class="me-2 icon d-inline-block align-text-center ">
-                Pastil sa Daet
-            </a>
+                    class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
 
             <!-- Compact search shown beside the brand on mobile. -->
-            <form class="search-bar mobile-header-search d-lg-none" role="search">
+            <form class="search-bar mobile-header-search d-lg-none" role="search" method="get" action="menu.php">
                 <span class="material-symbols-outlined search-icon">search</span>
-                <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search menu">
+                <input class="form-control search-input" type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search" aria-label="Search menu">
             </form>
 
             <!-- Mobile menu toggle -->
@@ -52,10 +58,10 @@
                             class="d-inline-block align-text-center">Pastil sa Daet</a>
 
                     <!-- Mobile search -->
-                    <form class="search-bar off-can me-lg-3 ">
+                    <form class="search-bar off-can me-lg-3 " role="search" method="get" action="menu.php">
                         <span class="material-symbols-outlined search-icon">search</span>
-                        <input class="form-control search-input " type="search" placeholder="Search"
-                            aria-label="Search">
+                        <input class="form-control search-input " type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search"
+                            aria-label="Search menu">
                     </form>
 
                     <!-- Close the offcanvas panel -->
@@ -100,10 +106,10 @@
                     <div class="d-flex gap-lg-3 flex-lg-row flex-column ms-xxl-5 ">
 
                         <!-- Desktop search -->
-                        <form class="search-bar d-none d-lg-flex" role="search">
+                        <form class="search-bar d-none d-lg-flex" role="search" method="get" action="menu.php">
                             <span class="material-symbols-outlined search-icon">search</span>
-                            <input class="form-control search-input " type="search" placeholder="Search"
-                                aria-label="Search menu, orders, or help...">
+                            <input class="form-control search-input " type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search for Pastil"
+                                aria-label="Search the menu">
                         </form>
                         <a href="index.php"
                             class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
