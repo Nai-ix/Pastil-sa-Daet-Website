@@ -683,6 +683,19 @@ img.icon{
   height: auto;
 }
 
+.policy-section{
+  scroll-margin-top: 5.5rem;
+}
+
+.policy-toc-link{
+  color: #b91c1c;
+  text-decoration: none;
+}
+
+.policy-toc-link:hover{
+  text-decoration: underline;
+}
+
 @media (min-width: 1200px){
   
 .search-bar{

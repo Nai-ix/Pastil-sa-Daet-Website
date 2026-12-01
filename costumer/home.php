@@ -302,7 +302,7 @@
                                 </h2>
                                 <div id="faq-two" class="accordion-collapse collapse" aria-labelledby="faq-heading-two">
                                 <div class="accordion-body text-grey">
-                                    Yes
+                                    Yes. We offer delivery through our partner delivery apps. You can also order ahead for pick-up or dine in at our shop.
                                 </div>
                                 </div>
                             </div>
@@ -315,7 +315,7 @@
                                 </h2>
                                 <div id="faq-three" class="accordion-collapse collapse" aria-labelledby="faq-heading-three">
                                 <div class="accordion-body text-grey">
-                                    Di ko rin alam, ikaw alam mo?    
+                                    The daily bundle is our everyday promo meal deal. Ask our staff for today's bundle inclusions or check the Menu & Order page for the latest offer.    
                                 </div>
                                 </div>
                             </div>
