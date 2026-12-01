@@ -7,13 +7,28 @@ if (!empty($_SESSION['admin_logged_in'])) {
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $user = trim($_POST['username'] ?? '');
+    $user = $_POST['username'] ?? '';
     $pass = $_POST['password'] ?? '';
-    if ($user === 'admin@pastilsadaet.com' && $pass === 'admin123') {
-        $_SESSION['admin_logged_in'] = true;
-        $_SESSION['admin_username']  = $user;
-        header("Location: admin/admin-dashboard.php"); exit;
+    $user = is_string($user) ? trim($user) : '';
+    $pass = is_string($pass) ? $pass : '';
+
+    // The admin account is kept in config/admin.php, which Git ignores.
+    $file  = __DIR__ . '/config/admin.php';
+    // Skip PHP's cache so a password change takes effect right away.
+    if (is_file($file) && function_exists('opcache_invalidate')) opcache_invalidate($file, true);
+    $admin = is_file($file) ? require $file : null;
+
+    if (empty($admin['username']) || empty($admin['password_hash'])) {
+        $error = "Admin sign-in is not set up yet. Run tools/set-admin-password.php first.";
     } else {
+        // Always check the password, even when the username is wrong.
+        $password_ok = password_verify($pass, $admin['password_hash']);
+        if (hash_equals($admin['username'], $user) && $password_ok) {
+            session_regenerate_id(true);
+            $_SESSION['admin_logged_in'] = true;
+            $_SESSION['admin_username']  = $user;
+            header("Location: admin/admin-dashboard.php"); exit;
+        }
         $error = "Invalid username or password. Please try again.";
     }
 }
@@ -64,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                        name="username"
                        class="form-control"
                        placeholder="admin@example.com"
-                       value="<?= htmlspecialchars($_POST['username'] ?? '') ?>"
+                       value="<?= htmlspecialchars(is_string($_POST['username'] ?? null) ? $_POST['username'] : '') ?>"
                        required
                        autofocus>
             </div>
