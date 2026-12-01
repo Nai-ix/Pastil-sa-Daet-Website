@@ -553,6 +553,10 @@ iframe.visit-us-map{
   gap: 0.75rem;
 }
 
+.brand-name{
+  font-family: "Alegreya", serif;
+}
+
 .navbar .nav-link{
   margin-right:10px;
   margin-bottom: 10px;
