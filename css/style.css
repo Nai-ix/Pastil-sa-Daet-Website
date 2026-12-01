@@ -466,7 +466,9 @@ footer li{
 .footer-link.active{
   font-weight: bold;
 }
-
+.footer-link:hover{
+  color: #FFFFFF;
+}
 .text-grey{
   color:#4B5563;
 }
