@@ -96,8 +96,6 @@ CREATE TABLE IF NOT EXISTS `password_resets` (
   UNIQUE KEY `token_hash` (`token_hash`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `password_resets` (`user_id`, `token_hash`, `expires_at`, `created_at`) VALUES
-(3, '660209f6cccf25df3cfc7256edab08238d845108cb57ce21b176c68b3dfbc068', '2026-11-29 15:31:50', '2026-11-29 15:01:50');
 
 DROP TABLE IF EXISTS `products`;
 CREATE TABLE IF NOT EXISTS `products` (
@@ -143,9 +141,6 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `users` (`id`, `username`, `full_name`, `email`, `phone_number`, `password`, `role`, `created_at`) VALUES
-(1, 'admin', 'Store Admin', 'admin@pastilsadaet.com', '', '$2y$10$tCB6n5m9qG.HTu8xn.jj6Op/OgrlJIqRJu9fUbY8ko6/Q3ATHl6zO', 'admin', '2026-11-18 04:51:38'),
-(3, 'rhincejave@gmail.com', 'Jave Rhince Velasco', 'rhincejave@gmail.com', '09634959617', '$2y$12$oyoidj9fq9SJO9JQmL8zuefBCrZRSFT1KCSyyJqLl4IBnSk/a0xCq', 'customer', '2026-11-29 13:54:57');
 
 DROP TABLE IF EXISTS `visits`;
 CREATE TABLE IF NOT EXISTS `visits` (

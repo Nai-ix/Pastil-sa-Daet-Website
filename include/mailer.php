@@ -1,7 +1,9 @@
 <?php
+// Sends email through SMTP using PHP's cURL extension. Settings: config/mail.php
+// Keep the real app password only in config/mail.php (Git ignores it).
 
 function mail_settings(): ?array {
-    $file = __DIR__ . '/../config/mail.example.php';
+    $file = __DIR__ . '/../config/mail.php';
     return is_file($file) ? require $file : null;
 }
 

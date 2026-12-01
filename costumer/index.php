@@ -131,7 +131,7 @@
                         <div class="signin-intro">
                             <span class="signin-badge">● Pastil sa Daet</span>
                             <h1 id="signin-title" class="signin-title">Welcome back.</h1>
-                            <p class="signin-description">Sign in to Order now, keep your details, and skip the wait.</p>
+                            <p class="signin-description">Sign in to order now, keep your details, and skip the wait.</p>
                             <ul class="signin-benefits">
                                 <li><img class="signin-benefit-icon" src="../assets/images/circle.png" alt="" width="16" height="16">Order now and pick up when it suits you</li>
                                 <li><img class="signin-benefit-icon" src="../assets/images/circle.png" alt="" width="16" height="16">Keep your details for faster checkout</li>
@@ -198,7 +198,7 @@
                         <div class="signin-intro">
                             <span class="signin-badge">● Pastil sa Daet</span>
                             <h1 class="signin-title">Welcome back.</h1>
-                            <p class="signin-description">Sign in to Order now, keep your details, and skip the wait.</p>
+                            <p class="signin-description">Sign in to order now, keep your details, and skip the wait.</p>
                             <ul class="signin-benefits">
                                 <li><img class="signin-benefit-icon" src="../assets/images/circle.png" alt="" width="16" height="16">Order now and pick up when it suits you</li>
                                 <li><img class="signin-benefit-icon" src="../assets/images/circle.png" alt="" width="16" height="16">Keep your details for faster checkout</li>

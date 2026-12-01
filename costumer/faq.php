@@ -83,7 +83,7 @@
                         </h2>
                         <div id="faq-collapse-2" class="accordion-collapse collapse" aria-labelledby="faq-heading-2">
                             <div class="accordion-body text-grey">
-                                Yes. Our partner, Delive Ren, delivers. Message our Facebook page, Pastil sa Daet CNSC Branch, to arrange it. See the <a href="delivery-apps.php" class="text-danger text-decoration-underline">Delivery</a> page. You can also Order now for pick-up or dine in at our shop.
+                                Yes. Our partner, Delive Ren, delivers. Message our Facebook page, Pastil sa Daet CNSC Branch, to arrange it. See the <a href="delivery-apps.php" class="text-danger text-decoration-underline">Delivery</a> page. You can also order now for pick-up or dine in at our shop.
                             </div>
                         </div>
                     </div>

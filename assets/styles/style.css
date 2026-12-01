@@ -755,3 +755,12 @@ img.icon{
   display: inline-flex; align-items: center; justify-content: center;
   width: auto; margin: 0; padding-inline: 24px; text-decoration: none;
 }
+
+/* Footer: light text so it can be read on the dark background */
+footer .text-grey,
+footer a.footer-link{
+  color: #D1D5DB;
+}
+footer a.footer-link:hover{
+  color: #FFFFFF;
+}

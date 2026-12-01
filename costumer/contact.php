@@ -151,7 +151,7 @@
                 <div class="row justify-content-center align-items-center px-lg-5">
                     <div class="col-lg-9">
                         <h2 class="fw-bold mb-2">A meal that fits your day.</h2>
-                        <p class="mb-0">Dine in, take it to go, or Order Now for pick-up. For delivery, message our Facebook page.</p>
+                        <p class="mb-0">Dine in, take it to go, or order now for pick-up. For delivery, message our Facebook page.</p>
                     </div>
                     <div class="col-lg-3 d-flex justify-content-lg-end mt-3 mt-lg-0">
                         <a href="menu.php" class="btn redbutton fw-bold px-4 py-2 rounded-pill text-decoration-none">Order Now</a>

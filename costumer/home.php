@@ -351,7 +351,7 @@
                                 <p class="card-text text-grey m-0">Services</p>
                                 <p class="card-text ">Dine-in · Take-out · Delivery through Delive Ren</p>
                                 <div class="card-button d-flex flex-column" id="delivery-apps">
-                                    <a href="#" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Get directions</a>
+                                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=14.109057,122.955789" target="_blank" rel="noopener" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Get directions</a>
                                     <a href="delivery-apps.php" class="greenbutton vfmenu btn fw-bold px-4 py-2 m-2 rounded-5 text-decoration-none  ">Arrange delivery</a>
                                 </div>
                             </div>
@@ -376,7 +376,7 @@
                             <div class="accordion-item">
                                 <h2 class="accordion-header" id="faq-heading-one">
                                 <button class="accordion-button text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-one" aria-expanded="true" aria-controls="faq-one">
-                                    Can I Order now for pick-up?
+                                    Can I order now for pick-up?
                                 </button>
                                 </h2>
                                 <div id="faq-one" class="accordion-collapse collapse show" aria-labelledby="faq-heading-one">
