@@ -398,10 +398,6 @@ html{
   text-align: center;
 }
 
-.signin-staff-link{
-  margin-top: 0.35rem;
-}
-
 .greenbutton:hover{
   box-shadow: 0px 1px 10px 0px #FFFFFF;
   background-color: rgba(255, 255, 255, 0.16);
@@ -529,6 +525,11 @@ iframe.visit-us-map{
 
 .card.occupied{
   min-height: clamp(337.4px, 35.04vh, 350.4px);
+  box-shadow:inset 0px 30px 40px 0px #FFFFFF; 
+}
+
+.card:hover{
+  box-shadow: 0px 0px 10px 0px #a2e6357e;
 }
 
 .card-img-top{
