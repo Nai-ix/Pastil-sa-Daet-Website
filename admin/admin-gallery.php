@@ -135,11 +135,11 @@ $total = (int)$pdo->query('SELECT COUNT(*) FROM gallery')->fetchColumn();
 
         <?php if ($flash === 'success'): ?>
         <div class="alert border-0 rounded-3 mb-3 d-flex align-items-center gap-2 flash-success">
-            ✅ Photo uploaded successfully.
+            Photo uploaded successfully.
         </div>
         <?php elseif ($flash === 'error'): ?>
         <div class="alert border-0 rounded-3 mb-3 flash-error">
-            ⚠️ Upload failed. Please use a JPG or PNG file.
+            Upload failed. Please use a JPG or PNG file.
         </div>
         <?php endif; ?>
 

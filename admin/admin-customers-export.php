@@ -7,7 +7,6 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../include/auth.php';
 require_once __DIR__ . '/../db/pastil_db.php';
 
-// The same customers question as on the Customers page
 $sql = "SELECT 'Registered' AS type,
             COALESCE(NULLIF(u.full_name, ''), u.username) AS name,
             u.email AS email,
@@ -39,9 +38,6 @@ $sql = "SELECT 'Registered' AS type,
         ORDER BY last_seen DESC
     ";
 $rows = $pdo->query($sql)->fetchAll();
-
-// A customer who typed a name starting with = + - or @ could trick Excel into
-// running it as a formula. A leading ' makes Excel treat it as plain text.
 function safe_cell($value): string
 {
     $value = (string)$value;
@@ -52,7 +48,7 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="customers-' . date('Y-m-d') . '.csv"');
 
 $out = fopen('php://output', 'w');
-fwrite($out, "\xEF\xBB\xBF");   // lets Excel read names with special letters correctly
+fwrite($out, "\xEF\xBB\xBF");
 
 fputcsv($out, ['Type', 'Name', 'Email', 'Phone', 'Orders', 'Total spent', 'Last visit', 'Joined'], ',', '"', '');
 

@@ -1,5 +1,5 @@
 <?php
-// Customer sign-in: create account, sign in, sign out and status.
+// Customer sign-in: create account, sign in, sign out, and  status.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -16,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     reply(true, '', ['name' => isset($_SESSION['user_id']) ? $_SESSION['user_name'] : null]);
 }
 
-// Only accept JSON sent by our own pages (blocks forms posted from other sites).
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
     reply(false, 'Invalid request.', [], 400);
 }
@@ -36,7 +35,6 @@ if ($action === 'logout') {
 
 require __DIR__ . '/../db/pastil_db.php';
 
-// Returns ['email', value], ['phone_number', value] or null if invalid.
 function read_identity(string $text): ?array {
     $text = trim($text);
     if (strpos($text, '@') !== false) {

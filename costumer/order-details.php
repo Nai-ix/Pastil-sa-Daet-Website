@@ -1,6 +1,4 @@
 <?php
-    // Order Details: one order, with items and progress.
-    // Visible to the signed-in owner, or to the browser that placed it.
     if (session_status() === PHP_SESSION_NONE) session_start();
     header('Cache-Control: no-store');
     require __DIR__ . '/../db/pastil_db.php';

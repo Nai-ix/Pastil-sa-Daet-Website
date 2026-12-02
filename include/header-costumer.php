@@ -84,7 +84,7 @@
                     <!-- Main page navigation -->
                     <ul class="navbar-nav justify-content-center align-items-stretch">
                         <li class="nav-item d-flex flex-column">
-                            <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn <?= $nav_active === 'home' ? 'active ' : '' ?>text-dark fw-bold"
+                            <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $nav_active === 'home' ? 'active ' : '' ?>text-grey"
                                 <?= $nav_active === 'home' ? 'aria-current="page"' : '' ?> href="home.php">Home</a>
                         </li>
                         <li class="nav-item ">

@@ -125,12 +125,12 @@ $products = $pdo->query("
 
         <?php if ($success_msg): ?>
         <div class="alert border-0 rounded-3 d-flex align-items-center gap-2 mb-3 flash-success">
-            ✅ <?= $success_msg ?>
+            <?= $success_msg ?>
         </div>
         <?php endif; ?>
         <?php if ($error_msg): ?>
         <div class="alert border-0 rounded-3 d-flex align-items-center gap-2 mb-3 flash-error">
-            ⚠️ <?= htmlspecialchars($error_msg) ?>
+            <?= htmlspecialchars($error_msg) ?>
         </div>
         <?php endif; ?>
 

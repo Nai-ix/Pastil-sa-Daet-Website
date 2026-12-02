@@ -23,102 +23,7 @@
    
 </head>
 <body id="top">
-    
-    <!-- Site header and responsive navigation -->
-    <header class="bg-white shadow-sm sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-light ">
-            <div class="container">
-                <!-- Brand logo and name -->
-                <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="home.php">
-                    <img src="../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
-
-                <!-- Compact search shown beside the brand on mobile. -->
-                <form class="search-bar mobile-header-search d-lg-none" role="search" method="get" action="menu.php">
-                    <span class="material-symbols-outlined search-icon">search</span>
-                    <input class="form-control search-input" type="search" name="q" maxlength="60" placeholder="Search" aria-label="Search menu">
-                </form>
-
-                <!-- Mobile menu toggle -->
-                <button class="navbar-toggler shadow-none border border-2 border-dark"
-                type="button" data-bs-toggle="offcanvas" 
-                data-bs-target="#offcanvasNavbar" 
-                aria-controls="offcanvasNavbar" 
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <!-- Offcanvas navigation panel -->
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-                
-                    <!-- Offcanvas header with brand, mobile search, and close control -->
-                    <div class="offcanvas-header border-bottom mx-3 p-0">
-                        <a class="navbar-brand fs-3 text-dark fw-bold" href="home.php">
-                        <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50" 
-                        class="d-inline-block align-text-center">Pastil sa Daet</a>
-
-                        <!-- Mobile search -->
-                        <form class="search-bar off-can me-lg-3 " role="search" method="get" action="menu.php">
-                            <span class="material-symbols-outlined search-icon">search</span>
-                            <input class="form-control search-input " type="search" name="q" maxlength="60" placeholder="Search" aria-label="Search">
-                        </form>
-
-                        <!-- Close the offcanvas panel -->
-                        <button type="button" class="btn-close border border-2 border-dark" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-
-                    </div>
-
-                    
-
-                    <!-- Offcanvas navigation and account actions -->
-                    <div class="offcanvas-body d-flex flex-column flex-lg-row px-xxl-5 pb-5 pb-lg-0">
-
-                        <!-- Mobile-only page indicator -->
-                         <div class="d-lg-none d-flex justify-content-between align-items-center mb-3">
-                            <h1 id="offcanvasNavbarLabel" class="fw-bold">Navigation</h1>
-                            <p class="my-2 text-grey">You're on About us</p>
-                        </div>
-
-                        <!-- Main page navigation -->
-                        <ul class="navbar-nav justify-content-center align-items-stretch">
-                            <li class="nav-item d-flex flex-column">
-                                <a class="nav-link text-nowrap my-lg-0 my-2 px-3 py-1 btn text-dark fw-bold" href="home.php">Home</a>
-                            </li>
-                            <li class="nav-item ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn  text-grey" href="menu.php">Menu &amp; Order</a>
-                            </li>
-                            <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn active text-grey" aria-current="page" href="about.html">About us</a>
-                            </li>
-                            <li class="nav-item  ">
-                                <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn text-grey" href="contact.php">Contact</a>
-                            </li>
-                        </ul>
-
-                        <hr class="d-block d-lg-none">
-                        <!-- Search, sign-in, and order links -->
-                        <div class="d-flex gap-lg-3 flex-lg-row flex-column ms-xxl-5 ">
-
-                            <!-- Desktop search -->
-                            <form class="search-bar d-none d-lg-flex" role="search" method="get" action="menu.php">
-                                <span class="material-symbols-outlined search-icon">search</span>
-                                <input class="form-control search-input " type="search" name="q" maxlength="60" placeholder="Search" aria-label="Search menu, orders, or help...">
-                            </form>
-                            <a href="index.php" class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
-                            <a href="myorders.php" class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My Orders</a>
-
-                       </div>
-
-                        <!-- Mobile-only service note -->
-                        <div class="d-lg-none d-flex flex-column justify-content-center align-items-center mt-auto">
-                            <img src="../assets/images/redpill.png" alt="redpill" width="35" height="7">
-                            <p class="my-2 text-grey">Serving Daet since 2023.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
-
+    <?php include '../include/header-costumer.php'; ?> 
     <!-- Menu page content -->
     <main>
         <!--Page headers-->
@@ -136,14 +41,13 @@
             <div class="container">
                 <div class="row px-lg-5">
                     <div class="col-lg-6">
-                        <img class="rounded home-story d-block d-lg-none" src="../assets/images/photoplaceholder.png" alt="Realphoto" >
                         <span class="badge bg-secondary text-dark rounded py-1 px-2 mt-4">● Pastil sa Daet · since 2023</span> 
                         <h2 class="fw-bold my-3 ms-0">It started with just pastil.</h2>
                         <p class="text-grey my-2 ms-0">We started in 2023 with just pastil. Today, it remains our signature dish and best seller — the dish people in Daet come back for.</p>
                         <p class="text-grey my-2 ms-0">Our shop has grown to make room for more dine-in customers. Whether you’re stopping by for a quick bite or taking a meal to go, there’s a way to order that fits your day.</p>
                     </div>
                     <div class="col-lg-6">
-                        <img class="rounded home-story d-none d-lg-block" src="../assets/images/Foods/c7144fd2-0262-4558-80d3-d2a243c71241.jpg" alt="Realphoto" >
+                        <img class="rounded home-story d-none d-lg-block" src="../assets/images/936821795_2214045739510156_1650478253760325834_n.jpg" alt="Realphoto" >
                     </div>
                 </div>
             </div>
@@ -172,13 +76,12 @@
             <div class="container">
                 <div class="row px-lg-5">
                     <div class="col-lg-6">
-                        <img class="rounded home-story d-block d-lg-none" src="../assets/images/photoplaceholder.png" alt="Realphoto" > 
                         <h2 class="fw-bold my-3 ms-0">More room for your lunch break.</h2>
                         <p class="text-grey my-2 ms-0">Serving Daet means fitting into busy days. Take a seat for a meal, grab take-out, or order now for later.</p>
                         <p class="text-grey my-2 ms-0">We’ve expanded our space so more of you can dine in. Come by on your own or bring family and friends.</p>
                     </div>
                     <div class="col-lg-6">
-                        <img class="rounded home-story d-none d-lg-block" src="../assets/images/photoplaceholder.png" alt="Realphoto" >
+                        <img class="rounded home-story d-none d-lg-block" src="../assets/images/940357174_1137189552491138_8997845121145473706_n.jpg" alt="Realphoto" >
                     </div>
                 </div>
             </div>

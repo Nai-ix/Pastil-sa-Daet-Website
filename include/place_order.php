@@ -1,6 +1,6 @@
 <?php
 // Saves a customer's order. Prices and names always come from the database.
-ini_set('display_errors', '0');   // keep PHP warnings out of the JSON reply
+ini_set('display_errors', '0');
 header('Content-Type: application/json');
 
 if (session_status() === PHP_SESSION_NONE) session_start();

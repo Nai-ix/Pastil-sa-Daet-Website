@@ -29,9 +29,6 @@ function pickup_label(string $text): string {
     return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $text) ? date('g:i A', strtotime($text)) : $text;
 }
 
-// Loads one order with its items, but only if this visitor may see it:
-// the signed-in owner, or the browser that just placed it (guests have no account).
-// Returns null when the order does not exist or is not theirs.
 function load_order(PDO $pdo, int $orderId): ?array {
     $stmt = $pdo->prepare('SELECT id, order_number, user_id, customer_name, customer_phone, service_type, pickup_time,
                                   total_amount, status, UNIX_TIMESTAMP(created_at) AS placed

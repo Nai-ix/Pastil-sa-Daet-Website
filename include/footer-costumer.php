@@ -1,4 +1,4 @@
-<!-- Shared customer footer: edit the links here and every page updates. -->
+<!-- Shared customer footer -->
 <footer class="bg-dark py-4">
     <div class="container-fluid">
         <div class="row px-lg-5">

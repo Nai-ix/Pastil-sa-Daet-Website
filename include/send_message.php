@@ -1,6 +1,6 @@
 <?php
 // Saves a message from the Contact form into the `messages` table
-// (it then shows up in the admin Messages inbox).
+// It then shows up in the admin Messages inbox.
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 require __DIR__ . '/../db/pastil_db.php';

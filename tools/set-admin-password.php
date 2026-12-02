@@ -23,7 +23,7 @@ if (!preg_match('/^[A-Za-z0-9._@+-]{3,50}$/', $username)) {
 
 echo 'Choose a NEW password, 12 to 72 characters. It shows on screen as you type.' . PHP_EOL;
 $password = ask('New password: ');
-// Keyboard characters only, so the terminal and the browser read it the same way.
+
 if (!preg_match('/^[\x20-\x7E]{12,72}$/', $password)) {
     stop('Use 12 to 72 ordinary keyboard characters. Nothing was changed.');
 }

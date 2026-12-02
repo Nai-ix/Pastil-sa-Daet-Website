@@ -1,5 +1,5 @@
 <?php
-    // Order Placed: shows the order this browser just placed.
+    // Order Placed
     if (session_status() === PHP_SESSION_NONE) session_start();
     header('Cache-Control: no-store');
     require __DIR__ . '/../db/pastil_db.php';
