@@ -1,15 +1,14 @@
 <?php
-    // Home page. The product sections follow what is set in Admin > Products.
+    // Home page
     require __DIR__ . '/../db/pastil_db.php';
 
     $products = $pdo->query('SELECT p.*, c.slug AS category
                              FROM products p LEFT JOIN categories c ON c.id = p.category_id
                              ORDER BY p.id DESC')->fetchAll();
 
-    // Customer favorites: the products switched on in admin (up to 3).
+    // Customer favorites
     $favorites = array_slice(array_values(array_filter($products, fn($p) => !empty($p['is_favorite']))), 0, 3);
 
-    // First available product with a label; the preferred category goes first.
     function pick_product(array $products, string $label, string $preferred): ?array {
         $matches = array_values(array_filter($products, fn($p) => $p[$label] && $p['is_available']));
         foreach ($matches as $product) {
@@ -58,7 +57,7 @@
                 <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="home.php">
                     <img src="../assets/images/icon.jpg" alt="Logo" class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
 
-                <!-- Compact search shown beside the brand on mobile. -->
+                <!-- Mobile search -->
                 <form class="search-bar mobile-header-search d-lg-none" role="search" method="get" action="menu.php">
                     <span class="material-symbols-outlined search-icon">search</span>
                     <input class="form-control search-input" type="search" name="q" maxlength="60" placeholder="Search" aria-label="Search menu">
@@ -76,7 +75,7 @@
                 <!-- Offcanvas navigation panel -->
                 <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
                 
-                    <!-- Offcanvas header with brand, mobile search, and close control -->
+                    <!-- Offcanvas header -->
                     <div class="offcanvas-header border-bottom mx-xxl-3 mx-lg-0 p-0">
                         <a class="navbar-brand fs-3 text-dark fw-bold" href="home.php">
                         <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50" 
@@ -88,7 +87,7 @@
                             <input class="form-control search-input " type="search" name="q" maxlength="60" placeholder="Search" aria-label="Search">
                         </form>
 
-                        <!-- Close the offcanvas panel -->
+                        <!-- Close button -->
                         <button type="button" class="btn-close ms-0 border border-2 border-dark" data-bs-dismiss="offcanvas" aria-label="Close"></button>
 
                     </div>
@@ -147,7 +146,7 @@
 
     <!-- Homepage content -->
     <main>
-        <!-- Hero section: brand message, order links, and featured image -->
+        <!-- Hero section -->
         <section class="bg-warning py-5">
             <div class="container">
                 <div class="row">
@@ -217,7 +216,7 @@
                     </div>
                 </div>
                 
-                    <!-- Product cards: chosen in Admin > Products -->
+                    <!-- Product cards -->
                 <div class="row py-lg-4 px-lg-5">
                     <?php foreach ($favorites as $product): ?>
                     <div class=" col-lg-4 p-2">

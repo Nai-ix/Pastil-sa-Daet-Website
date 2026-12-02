@@ -10,7 +10,7 @@ require_once __DIR__ . '/../include/auth.php';
 $active_page = 'admin-customers.php';
 
 function friendly_date_cd(?string $dt, string $today): string {
-    if (!$dt) return '—';
+    if (!$dt) return '-';
     $day  = substr($dt, 0, 10);
     $yest = date('Y-m-d', strtotime($today . ' -1 day'));
     if ($day === $today) return 'Today';
@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
 
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
             <a href="admin-customers.php" class="btn-outline-pill btn-pill-sm text-decoration-none">
-                ← Back to customers
+                Back to customers
             </a>
             <button type="button" class="btn-gradient-lime btn-pill-md" data-bs-toggle="modal" data-bs-target="#sendMsgModal">
                 Send message
@@ -161,11 +161,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
                     </div>
                     <div>
                         <div class="stat-mini-label">Mobile</div>
-                        <div class="stat-mini-text"><?= htmlspecialchars($customer['phone_number'] ?: '—') ?></div>
+                        <div class="stat-mini-text"><?= htmlspecialchars($customer['phone_number'] ?: '-') ?></div>
                     </div>
                     <div>
                         <div class="stat-mini-label">Email</div>
-                        <div class="stat-mini-text"><?= htmlspecialchars($customer['email'] ?: '—') ?></div>
+                        <div class="stat-mini-text"><?= htmlspecialchars($customer['email'] ?: '-') ?></div>
                     </div>
                 </div>
             </div>
@@ -195,10 +195,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
                         <tr>
                             <td>#<?= htmlspecialchars($o['order_number']) ?></td>
                             <td class="cell-ellipsis">
-                                <?= htmlspecialchars($o['items'] ?? '—') ?>
+                                <?= htmlspecialchars($o['items'] ?? '-') ?>
                             </td>
                             <td class="d-none d-sm-table-cell muted">
-                                <?= ucfirst(htmlspecialchars($o['service_type'] ?? '—')) ?>
+                                <?= ucfirst(htmlspecialchars($o['service_type'] ?? '-')) ?>
                             </td>
                             <td>&#8369;<?= number_format((float)$o['total_amount'], 2) ?></td>
                             <td>
@@ -253,17 +253,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
                 <div class="modal-body pt-3">
                     <?php if ($send_success): ?>
                     <div class="alert alert-success border-0 rounded-3 mb-3 alert-success-soft">
-                        ✅ Message sent successfully.
+                        Message sent successfully.
                     </div>
                     <?php endif; ?>
                     <?php if ($send_error): ?>
                     <div class="alert alert-danger border-0 rounded-3 mb-3 alert-danger-soft">
-                        ⚠️ <?= htmlspecialchars($send_error) ?>
+                        <?= htmlspecialchars($send_error) ?>
                     </div>
                     <?php endif; ?>
                     <div class="mb-3">
                         <label class="form-label fw-semibold label-sm">To</label>
-                        <input type="text" class="form-control" value="<?= htmlspecialchars($customer['email'] ?: $customer['phone_number'] ?: '—') ?>" readonly>
+                        <input type="text" class="form-control" value="<?= htmlspecialchars($customer['email'] ?: $customer['phone_number'] ?: '-') ?>" readonly>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold label-sm">Message</label>

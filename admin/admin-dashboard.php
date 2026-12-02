@@ -205,7 +205,7 @@ $max = max($visits) ?: 1;
                                     </td>
                                     <td><?= htmlspecialchars($o['customer_name']) ?></td>
                                     <td class="d-none d-md-table-cell muted">
-                                        <?= htmlspecialchars($o['items'] ?? '—') ?>
+                                        <?= htmlspecialchars($o['items'] ?? '-') ?>
                                     </td>
                                     <td>₱<?= number_format((float)$o['total_amount'], 2) ?></td>
                                     <td>

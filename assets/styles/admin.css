@@ -1184,7 +1184,7 @@ input:checked + .slider::before {
   border-radius: 9999px;
 }
 
-/* ── Product add modal drop box ──────────────────────────────────────────── */
+/* Product add modal drop box */
 .drop-photo-box {
   display: flex;
   flex-direction: column;
@@ -1254,7 +1254,6 @@ input:checked + .slider::before {
   background: var(--lime-soft);
 }
 
-/* Preview strip (not used but kept for future multi-file) */
 .dz-preview-strip {
   display: flex;
   gap: 8px;
@@ -1384,7 +1383,6 @@ input:checked + .slider::before {
     overflow-x: hidden;
 }
 
-/* Keep the right card from having its own scrollbar */
 .fixed-right {
     height: auto;
     overflow: visible;
@@ -1417,7 +1415,7 @@ input:checked + .slider::before {
 .edit-card .form-control,
 .edit-card .form-select { border-color: var(--search-border); }
 
-/* ═════════ Match the admin design (kept last so it overrides earlier rules) ═════════ */
+/* Admin design */
 :root {
   --sidebar-bg: #111827;
   --sidebar-width: 260px;
@@ -1531,7 +1529,7 @@ input:checked + .slider::before {
 .gallery-cat-badge { background: #E5E7EB; color: #111827; border: 0; font-size: .85rem; font-weight: 700; padding: 4px 12px; }
 .gallery-card-title { font-size: 1.2rem; font-weight: 700; }
 
-/* Products: list on the left, add form on the right */
+/* Products */
 .drop-photo-box { border-color: #4D7C0F; min-height: 130px; justify-content: center; }
 #addForm .form-control, #addForm .form-select { border-color: var(--search-border); }
 @media (min-width: 1200px) {
@@ -1541,7 +1539,7 @@ input:checked + .slider::before {
 .admin-card-message .msg-unread-row { background: transparent; border-left: 0; border-radius: 0; padding-left: 0 !important; }
 .thumb-empty { font-size: .65rem; line-height: 1.1; text-align: center; }
 
-/* Orders: the table sits directly on the page */
+/* Orders */
 .orders-table { background: #fff; border-radius: 8px; }
 @media (min-width: 1200px) and (max-width: 1399.98px) {
   .products-list-col { min-width: 0; }

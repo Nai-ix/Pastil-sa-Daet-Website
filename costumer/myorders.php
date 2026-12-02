@@ -1,5 +1,5 @@
 <?php
-    // My Orders: shows only the signed-in customer's own orders.
+    // My Orders
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -11,7 +11,6 @@
     if ($user_id) {
         require __DIR__ . '/../db/pastil_db.php';
 
-        // UNIX_TIMESTAMP keeps the time correct whatever timezone PHP uses.
         $stmt = $pdo->prepare('SELECT id, order_number, customer_name, customer_phone, service_type, pickup_time,
                                       total_amount, status, UNIX_TIMESTAMP(created_at) AS placed
                                FROM orders WHERE user_id = ? ORDER BY created_at DESC, id DESC');
@@ -153,7 +152,7 @@
                                     <div class="mt-2 border rounded p-3">
                                         <?php foreach ($order['items'] as $item): ?>
                                             <div class="d-flex justify-content-between gap-3">
-                                                <span><?= e($item['item_name']) ?> — <?= (int)$item['quantity'] ?> × <?= peso($item['unit_price']) ?></span>
+                                                <span><?= e($item['item_name']) ?>, <?= (int)$item['quantity'] ?> × <?= peso($item['unit_price']) ?></span>
                                                 <span class="text-nowrap"><?= peso($item['subtotal']) ?></span>
                                             </div>
                                         <?php endforeach; ?>

@@ -1,5 +1,5 @@
 <?php
-    // Only show this page right after a message was really saved.
+    // Message sent page
     if (session_status() === PHP_SESSION_NONE) session_start();
     if (empty($_SESSION['message_sent'])) {
         header('Location: contact.php');

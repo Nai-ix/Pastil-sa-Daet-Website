@@ -1,5 +1,5 @@
 <?php
-// Shared by My Orders, Order Placed and Order Details.
+// Order helpers
 
 $statuses = ['new' => 'Order placed', 'preparing' => 'Preparing', 'ready' => 'Ready for pick-up',
              'completed' => 'Completed', 'cancelled' => 'Cancelled'];
@@ -19,12 +19,10 @@ function placed_label(int $time): string {
     return $placed->format($format) . " · $clock";
 }
 
-// Just the clock time, e.g. 11:40 AM, in Philippine time.
 function placed_time(int $time): string {
     return (new DateTime('@' . $time))->setTimezone(new DateTimeZone('Asia/Manila'))->format('g:i A');
 }
 
-// The order form saves times like 13:05; show them as 1:05 PM.
 function pickup_label(string $text): string {
     return preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $text) ? date('g:i A', strtotime($text)) : $text;
 }

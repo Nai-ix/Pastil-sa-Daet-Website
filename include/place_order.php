@@ -1,5 +1,5 @@
 <?php
-// Saves a customer's order. Prices and names always come from the database.
+// Place order
 ini_set('display_errors', '0');
 header('Content-Type: application/json');
 
@@ -11,7 +11,6 @@ function fail(string $message, int $code = 200): void {
     exit;
 }
 
-// Only accept JSON sent by our own pages (blocks forms posted from other sites).
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
     fail('Invalid request.', 400);
 }
@@ -29,11 +28,10 @@ if ($name === '' || mb_strlen($name) > 100) fail('Enter your name (up to 100 cha
 if (!preg_match('/^[0-9+()\- ]{7,20}$/', $mobile)) fail('Enter a valid mobile number.');
 if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $pickupTime)) fail('Choose a pick-up time.');
 
-// Fix service value to match DB enum
+
 $serviceMap = ['takeout' => 'take-out', 'dine-in' => 'dine-in'];
 $service = $serviceMap[$text('service')] ?? 'take-out';
 
-// From the browser we only use each product's id and quantity.
 $items = $input['items'] ?? null;
 if (!is_array($items) || !$items || count($items) > 50) fail('Your order is empty or too large.');
 
@@ -73,7 +71,6 @@ try {
     }
     $total = $totalCents / 100;
 
-    // Link the order to the signed-in customer, if that account still exists.
     $userId = null;
     if (!empty($_SESSION['user_id'])) {
         $stmt = $pdo->prepare('SELECT id FROM users WHERE id = ?');
@@ -81,7 +78,6 @@ try {
         $userId = $stmt->fetchColumn() ?: null;
     }
 
-    // Try again if another order took the same number at the same moment.
     for ($attempt = 1; ; $attempt++) {
         try {
             $pdo->beginTransaction();
@@ -108,7 +104,6 @@ try {
         }
     }
 
-    // Remember this order for this browser, so guests can open Order Placed / Order Details.
     $_SESSION['last_order_id']  = $orderId;
     $_SESSION['placed_orders']  = array_slice(array_merge($_SESSION['placed_orders'] ?? [], [$orderId]), -20);
 

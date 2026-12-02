@@ -1,12 +1,12 @@
 <?php
-    // Contact page: the form posts to include/send_message.php.
+    // Contact page
     if (session_status() === PHP_SESSION_NONE) session_start();
     if (empty($_SESSION['contact_token'])) {
         $_SESSION['contact_token'] = bin2hex(random_bytes(16));
     }
     $error = $_SESSION['contact_error'] ?? '';
     $old   = $_SESSION['contact_old'] ?? [];
-    unset($_SESSION['contact_error']);   // show the error only once
+    unset($_SESSION['contact_error']);
     function e($text): string { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
 ?>
 <!DOCTYPE html>

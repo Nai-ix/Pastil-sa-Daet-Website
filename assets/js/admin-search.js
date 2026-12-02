@@ -3,7 +3,6 @@
     var input  = topbar ? topbar.querySelector('.admin-search-input') : null;
     var avatar = topbar ? topbar.querySelector('.user-avatar-circle') : null;
 
-    // This page has no search box, so there is nothing to do.
     if (!topbar || !input || !avatar) {
         return;
     }
@@ -18,7 +17,6 @@
     var iconBack   = svgStart + '<path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
     var iconClear  = svgStart + '<path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-    // The magnifier button that sits next to the avatar (phones only)
     var openBtn = document.createElement('button');
     openBtn.type = 'button';
     openBtn.className = 'topbar-search-btn';
@@ -26,7 +24,6 @@
     openBtn.innerHTML = iconSearch;
     avatar.parentNode.insertBefore(openBtn, avatar);
 
-    // The full-width search bar that covers the top bar
     var bar = document.createElement('div');
     bar.className = 'mobile-searchbar';
 
@@ -54,13 +51,11 @@
         clearBtn.classList.toggle('invisible', !input.value);
     }
 
-    // Tell the page that the text changed, so its own live search updates.
     function announceChange() {
         input.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     function openSearch() {
-        // Move the real input into the bar, so the page's own search code keeps working.
         bar.insertBefore(input, clearBtn);
         bar.classList.add('open');
         syncClear();
@@ -71,7 +66,6 @@
         bar.classList.remove('open');
         homeParent.insertBefore(input, homeNext);
 
-        // Clear the text, otherwise the list stays filtered with no visible search box.
         if (input.value !== '') {
             input.value = '';
             announceChange();
@@ -90,7 +84,6 @@
 
     input.addEventListener('input', syncClear);
 
-    // Pressing Enter closes the phone keyboard so the results are visible.
     input.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && isOpen()) {
             e.preventDefault();
@@ -104,7 +97,6 @@
         }
     });
 
-    // If the screen grows past phone size while the bar is open, put things back.
     phone.addEventListener('change', function (e) {
         if (!e.matches && isOpen()) {
             closeSearch();

@@ -182,8 +182,8 @@ $total = count($orders) + count($customers) + count($messages) + count($products
                             <?php foreach ($customers as $c): ?>
                             <tr>
                                 <td><strong><?= htmlspecialchars($c['name']) ?></strong></td>
-                                <td class="d-none d-sm-table-cell"><?= htmlspecialchars($c['email'] ?: '—') ?></td>
-                                <td class="d-none d-md-table-cell"><?= htmlspecialchars($c['phone_number'] ?: '—') ?></td>
+                                <td class="d-none d-sm-table-cell"><?= htmlspecialchars($c['email'] ?: '-') ?></td>
+                                <td class="d-none d-md-table-cell"><?= htmlspecialchars($c['phone_number'] ?: '-') ?></td>
                                 <td><a href="admin-customer-details.php?id=<?= (int)$c['id'] ?>" class="btn-table-action">View</a></td>
                             </tr>
                             <?php endforeach; ?>
@@ -231,7 +231,7 @@ $total = count($orders) + count($customers) + count($messages) + count($products
                             <?php foreach ($products as $p): ?>
                             <tr>
                                 <td><strong><?= htmlspecialchars($p['name']) ?></strong></td>
-                                <td class="d-none d-sm-table-cell muted"><?= htmlspecialchars($p['category'] ?? '—') ?></td>
+                                <td class="d-none d-sm-table-cell muted"><?= htmlspecialchars($p['category'] ?? '-') ?></td>
                                 <td>₱<?= number_format((float)$p['price'], 2) ?></td>
                                 <td><a href="admin-products.php" class="btn-table-action">Open</a></td>
                             </tr>

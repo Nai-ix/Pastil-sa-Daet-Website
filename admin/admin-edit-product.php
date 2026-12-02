@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // Keep what was typed if there is an error.
+
     $product = array_merge($product, [
         'name' => $name, 'category_id' => $cat_id, 'price' => $price, 'description' => $desc,
         'is_available' => $avail, 'is_best_seller' => $best, 'is_daily_promo' => $promo,
@@ -113,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="admin-products.php" class="btn-outline-pill btn-pill-sm d-inline-flex align-items-center mb-3">&larr; Back to products</a>
 
         <?php if ($error_msg): ?>
-        <div class="alert border-0 rounded-3 mb-3 flash-error edit-card">⚠️ <?= htmlspecialchars($error_msg) ?></div>
+        <div class="alert border-0 rounded-3 mb-3 flash-error edit-card"><?= htmlspecialchars($error_msg) ?></div>
         <?php endif; ?>
 
         <form method="POST" enctype="multipart/form-data" class="admin-card edit-card">
@@ -197,7 +197,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </form>
 
-        <!-- Delete is handled by admin-products.php -->
         <form method="POST" action="admin-products.php" id="deleteForm"
               onsubmit="return confirm('Delete this product? This cannot be undone.')">
             <input type="hidden" name="delete_id" value="<?= (int)$product['id'] ?>">

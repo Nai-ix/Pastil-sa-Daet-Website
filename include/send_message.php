@@ -1,11 +1,8 @@
 <?php
-// Saves a message from the Contact form into the `messages` table
-// It then shows up in the admin Messages inbox.
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 require __DIR__ . '/../db/pastil_db.php';
 
-// Back to the form with an error and what the visitor already typed.
 function back_with_error(string $message, array $old = []): void {
     $_SESSION['contact_error'] = $message;
     $_SESSION['contact_old']   = $old;
@@ -13,7 +10,6 @@ function back_with_error(string $message, array $old = []): void {
     exit;
 }
 
-// Only accept the form being posted from our own site.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../costumer/contact.php');
     exit;
@@ -27,12 +23,10 @@ $topic   = $text('topic');
 $message = $text('message');
 $old     = ['name' => $name, 'email' => $email, 'topic' => $topic, 'message' => $message];
 
-// CSRF check: the token was put in the form by contact.php.
 if (!hash_equals($_SESSION['contact_token'] ?? '', $text('token'))) {
     back_with_error('Your session expired. Please send your message again.', $old);
 }
 
-// The topic dropdown values map to the subject shown in the admin inbox.
 $subjects = [
     'menu'     => 'Menu or daily bundle',
     'visit'    => 'Visit',
@@ -46,7 +40,6 @@ if (!isset($subjects[$topic]))                          back_with_error('Choose 
 if ($message === '' || mb_strlen($message) > 2000)      back_with_error('Write your message (up to 2000 characters).', $old);
 if (empty($_POST['consent']))                           back_with_error('Please tick the Privacy Policy box.', $old);
 
-// Slow down repeat sending from the same browser (one message per 30 seconds).
 if (time() - ($_SESSION['contact_last'] ?? 0) < 30) {
     back_with_error('Please wait a few seconds before sending another message.', $old);
 }
@@ -60,7 +53,7 @@ try {
 }
 
 $_SESSION['contact_last'] = time();
-$_SESSION['message_sent'] = true;        // lets message-sent.php know it was reached properly
+$_SESSION['message_sent'] = true;
 unset($_SESSION['contact_token'], $_SESSION['contact_old'], $_SESSION['contact_error']);
 
 header('Location: ../costumer/message-sent.php');

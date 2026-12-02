@@ -1,14 +1,12 @@
-// Get the category radio buttons, product cards, and empty-state message.
 const categoryFilters = document.querySelectorAll('input[name="menu-category"]');
 const menuItems = document.querySelectorAll(".menu-item[data-category]");
 const emptyState = document.querySelector("#menu-empty-state");
 
-// Reapply the filter whenever a different category is selected.
+// Category filter
 categoryFilters.forEach((filter) => {
     filter.addEventListener("change", () => {
         let visibleCount = 0;
 
-        // Show every item for "all"; otherwise, match the selected category.
         menuItems.forEach((item) => {
             const isVisible = filter.value === "all" || item.dataset.category === filter.value;
             item.classList.toggle("d-none", !isVisible);
@@ -18,12 +16,11 @@ categoryFilters.forEach((filter) => {
             }
         });
 
-        // Show a message when no items match the selected category.
         emptyState.hidden = visibleCount > 0;
     });
 });
 
-// Show the back-to-top link after the visitor scrolls down the page.
+// Back to top
 const backToTop = document.querySelector(".back-to-top");
 
 if (backToTop) {
@@ -97,6 +94,7 @@ passwordToggles.forEach((toggle) => {
 });
 
 // --- Customer accounts ---
+
 const AUTH_URL = "../include/customer-auth.php";
 
 async function sendAuth(data) {
@@ -108,7 +106,7 @@ async function sendAuth(data) {
     return response.json();
 }
 
-// Send a sign-in or create-account form, then open the menu if it works.
+// Sign-in form
 function connectAuthForm(form, action, nextPage, extra = {}) {
     if (!(form instanceof HTMLFormElement)) return;
     const status = form.querySelector(".signin-status");
@@ -168,7 +166,7 @@ if (resetForm instanceof HTMLFormElement) {
     connectAuthForm(resetForm, "reset", "index.php?reset=1", { token });
 }
 
-// Message shown on the sign-in page after a password change.
+// Password changed message
 const signinNotice = document.querySelector("#signin-status");
 
 if (signinNotice && new URLSearchParams(window.location.search).has("reset")) {
@@ -176,7 +174,7 @@ if (signinNotice && new URLSearchParams(window.location.search).has("reset")) {
     signinNotice.hidden = false;
 }
 
-// When signed in, the header "Sign-in" button becomes "Sign out".
+// Sign-in and sign-out link
 const signInLinks = document.querySelectorAll("a.sign-in-btn");
 
 if (signInLinks.length) {
@@ -197,7 +195,7 @@ if (signInLinks.length) {
         .catch(() => {});
 }
 
-// Click a menu photo to see the whole picture
+// Menu photo preview
 document.addEventListener("click", (event) => {
     const photo = event.target.closest("img.card-img-top.menu");
     if (!photo) return;
@@ -218,6 +216,7 @@ document.addEventListener("click", (event) => {
 });
 
 // --- Add to Order ---
+
 let cart = [];
 
 document.getElementById("menu-items")?.addEventListener("click", (e) => {
@@ -266,7 +265,7 @@ function renderOrder() {
     totalEl.textContent = `₱${total.toFixed(2)}`;
 }
 
-// --- Order again (sent here from My Orders) ---
+// Order again
 const reorderData = document.querySelector("#reorder-data");
 
 if (reorderData) {
@@ -280,11 +279,11 @@ if (reorderData) {
         note.textContent = skippedNote || "Some items from that order are not available now, so they were not added.";
         document.querySelector(".order-summary").after(note);
     }
-    // Refreshing the page should not add the old order again.
     history.replaceState(null, "", "menu.php");
 }
 
 // --- Place Order ---
+
 document.querySelector(".place-order-btn")?.addEventListener("click", (event) => {
     const orderButton = event.currentTarget;
     if (cart.length === 0) {
@@ -302,7 +301,7 @@ document.querySelector(".place-order-btn")?.addEventListener("click", (event) =>
         return;
     }
 
-    orderButton.disabled = true;   // prevents a double order from a double click
+    orderButton.disabled = true;
 
     fetch("../include/place_order.php", {
         method: "POST",
@@ -325,6 +324,7 @@ document.querySelector(".place-order-btn")?.addEventListener("click", (event) =>
 });
 
 // --- My Orders status filter ---
+
 const orderFilters = document.querySelectorAll('input[name="order-status"]');
 
 orderFilters.forEach((filter) => {

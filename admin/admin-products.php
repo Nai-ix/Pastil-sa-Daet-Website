@@ -182,7 +182,7 @@ $products = $pdo->query("
                             <td>
                                 <?= htmlspecialchars($prod['name']) ?>
                                 <?php $tags = array_filter([
-                                    $prod['is_favorite'] ? '★ Favorite' : '',
+                                    $prod['is_favorite'] ? 'Favorite' : '',
                                     $prod['is_best_seller'] ? 'Best seller' : '',
                                     $prod['is_daily_promo'] ? 'Daily promo' : '',
                                 ]); ?>
@@ -191,7 +191,7 @@ $products = $pdo->query("
                                 <?php endif; ?>
                             </td>
                             <td class="d-none d-sm-table-cell muted">
-                                <?= htmlspecialchars($prod['category'] ?? '—') ?>
+                                <?= htmlspecialchars($prod['category'] ?? '-') ?>
                             </td>
                             <td>&#8369;<?= number_format((float)$prod['price'], 2) ?></td>
                             <td>

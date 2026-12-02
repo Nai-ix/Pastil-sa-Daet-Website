@@ -64,7 +64,7 @@
             </div>
         </section>
 
-        <!-- Order status, items, progress, and pick-up details -->
+        <!-- Order details -->
         <section class="py-5">
             <div class="container">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">

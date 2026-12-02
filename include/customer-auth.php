@@ -1,5 +1,5 @@
 <?php
-// Customer sign-in: create account, sign in, sign out, and  status.
+// Customer sign-in
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -87,12 +87,10 @@ try {
         $is_local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
         if (!$mail && !$is_local) reply(false, 'Password reset email is not set up yet.');
 
-        // The reply is the same whether or not the account exists.
         $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ? AND role = 'customer'");
         $stmt->execute([$identity[1]]);
         $user = $stmt->fetch();
 
-        // Checked for everyone, so a missing table doesn't reveal which emails exist.
         $recent = $pdo->prepare('SELECT 1 FROM password_resets WHERE user_id = ? AND created_at > ?');
         $recent->execute([$user['id'] ?? 0, date('Y-m-d H:i:s', time() - 120)]);
 
@@ -102,7 +100,6 @@ try {
                 ->execute([$user['id'], hash('sha256', $token),
                            date('Y-m-d H:i:s', time() + 1800), date('Y-m-d H:i:s')]);
 
-            // The address comes from settings, never from the browser's request.
             $base = rtrim($mail['app_url'] ?? 'http://localhost/Pastil%20sa%20Daet', '/');
             $link = "$base/costumer/reset-password.html?token=$token";
 
@@ -111,7 +108,6 @@ try {
                     "Use this link to reset your Pastil sa Daet password:\n$link\n\n"
                     . "It expires in 30 minutes. If you did not ask for this, ignore this email.");
             } else {
-                // Testing on your own computer only: the link goes to the PHP error log.
                 error_log("Password reset link (local testing): $link");
             }
         }

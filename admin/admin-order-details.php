@@ -139,13 +139,13 @@ $current_index = $order ? array_search($order['status'], $step_keys, true) : fal
             <div class="admin-card p-4">
                 <h5>Order not found</h5>
                 <p class="mb-3 text-muted">This order doesn't exist or was removed.</p>
-                <a href="admin-orders.php" class="btn-outline-pill btn-pill-md text-decoration-none">← Back to orders</a>
+                <a href="admin-orders.php" class="btn-outline-pill btn-pill-md text-decoration-none">Back to orders</a>
             </div>
 
         <?php else: ?>
 
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                <a href="admin-orders.php" class="btn-outline-pill btn-pill-sm text-decoration-none">← Back to orders</a>
+                <a href="admin-orders.php" class="btn-outline-pill btn-pill-sm text-decoration-none">Back to orders</a>
 
                 <span class="badge-status <?= $badge_class[$order['status']] ?? '' ?>">
                     <?= htmlspecialchars($status_map[$order['status']] ?? $order['status']) ?>
@@ -259,10 +259,10 @@ $current_index = $order ? array_search($order['status'], $step_keys, true) : fal
                             </div>
 
                             <div class="small text-muted">Mobile number</div>
-                            <div class="mb-2"><?= htmlspecialchars($order['customer_phone'] ?: '—') ?></div>
+                            <div class="mb-2"><?= htmlspecialchars($order['customer_phone'] ?: '-') ?></div>
 
                             <div class="small text-muted">Email</div>
-                            <div class="mb-3"><?= htmlspecialchars($order['account_email'] ?: '—') ?></div>
+                            <div class="mb-3"><?= htmlspecialchars($order['account_email'] ?: '-') ?></div>
 
                             <?php if ($order['account_id']): ?>
                                 <a href="admin-customers.php" class="btn-outline-pill btn-pill-sm text-decoration-none">View customer</a>

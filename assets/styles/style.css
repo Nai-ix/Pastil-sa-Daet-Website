@@ -756,7 +756,7 @@ img.icon{
   width: auto; margin: 0; padding-inline: 24px; text-decoration: none;
 }
 
-/* Footer: light text so it can be read on the dark background */
+/* Footer */
 footer .text-grey,
 footer a.footer-link{
   color: #D1D5DB;

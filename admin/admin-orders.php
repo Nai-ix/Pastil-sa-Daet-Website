@@ -53,9 +53,9 @@ foreach ($stmt->fetchAll() as $row) {
         'db_id'      => (int)$row['id'],
         'id'         => $row['order_number'],
         'customer'   => $row['customer_name'],
-        'items'      => $row['items'] ?? '—',
+        'items'      => $row['items'] ?? '-',
         'service'    => ucfirst($row['service_type']),
-        // Saved as 13:05; shown as 1:05 PM.
+
         'pickup'     => preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $row['pickup_time']) ? date('g:i A', strtotime($row['pickup_time'])) : $row['pickup_time'],
         'total'      => '₱' . number_format((float)$row['total_amount'], 2),
         'status_key' => $row['status'],
@@ -145,7 +145,6 @@ $orders = $visible;
                             </td>
                             <td>
                                 <?php if (in_array($o['status_key'], ['new', 'preparing'], true)): ?>
-                                    <!-- Uses the same status update as the order details page -->
                                     <form method="post" action="admin-order-details.php?id=<?= $o['db_id'] ?>" class="m-0">
                                         <input type="hidden" name="action" value="advance">
                                         <button type="submit" class="btn-table-action is-lime">

@@ -1,5 +1,5 @@
 <?php
-    // Which nav link is highlighted, and the "You're on ..." label, for each page.
+    // Active nav link
     $nav_pages = [
         'home.php'        => ['home',    'Home'],
         'menu.php'        => ['menu',    'Menu & Order'],
@@ -16,7 +16,7 @@
     $on_orders = $nav_label === 'My Orders';
 ?>
 <?php
-    // Search box: keep what was searched while on the menu page.
+    // Search box
     if (!function_exists('e')) {
         function e($text): string { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
     }
@@ -34,7 +34,7 @@
                 <img src="../assets/images/icon.jpg" alt="Logo"
                     class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
 
-            <!-- Compact search shown beside the brand on mobile. -->
+            <!-- Mobile search -->
             <form class="search-bar mobile-header-search d-lg-none" role="search" method="get" action="menu.php">
                 <span class="material-symbols-outlined search-icon">search</span>
                 <input class="form-control search-input" type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search" aria-label="Search menu">
@@ -51,7 +51,7 @@
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
                 aria-labelledby="offcanvasNavbarLabel">
 
-                <!-- Offcanvas header with brand, mobile search, and close control -->
+                <!-- Offcanvas header -->
                 <div class="offcanvas-header border-bottom mx-3 p-0">
                     <a class="navbar-brand fs-3 text-dark fw-bold" href="home.php">
                         <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50"
@@ -64,7 +64,7 @@
                             aria-label="Search menu">
                     </form>
 
-                    <!-- Close the offcanvas panel -->
+                    <!-- Close button -->
                     <button type="button" class="btn-close border border-2 border-dark" data-bs-dismiss="offcanvas"
                         aria-label="Close"></button>
 

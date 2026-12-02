@@ -10,7 +10,7 @@ require_once __DIR__ . '/../db/pastil_db.php';
 function friendly_date(?string $datetime, string $today, bool $relative = true): string
 {
     if (!$datetime) {
-        return '—';
+        return '-';
     }
     $day       = substr($datetime, 0, 10);
     $yesterday = date('Y-m-d', strtotime($today . ' -1 day'));
@@ -207,7 +207,7 @@ $stats = [
                                     <?php endif; ?>
                                 </div>
                             </td>
-                            <td class="d-none d-md-table-cell"><?= htmlspecialchars($c['email'] ?: $c['phone'] ?: '—') ?></td>
+                            <td class="d-none d-md-table-cell"><?= htmlspecialchars($c['email'] ?: $c['phone'] ?: '-') ?></td>
                             <td><?= (int)$c['total_orders'] ?></td>
                             <td class="d-none d-sm-table-cell"><?= friendly_date($c['last_seen'], $today) ?></td>
                             <td class="d-none d-lg-table-cell"><?= friendly_date($c['joined'], $today, false) ?></td>
@@ -255,7 +255,7 @@ $stats = [
                         <?php foreach ($visitors as $v): ?>
                         <tr>
                             <td><?= $v['user_id'] ? htmlspecialchars($v['name'] ?: 'Customer') : 'Guest' ?></td>
-                            <td class="d-none d-md-table-cell"><?= htmlspecialchars($v['pages'] ?: '—') ?></td>
+                            <td class="d-none d-md-table-cell"><?= htmlspecialchars($v['pages'] ?: '-') ?></td>
                             <td class="d-none d-sm-table-cell"><?= htmlspecialchars($v['device']) ?></td>
                             <td><?= time_ago((int)$v['seconds_ago']) ?></td>
                             <td><?= $v['user_id'] ? 'Yes' : 'No' ?></td>

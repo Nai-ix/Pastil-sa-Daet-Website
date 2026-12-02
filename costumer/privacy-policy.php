@@ -46,7 +46,7 @@
                 <p class="text-grey small mb-4">Last updated: December 2, 2026</p>
 
                 <div class="row g-4 g-lg-5 align-items-start">
-                    <!-- On this page (table of contents) -->
+                    <!-- Table of contents -->
                     <aside class="col-12 col-lg-3" aria-labelledby="policy-toc-heading">
                         <div class="card bg-whitegreen border-0 rounded-4 p-3 p-md-4">
                             <h2 id="policy-toc-heading" class="h6 fw-bold mb-3">On this page</h2>
@@ -154,7 +154,7 @@
     </main>
 
     <!-- Site footer -->
-    <?php include '../include/footer-costumer.php'; ?><!-- Fixed link to return to the top of the page -->
+    <?php include '../include/footer-costumer.php'; ?>
    <a href="#top" class="back-to-top redbutton btn fw-bold px-3 py-2 rounded-5 text-decoration-none d-none" aria-label="Back to top">Back to top</a>
 
    <!-- =========================================== -->

@@ -15,7 +15,7 @@
                                 ORDER BY p.id DESC
                             ")->fetchAll();
 
-    // Search box (?q=...): match the name, description or category.
+    // Menu search
     $q = mb_substr(trim((string)($_GET['q'] ?? '')), 0, 60);
     $shown = $products;
     if ($q !== '') {
@@ -27,7 +27,7 @@
         }));
     }
 
-    // "Add" buttons on the Home page open the menu with that item in the order.
+    // Add from Home
     $reorder = null;
     $add_id = filter_input(INPUT_GET, 'add', FILTER_VALIDATE_INT);
     if ($add_id) {
@@ -40,7 +40,7 @@
         }
     }
 
-    // "Order again" from My Orders: only the signed-in customer's own order.
+    // Order again
     $reorder_id = filter_input(INPUT_GET, 'reorder', FILTER_VALIDATE_INT);
     if ($reorder_id && !empty($_SESSION['user_id'])) {
         $stmt = $pdo->prepare('SELECT i.quantity, p.id, p.name, p.price, p.is_available
@@ -56,7 +56,6 @@
                     $reorder['skipped']++;
                     continue;
                 }
-                // Today's price, not the price on the old order.
                 $reorder['items'][] = ['id' => (string)$row['id'], 'name' => $row['name'],
                                        'price' => (float)$row['price'], 'qty' => min(99, (int)$row['quantity'])];
             }
@@ -119,7 +118,7 @@
                             </p>
                         <?php endif; ?>
 
-                        <!-- Category radio buttons are read by script.js. -->
+                        <!-- Category filter -->
                         <fieldset class="mb-3">
                             <legend class="visually-hidden">Filter menu by category</legend>
                             <div class="d-flex flex-wrap gap-2" role="group" aria-label="Menu categories">
@@ -139,7 +138,7 @@
                                 <label class="btn greenbutton-filter rounded-pill px-3 fw-bold" for="category-add-ons">Add-ons</label>
                             </div>
                         </fieldset>
-                        <!-- Product list: each data-category must match a filter value above. -->
+                        <!-- Product list -->
                         <div class="row g-3" id="menu-items">
                             <?php foreach ($shown as $product): ?>
                                 <div class="menu-item col-12 col-md-6" data-category="<?= htmlspecialchars(strtolower($product['category'])) ?>">
@@ -178,14 +177,14 @@
                         </div>
                     </div>
 
-                    <!-- Order form layout based on the supplied menu mockup. -->
+                    <!-- Order form -->
                     <aside class="col-12 col-lg-4 order-panel" aria-labelledby="order-heading">
                         <form class="card order-form p-3 p-md-4" action="#">
                             <h2 id="order-heading" class="order-title fw-bold mb-3">Your order</h2>
                             <section class="order-summary mb-3" aria-label="Order items">
                                 <p class="text-grey mb-0">No items yet.</p>   
                             </section>   
-                            <!-- Radio buttons let the customer choose a service type. -->
+                            <!-- Service type -->
                             <fieldset class="mb-3">
                                 <legend class="h6 fw-bold">Service</legend>
                                 <div class="d-flex flex-wrap gap-2">

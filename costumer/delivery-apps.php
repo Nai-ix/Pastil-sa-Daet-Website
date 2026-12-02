@@ -38,7 +38,7 @@
             </div>
         </section>
 
-        <!-- Partner delivery app cards and pick-up fallback -->
+        <!-- Delivery partner -->
         <section class="py-5">
             <div class="container">
                 <div class="row g-4 mb-4 justify-content-center">
