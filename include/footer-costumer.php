@@ -13,7 +13,7 @@
             <!-- Links -->
             <div class="col-lg-7">
                 <div class="row">
-                    <ul class="col-12 col-sm-4">
+                    <ul class="col-12 col-md-6 col-xxl-4">
                         <li>
                             <p class="text-primary m-0 fw-bold">Contact</p>
                         </li>
@@ -37,14 +37,14 @@
                             </a>
                         </li>
                     </ul>
-                    <ul class="col-6 col-sm-4">
+                    <ul class="col-6 col-md-3 col-xxl-4">
                         <li><p class="text-primary m-0 fw-bold">Explore</p></li>
                         <li><a href="home.php" class="footer-link text-grey">Home</a></li>
                         <li><a href="menu.php" class="footer-link text-grey">Menu &amp; Order</a></li>
                         <li><a href="about.html" class="footer-link text-grey">About us</a></li>
                         <li><a href="news-promos.php" class="footer-link text-grey">News &amp; Promos</a></li>
                     </ul>
-                    <ul class="col-6 col-sm-4">
+                    <ul class="col-6 col-md-3 col-xxl-4">
                         <li><p class="text-primary m-0 fw-bold">Help</p></li>
                         <li><a href="contact.php" class="footer-link text-grey">Contact</a></li>
                         <li><a href="faq.php" class="footer-link text-grey">FAQ</a></li>
