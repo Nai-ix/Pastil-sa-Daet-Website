@@ -18,16 +18,23 @@
                             <p class="text-primary m-0 fw-bold">Contact</p>
                         </li>
                         <li>
-                            <img src="../assets/images/social.png" alt="Social Media" class="social-icons">
-                            <a href="https://www.facebook.com/messages/t/100070679665906" class="footer-link text-grey">Pastil sa Daet CNSC Branch</a>
+                            <a href="https://www.facebook.com/messages/t/100070679665906" class="footer-link text-grey">
+                                <img src="../assets/images/social.png" alt="Social Media" class="social-icons">
+                                Pastil sa Daet CNSC Branch
+                            </a>
                         </li>
                         <li>
-                            <img src="../assets/images/phone.png" alt="Phone" class="social-icons">
-                            <a href="tel:09083428205" class="footer-link text-grey">09083428205</a>
+                            <a href="tel:09083428205" class="footer-link text-grey">
+                                <img src="../assets/images/phone.png" alt="Phone" class="social-icons">
+                                09083428205
+                            </a>
                         </li>
                         <li>
-                            <img src="../assets/images/message.png" alt="Email" class="social-icons">
-                            <a href="mailto:ericocta2424@gmail.com" class="footer-link text-grey">ericocta2424@gmail.com</a>
+                            
+                            <a href="mailto:ericocta2424@gmail.com" class="footer-link text-grey">
+                                <img src="../assets/images/message.png" alt="Email" class="social-icons">
+                                ericocta2424@gmail.com
+                            </a>
                         </li>
                     </ul>
                     <ul class="col-6 col-sm-4">

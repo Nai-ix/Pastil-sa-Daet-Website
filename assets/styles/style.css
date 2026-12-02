@@ -764,3 +764,8 @@ footer a.footer-link{
 footer a.footer-link:hover{
   color: #FFFFFF;
 }
+
+.social-icons {
+  width: 20px;
+  height: 20px;
+}
