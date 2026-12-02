@@ -1,4 +1,5 @@
 <?php
+    //Terminal: D:\xampp\php\php.exe tools\set-admin-password.php ; for changing username and passord of admin.
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
