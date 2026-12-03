@@ -9,6 +9,9 @@
     $back  = empty($_SESSION['user_id']) ? 'menu.php' : 'myorders.php';
     $back_label = empty($_SESSION['user_id']) ? 'Back to menu' : 'Back to My Orders';
 
+    $service   = $order['service_type'] ?? '';
+    $statuses  = for_service($statuses, $service);
+    $steps     = for_service($steps, $service);
     $status    = $order['status'] ?? '';
     $active    = in_array($status, ['new', 'preparing', 'ready'], true);
     $step_keys = array_keys($steps);
@@ -124,16 +127,16 @@
                         </article>
                     </div>
 
-                    <!-- Pick-up details & actions -->
+                    <!-- Pick-up or dine-in details & actions -->
                     <aside class="col-12 col-lg-5">
                         <article class="card">
                             <div class="card-body p-3 p-md-4">
-                                <h2 class="h5 fw-bold mb-3">Pick-up details</h2>
+                                <h2 class="h5 fw-bold mb-3"><?= $service === 'dine-in' ? 'Dine-in details' : 'Pick-up details' ?></h2>
                                 <dl class="row mb-4 small">
                                     <dt class="col-5 text-grey fw-normal mb-2">Service</dt>
                                     <dd class="col-7 fw-bold mb-2"><?= e(ucfirst($order['service_type'])) ?></dd>
 
-                                    <dt class="col-5 text-grey fw-normal mb-2">Pick-up time</dt>
+                                    <dt class="col-5 text-grey fw-normal mb-2"><?= time_label($service) ?></dt>
                                     <dd class="col-7 fw-bold mb-2"><?= e(pickup_label($order['pickup_time'])) ?></dd>
 
                                     <dt class="col-5 text-grey fw-normal mb-2">Name</dt>

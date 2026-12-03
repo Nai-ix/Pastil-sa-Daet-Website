@@ -32,6 +32,12 @@ if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $pickupTime)) fail('Choose a pick
 $serviceMap = ['takeout' => 'take-out', 'dine-in' => 'dine-in'];
 $service = $serviceMap[$text('service')] ?? 'take-out';
 
+if ($service === 'dine-in') {
+    $guests = filter_var($input['guests'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 20]]);
+    if (!$guests) fail('Enter the number of guests (1 to 20).');
+    $pickupTime = date('g:i A', strtotime($pickupTime)) . ', ' . $guests . ($guests === 1 ? ' guest' : ' guests');
+}
+
 $items = $input['items'] ?? null;
 if (!is_array($items) || !$items || count($items) > 50) fail('Your order is empty or too large.');
 

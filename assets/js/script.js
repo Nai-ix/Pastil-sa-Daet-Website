@@ -251,6 +251,7 @@ function renderOrder() {
     if (cart.length === 0) {
         summary.innerHTML = '<p class="text-grey mb-0">No items yet.</p>';
         totalEl.textContent = "₱0.00";
+        updateOrderBar();
         return;
     }
 
@@ -263,6 +264,28 @@ function renderOrder() {
 
     const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     totalEl.textContent = `₱${total.toFixed(2)}`;
+    updateOrderBar();
+}
+
+// Order bar
+const orderBar = document.querySelector(".order-bar");
+const orderPanel = document.querySelector(".order-panel");
+let orderPanelVisible = false;
+
+function updateOrderBar() {
+    if (!orderBar) return;
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    orderBar.querySelector(".order-bar-count").textContent = count + (count === 1 ? " item" : " items");
+    orderBar.querySelector(".order-bar-total").textContent = `₱${total.toFixed(2)}`;
+    orderBar.hidden = count === 0 || orderPanelVisible;
+}
+
+if (orderBar && orderPanel && "IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+        orderPanelVisible = entries[0].isIntersecting;
+        updateOrderBar();
+    }).observe(orderPanel);
 }
 
 // Order again
@@ -282,6 +305,22 @@ if (reorderData) {
     history.replaceState(null, "", "menu.php");
 }
 
+// --- Service type ---
+
+const timeLabel = document.getElementById("time-label");
+const guestsField = document.getElementById("guests-field");
+
+function updateService() {
+    const checked = document.querySelector('input[name="service"]:checked');
+    if (!checked || !timeLabel || !guestsField) return;
+    const dineIn = checked.value === "dine-in";
+    timeLabel.textContent = dineIn ? "Arrival time" : "Pick-up time";
+    guestsField.hidden = !dineIn;
+}
+
+document.querySelectorAll('input[name="service"]').forEach(radio => radio.addEventListener("change", updateService));
+updateService();
+
 // --- Place Order ---
 
 document.querySelector(".place-order-btn")?.addEventListener("click", (event) => {
@@ -296,8 +335,15 @@ document.querySelector(".place-order-btn")?.addEventListener("click", (event) =>
     const pickupTime = document.getElementById("pick-up-time").value;
     const service = document.querySelector('input[name="service"]:checked').value;
 
+    const guests = parseInt(document.getElementById("guests")?.value, 10);
+
     if (!name || !mobile || !pickupTime) {
         alert("Please fill in all fields.");
+        return;
+    }
+
+    if (service === "dine-in" && !(guests >= 1 && guests <= 20)) {
+        alert("Enter the number of guests (1 to 20).");
         return;
     }
 
@@ -306,7 +352,7 @@ document.querySelector(".place-order-btn")?.addEventListener("click", (event) =>
     fetch("../include/place_order.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: cart, name, mobile, pickup_time: pickupTime, service })
+        body: JSON.stringify({ items: cart, name, mobile, pickup_time: pickupTime, service, guests })
     })   
     .then(res => res.json())
     .then(data => {

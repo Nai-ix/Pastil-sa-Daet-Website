@@ -101,6 +101,8 @@
                 <?php foreach ($orders as $order):
                     $status = $order['status'];
                     $active = in_array($status, ['new', 'preparing', 'ready'], true);
+                    $order_statuses = for_service($statuses, $order['service_type']);
+                    $order_steps    = for_service($steps, $order['service_type']);
                 ?>
                     <div class="order-record col-12" data-order-status="<?= e($status) ?>">
                         <article class="card">
@@ -110,7 +112,7 @@
                                         <h2 class="h5 fw-bold mb-1">Order #<?= e($order['order_number']) ?></h2>
                                         <p class="text-grey small mb-0"><?= e(placed_label((int)$order['placed'])) ?></p>
                                     </div>
-                                    <span class="badge rounded-pill <?= $active ? 'bg-secondary' : 'bg-body-secondary' ?> text-dark"><?= e($statuses[$status] ?? $status) ?></span>
+                                    <span class="badge rounded-pill <?= $active ? 'bg-secondary' : 'bg-body-secondary' ?> text-dark"><?= e($order_statuses[$status] ?? $status) ?></span>
                                 </div>
 
                                 <div class="row g-3 py-3">
@@ -125,7 +127,7 @@
                                         <span><?= e(ucfirst($order['service_type'])) ?></span>
                                     </div>
                                     <div class="col-6 col-lg-3">
-                                        <span class="d-block text-grey small">Pick-up time</span>
+                                        <span class="d-block text-grey small"><?= time_label($order['service_type']) ?></span>
                                         <span><?= e(pickup_label($order['pickup_time'])) ?></span>
                                     </div>
                                     <div class="col-6 col-lg-3">
@@ -136,9 +138,9 @@
 
                                 <?php if ($active): ?>
                                     <ol class="row g-2 mb-3 p-0 list-unstyled" aria-label="Order progress">
-                                        <?php foreach ($steps as $step => $label):
-                                            $position = array_search($step, array_keys($steps), true);
-                                            $now      = array_search($status, array_keys($steps), true);
+                                        <?php foreach ($order_steps as $step => $label):
+                                            $position = array_search($step, array_keys($order_steps), true);
+                                            $now      = array_search($status, array_keys($order_steps), true);
                                             $look     = $position === $now ? 'border-dark bg-secondary text-dark fw-bold'
                                                       : ($position < $now ? 'bg-body-secondary' : 'text-grey');
                                         ?>

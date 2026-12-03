@@ -270,10 +270,7 @@ $current_index = $order ? array_search($order['status'], $step_keys, true) : fal
                         </div>
 
                         <div class="admin-card">
-                            <h2 class="panel-title mb-3">Pick-up</h2>
-
-                            <div class="small text-muted">Service</div>
-                            <div class="mb-2"><?= htmlspecialchars(ucfirst($order['service_type'] ?? 'take-out')) ?></div>
+                            <h2 class="panel-title mb-3"><?= htmlspecialchars(ucfirst($order['service_type'] ?? 'take-out')) ?></h2>
 
                             <div class="small text-muted">Pick-up time</div>
                             <div class="mb-2">

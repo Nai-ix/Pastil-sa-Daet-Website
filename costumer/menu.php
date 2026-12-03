@@ -208,8 +208,14 @@
                                 <input class="form-control" type="tel" id="mobile-num" name="mobile" placeholder="09XX XXX XXXX" autocomplete="tel" required>
                             </div>
                             <div class="mb-3">
-                                <label for="pick-up-time" class="form-label fw-bold">Pick-up time</label>
+                                <label for="pick-up-time" class="form-label fw-bold" id="time-label">Pick-up time</label>
                                 <input class="form-control" type="time" id="pick-up-time" name="pickup-time" value="12:30" required>
+                            </div>
+                            <!-- Dine-in only -->
+                            <div class="mb-3" id="guests-field" hidden>
+                                <label for="guests" class="form-label fw-bold">Number of guests</label>
+                                <input class="form-control" type="number" id="guests" name="guests" min="1" max="20" value="2" inputmode="numeric">
+                                <div class="form-text">We will set a table for your group at your arrival time.</div>
                             </div>
                             <div class="order-total d-flex justify-content-between align-items-center mb-3">
                                 <span>Total</span>
@@ -230,6 +236,13 @@
     <?php endif; ?>
 
     <!-- Site footer -->
+    <!-- Order bar (phones and tablets) -->
+    <a href="#order-heading" class="order-bar d-lg-none" hidden>
+        <span class="order-bar-count"></span>
+        <span class="order-bar-total"></span>
+        <span class="order-bar-action">View order</span>
+    </a>
+
     <?php include '../include/footer-costumer.php'; ?>
 
    <!-- =========================================== -->

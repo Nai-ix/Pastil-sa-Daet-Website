@@ -5,6 +5,15 @@ $statuses = ['new' => 'Order placed', 'preparing' => 'Preparing', 'ready' => 'Re
              'completed' => 'Completed', 'cancelled' => 'Cancelled'];
 $steps    = ['new' => 'Order placed', 'preparing' => 'Preparing', 'ready' => 'Ready for pick-up', 'completed' => 'Picked up'];
 
+function for_service(array $labels, string $service): array {
+    if ($service !== 'dine-in') return $labels;
+    return str_replace(['Ready for pick-up', 'Picked up'], ['Ready to serve', 'Served'], $labels);
+}
+
+function time_label(string $service): string {
+    return $service === 'dine-in' ? 'Arrival time' : 'Pick-up time';
+}
+
 function e($text): string { return htmlspecialchars((string)$text, ENT_QUOTES, 'UTF-8'); }
 function peso($amount): string { return '₱' . number_format((float)$amount, 2); }
 

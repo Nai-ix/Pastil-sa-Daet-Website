@@ -769,3 +769,39 @@ footer a.footer-link:hover{
   width: 20px;
   height: 20px;
 }
+
+/* Order bar */
+.order-bar{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem 1.25rem;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.order-bar[hidden]{
+  display: none;
+}
+
+.order-bar-total{
+  margin-right: auto;
+}
+
+.order-bar-action{
+  background-color: #ffffff;
+  color: #b91c1c;
+  border-radius: 2rem;
+  padding: .3rem 1rem;
+}
+
+.order-bar:not([hidden]) ~ .back-to-top{
+  bottom: 4.5rem;
+}

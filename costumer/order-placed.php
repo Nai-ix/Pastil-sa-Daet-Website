@@ -48,7 +48,7 @@
                         <div class="signin-card text-center">
                             <span class="badge oasbadge bg-secondary text-dark rounded-circle fs-5 mb-3" aria-hidden="true">✓</span>
                             <h1 id="order-placed-title" class="h3 fw-bold mb-2">Order placed</h1>
-                            <p class="text-grey mb-4">Thank you, <?= e($order['customer_name']) ?>! Your order #<?= e($order['order_number']) ?> is placed. We'll have it ready at your pick-up time.</p>
+                            <p class="text-grey mb-4">Thank you, <?= e($order['customer_name']) ?>! Your order #<?= e($order['order_number']) ?> is placed. <?= $order['service_type'] === 'dine-in' ? "We'll have your table and order ready when you arrive." : "We'll have it ready at your pick-up time." ?></p>
 
                             <div class="bg-whitegreen rounded-3 p-3 text-start mb-4 small">
                                 <div class="d-flex justify-content-between mb-1">
@@ -56,7 +56,7 @@
                                     <span class="fw-bold"><?= e(ucfirst($order['service_type'])) ?></span>
                                 </div>
                                 <div class="d-flex justify-content-between mb-1">
-                                    <span class="text-grey">Pick-up time</span>
+                                    <span class="text-grey"><?= time_label($order['service_type']) ?></span>
                                     <span class="fw-bold"><?= e(pickup_label($order['pickup_time'])) ?></span>
                                 </div>
                                 <div class="d-flex justify-content-between">
