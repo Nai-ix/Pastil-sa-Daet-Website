@@ -190,7 +190,6 @@
                             <p class="signin-status" id="signin-status" role="status" aria-live="polite" hidden></p>
                             <a class="signin-guest" href="home.php">Continue as guest</a>
                             <p class="signin-secondary-link">New to Pastil sa Daet? <a class="signin-text-link" href="createAccount.html">Create account</a></p>
-                            <p class="signin-secondary-link signin-staff-link">Staff? <a class="signin-text-link" href="../admin-login.php">Admin sign in</a></p>
                         </form>
                     </div>
 
