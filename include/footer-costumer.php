@@ -39,7 +39,7 @@
                     </ul>
                     <ul class="col-6 col-md-3 col-xxl-4">
                         <li><p class="text-primary m-0 fw-bold">Explore</p></li>
-                        <li><a href="home.php" class="footer-link text-grey">Home</a></li>
+                        <li><a href="index.php" class="footer-link text-grey">Home</a></li>
                         <li><a href="menu.php" class="footer-link text-grey">Menu &amp; Order</a></li>
                         <li><a href="about.html" class="footer-link text-grey">About us</a></li>
                         <li><a href="news-promos.php" class="footer-link text-grey">News &amp; Promos</a></li>

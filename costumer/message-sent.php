@@ -45,7 +45,7 @@
                             <p class="text-grey mb-4">Thanks for reaching out. We'll reply to your email or mobile number soon.</p>
 
                             <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
-                                <a href="home.php" class="btn redbutton rounded-pill fw-bold px-4">Back to home</a>
+                                <a href="index.php" class="btn redbutton rounded-pill fw-bold px-4">Back to home</a>
                                 <a href="menu.php" class="btn greenbutton vfmenu rounded-pill fw-bold px-4">Menu &amp; Order</a>
                             </div>
                         </div>

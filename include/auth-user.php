@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (empty($_SESSION['user_logged_in'])) {
-    header("Location: ../costumer/index.php");
+    header("Location: ../costumer/sign-in.php");
     exit;
 }
 

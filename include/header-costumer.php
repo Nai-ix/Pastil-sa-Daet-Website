@@ -1,7 +1,7 @@
 <?php
     // Active nav link
     $nav_pages = [
-        'home.php'        => ['home',    'Home'],
+        'index.php'        => ['home',    'Home'],
         'menu.php'        => ['menu',    'Menu & Order'],
         'about.html'      => ['about',   'About us'],
         'contact.php'    => ['contact', 'Contact'],
@@ -30,7 +30,7 @@
     <nav class="navbar navbar-expand-lg navbar-light ">
         <div class="container">
             <!-- Brand logo and name -->
-            <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="home.php">
+            <a class="navbar-brand brand-name text-dark fw-bold me-xl-5" href="index.php">
                 <img src="../assets/images/icon.jpg" alt="Logo"
                     class="me-2 icon d-inline-block align-text-center ">Pastil sa Daet</a>
 
@@ -53,7 +53,7 @@
 
                 <!-- Offcanvas header -->
                 <div class="offcanvas-header border-bottom mx-3 p-0">
-                    <a class="navbar-brand fs-3 text-dark fw-bold" href="home.php">
+                    <a class="navbar-brand fs-3 text-dark fw-bold" href="index.php">
                         <img src="../assets/images/icon.jpg" alt="Logo" width="50" height="50"
                             class="d-inline-block align-text-center">Pastil sa Daet</a>
 
@@ -85,7 +85,7 @@
                     <ul class="navbar-nav justify-content-center align-items-stretch">
                         <li class="nav-item d-flex flex-column">
                             <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $nav_active === 'home' ? 'active ' : '' ?>text-grey"
-                                <?= $nav_active === 'home' ? 'aria-current="page"' : '' ?> href="home.php">Home</a>
+                                <?= $nav_active === 'home' ? 'aria-current="page"' : '' ?> href="index.php">Home</a>
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link text-nowrap my-lg-0 my-sm-2 px-3 py-1 btn <?= $nav_active === 'menu' ? 'active' : '' ?> text-grey"
@@ -111,7 +111,7 @@
                             <input class="form-control search-input " type="search" name="q" maxlength="60" value="<?= e($search_q) ?>" placeholder="Search"
                                 aria-label="Search the menu">
                         </form>
-                        <a href="index.php"
+                        <a href="sign-in.php"
                             class="nav-link sign-in-btn text-nowrap text-black btn fw-bold my-lg-0 my-2 px-3 py-1 rounded-5 text-decoration-none ">Sign-in</a>
                         <a href="myorders.php"
                             class="redbutton myorder-btn text-nowrap btn fw-bold px-4 py-1 rounded-5 text-decoration-none  ">My

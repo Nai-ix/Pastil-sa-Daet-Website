@@ -76,7 +76,7 @@
                     <h2 class="h5 fw-bold">Sign in to see your orders</h2>
                     <p class="text-grey">Orders you place while signed in will appear here.</p>
                     <div class="d-flex flex-wrap justify-content-center gap-2">
-                        <a href="index.php" class="btn greenbutton vfmenu rounded-pill px-4">Sign in</a>
+                        <a href="sign-in.php" class="btn greenbutton vfmenu rounded-pill px-4">Sign in</a>
                         <a href="menu.php" class="btn greenbutton rounded-pill px-4">View the menu</a>
                     </div>
                 </div>

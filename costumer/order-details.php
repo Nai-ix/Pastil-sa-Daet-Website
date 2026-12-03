@@ -50,7 +50,7 @@
             <div class="container text-center">
                 <h1 class="h3 fw-bold mb-2">Order not found</h1>
                 <p class="text-grey mb-4">We couldn't find that order. If it's yours, sign in and open it from My Orders.</p>
-                <a href="index.php" class="btn greenbutton vfmenu rounded-pill px-4">Sign in</a>
+                <a href="sign-in.php" class="btn greenbutton vfmenu rounded-pill px-4">Sign in</a>
                 <a href="menu.php" class="btn greenbutton rounded-pill px-4">Back to menu</a>
             </div>
         </section>

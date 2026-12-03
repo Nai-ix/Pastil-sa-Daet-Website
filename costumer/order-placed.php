@@ -66,7 +66,7 @@
                             </div>
 
                             <?php if (!$signed_in): ?>
-                                <p class="text-grey small mb-3">Tip: <a href="index.php" class="text-danger text-decoration-underline">sign in</a> next time to keep all your orders in My Orders.</p>
+                                <p class="text-grey small mb-3">Tip: <a href="sign-in.php" class="text-danger text-decoration-underline">sign in</a> next time to keep all your orders in My Orders.</p>
                             <?php endif; ?>
 
                             <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">

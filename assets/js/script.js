@@ -163,7 +163,7 @@ if (resetForm instanceof HTMLFormElement) {
     };
     newPassword.addEventListener("input", checkMatch);
     repeatPassword.addEventListener("input", checkMatch);
-    connectAuthForm(resetForm, "reset", "index.php?reset=1", { token });
+    connectAuthForm(resetForm, "reset", "sign-in.php?reset=1", { token });
 }
 
 // Password changed message
@@ -188,7 +188,7 @@ if (signInLinks.length) {
                 link.addEventListener("click", async (event) => {
                     event.preventDefault();
                     await sendAuth({ action: "logout" });
-                    window.location.href = "home.php";
+                    window.location.href = "index.php";
                 });
             });
         })

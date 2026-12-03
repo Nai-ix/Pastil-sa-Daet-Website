@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </script>
             </div>
             <button type="submit" class="btn-login">Sign in</button>
-            <a href="costumer/home.php" class="redline text-center d-block pt-3">Back to website</a>
+            <a href="costumer/index.php" class="redline text-center d-block pt-3">Back to website</a>
         </form>
     </div>
 </div>
