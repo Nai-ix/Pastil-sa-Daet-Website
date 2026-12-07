@@ -10,25 +10,25 @@ A website for **Pastil sa Daet**, a local food business in Daet, Camarines Norte
 
 ```text
 .
-├── index.php                  # Redirects to the customer-facing site
-├── costumer/                  # PHP customer-facing application
-├── admin/                     # PHP admin dashboard and management pages
-├── admin-login.php
+├── admin-login.php            # Admin sign-in entry point
+├── admin/                     # Admin dashboard and management pages
+├── assets/
+│   ├── bootstrap/
+│   ├── images/
+│   ├── js/
+│   └── styles/
+├── config/                    # Local database and example mail settings
+├── costumer/                  # Customer-facing PHP pages (directory name as-is)
+├── db/                        # Database schema and initial data
 ├── include/                   # Shared PHP auth, mail, order, and layout helpers
-├── config/
-│   ├── db.php                 # Database connection settings
-│   └── mail.example.php       # Example mail settings
-├── db/
-│   └── pastil_db.sql          # Database schema and initial data
-├── assets/                    # Shared styles, scripts, images, and Bootstrap files
 ├── scss/                      # Bootstrap theme source
-├── tools/
-│   └── set-admin-password.php # Creates local admin credentials
+├── tools/                     # Local setup utilities
+├── .htaccess                  # Enables PHP processing for .html pages
 ├── package.json
 └── README.md
 ```
 
-The root `index.php` redirects to `costumer/index.php`. The customer-facing pages and backend features are part of the PHP application.
+The customer site starts at `costumer/index.php`; there is no root `index.php` redirect. The folder is named `costumer` in the repository, so keep that spelling in local URLs and links.
 
 ## Pages and Features
 
@@ -38,7 +38,7 @@ The `costumer/` directory includes the home page, menu, sign-in and account page
 
 - HTML, CSS, and vanilla JavaScript
 - PHP with MySQL/MariaDB
-- Bootstrap 5.3.8, Sass, PostCSS, and Autoprefixer
+- Bootstrap 5 (customer pages use the local themed styles; admin pages load Bootstrap 5.3.3 from jsDelivr), Sass, PostCSS, and Autoprefixer
 - Database schema and initial data in `db/pastil_db.sql`
 
 ## Getting Started
@@ -51,11 +51,16 @@ The `costumer/` directory includes the home page, menu, sign-in and account page
 4. Import `db/pastil_db.sql` using a database tool such as phpMyAdmin.
    - **Warning:** The SQL file contains `DROP TABLE IF EXISTS` statements. Importing it into an existing `pastil_db` will replace those tables and their data.
 5. Set the local database connection values in `config/db.php`. Do not commit credentials.
-6. Open `http://localhost/Pastil-sa-Daet-Website/` in your browser. The root redirects to the customer-facing site. Adjust the URL if you use a different project folder or local server.
+6. Open `http://localhost/Pastil-sa-Daet-Website/costumer/` for the customer site. Adjust the URL if you use a different project folder or local server.
+7. Open `http://localhost/Pastil-sa-Daet-Website/admin-login.php` for the admin sign-in page.
 
-To enable email features, configure a local `config/mail.php` using `config/mail.example.php` as a reference. Keep real mail credentials private.
+To enable email features, configure a local `config/mail.php` using `config/mail.example.php` as a reference and enable PHP's cURL extension for SMTP. Keep real mail credentials private. Admin pages load Bootstrap from jsDelivr, so those pages also need an internet connection to load the framework.
 
 To create or change the admin login, run `php tools/set-admin-password.php` from the project root using your local PHP CLI. For XAMPP on Windows, the PHP executable is commonly at `D:\xampp\php\php.exe`. The script saves credentials to `config/admin.php`, which should remain private.
+
+### Deployment
+
+This application requires a PHP-capable web server and a MySQL/MariaDB database. GitHub Pages only hosts static files and cannot run the PHP pages or database-backed features; use a PHP/MySQL hosting provider for a live deployment.
 
 ### Build custom CSS (optional)
 
@@ -85,6 +90,6 @@ npm run build:css
 ## Notes
 
 - Customer-facing pages in `costumer/` use shared PHP layout and backend helpers from `include/`.
-- `config/mail.php` and `config/admin.php` are ignored by Git. Keep credentials and generated admin settings out of commits.
+- Keep credentials in local configuration files and generated admin settings out of commits.
 - Some business details and delivery partner links are still placeholders and need confirmation.
-- `.htaccess` enables PHP processing for the customer-facing `.html` pages that contain PHP code.
+- `.htaccess` is required when using Apache to process PHP code inside customer-facing `.html` pages.
