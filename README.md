@@ -1,93 +1,66 @@
 # Pastil sa Daet Website
 
-A web project for **Pastil sa Daet**, a local food business in Daet, Camarines Norte. This repository contains the **complete frontend/static website** (all 17 pages). A backend will be added in future updates.
+A website for **Pastil sa Daet**, a local food business in Daet, Camarines Norte. This repository contains the original static frontend and the merged PHP/MySQL customer and admin application.
 
 ## Project Status
 
-🟡 **Frontend Complete** – All 17 pages are built and all navigation links are wired up. Backend integration is the next phase.
-
-## Project Overview
-
-The goal of this project is to build a website where customers can learn about Pastil sa Daet, browse the menu, and place orders online. The current version covers the full UI — from account creation and sign-in to ordering, order tracking, promotions, and support pages.
+🟡 **Frontend and backend are in the repository.** The static HTML pages remain available, while the PHP application in `costumer/` loads menu and other data from MySQL. The admin pages are in `admin/`. Configure a local PHP/MySQL environment and test the application before deployment.
 
 ## Project Structure
 
 ```text
 .
-├── index.html
-├── pages/
-│   ├── account/       # Sign-in, registration, and password reset
-│   ├── info/          # About, contact, FAQ, and policy pages
-│   └── orders/        # Menu, order history, and order states
-├── assets/
-│   ├── css/           # Shared styles and generated Bootstrap styles
-│   ├── images/
-│   ├── js/
-│   └── vendor/
-│       └── bootstrap/
-├── scss/              # Bootstrap theme source
+├── index.html                 # Original static frontend entry point
+├── pages/                     # Original 17-page static frontend
+├── costumer/                  # PHP customer-facing application
+├── admin/                     # PHP admin dashboard and management pages
+├── admin-login.php
+├── include/                   # Shared PHP auth, mail, order, and layout helpers
+├── config/
+│   ├── db.php                 # Database connection settings
+│   └── mail.example.php       # Example mail settings
+├── db/
+│   └── pastil_db.sql          # Database schema and initial data
+├── assets/                    # Shared styles, scripts, images, and Bootstrap files
+├── scss/                      # Bootstrap theme source
+├── tools/
+│   └── set-admin-password.php # Creates local admin credentials
 ├── package.json
 └── README.md
 ```
 
-`index.html` stays at the repository root as the GitHub Pages entry point. Internal links use relative paths so the site also works when published from a repository subpath.
+The static website starts at the root `index.html`. The PHP application starts at `costumer/index.php`; use this entry point to try the database-backed site.
 
-## Pages
+## Pages and Features
 
-### Core Pages
-| File | Page | Description |
-|------|------|-------------|
-| `index.html` | Home | Landing page with featured items and delivery partner links |
-| `pages/orders/menu.html` | Menu & Order | Filterable menu with order summary panel |
-| `pages/info/about.html` | About Us | Story and information about Pastil sa Daet |
-| `pages/info/contact.html` | Contact | Contact form with business info |
-| `pages/account/signin.html` | Sign In | User sign-in with forgot-password link |
-| `pages/account/createAccount.html` | Create Account | New user registration form |
-| `pages/orders/myorders.html` | My Orders | Order history with filter tabs and order detail links |
-| `pages/info/privacypolicy.html` | Privacy Policy | Full 10-section policy with table of contents |
-
-### Additional Pages
-| File | Page | Description |
-|------|------|-------------|
-| `pages/info/faq.html` | FAQ | Filterable accordion FAQ by category |
-| `pages/info/newspromos.html` | News & Promos | Filterable card grid for news and promotions |
-| `pages/account/forgotpassword.html` | Forgot Password | Password reset request form |
-| `pages/orders/orderdetails.html` | Order Details | Individual order view with 4-step progress tracker |
-| `pages/orders/deliveryapps.html` | Delivery Apps | Delivery partner links and pick-up fallback info |
-| `pages/orders/orderplaced.html` | Order Placed | Order confirmation screen |
-| `pages/info/messagesent.html` | Message Sent | Contact form submission confirmation |
-| `pages/account/accountcreated.html` | Account Created | Welcome screen after successful registration |
-| `pages/account/resetlinksent.html` | Reset Link Sent | Email confirmation screen after password reset request |
+The original static pages are under `pages/` and include account, information, and order screens. The PHP customer application in `costumer/` includes the home page, menu, sign-in, contact, order history and details, and related customer pages. The `admin/` directory contains dashboard and management pages for products, orders, customers, messages, and gallery items.
 
 ## Tech Stack
 
-**Frontend (current):**
-- HTML5, CSS3, JavaScript (Vanilla)
-- Bootstrap 5.3.8
-- Sass + PostCSS / Autoprefixer
-- Custom CSS → `assets/css/style.css`
-- Compiled Bootstrap overrides → `assets/css/bootstrap-custom-prefixed.css`
-- JS → `assets/js/script.js` (uses a reusable `setupRadioFilter()` helper for all category filter UIs)
-
-**Planned:**
-- Backend (Node.js / Express or PHP)
-- Database (MySQL or SQLite)
-- User authentication & session management
-- Dynamic menu, cart, and order management
-- Admin / staff dashboard
+- HTML, CSS, and vanilla JavaScript
+- PHP with MySQL/MariaDB
+- Bootstrap 5.3.8, Sass, PostCSS, and Autoprefixer
+- Database schema and initial data in `db/pastil_db.sql`
 
 ## Getting Started
 
-### View the Website
+### Run the PHP application locally
 
-1. Clone or download this repository.
-2. Open `index.html` in your browser, or publish the repository root with GitHub Pages.
+1. Install a local PHP/MySQL environment such as XAMPP, with Apache and MySQL/MariaDB.
+2. Place the repository in the local web server's document root (for example, `htdocs` in XAMPP).
+3. Start Apache and MySQL.
+4. Import `db/pastil_db.sql` using a database tool such as phpMyAdmin.
+   - **Warning:** The SQL file contains `DROP TABLE IF EXISTS` statements. Importing it into an existing `pastil_db` will replace those tables and their data.
+5. Set the local database connection values in `config/db.php`. Do not commit credentials.
+6. Open `http://localhost/Pastil-sa-Daet-Website/costumer/index.php` in your browser. Adjust the URL if you use a different project folder or local server.
 
-No server setup is required — this is a static frontend project.
+To enable email features, configure a local `config/mail.php` using `config/mail.example.php` as a reference. Keep real mail credentials private.
 
-### Build Custom CSS (Optional)
+To create or change the admin login, run `php tools/set-admin-password.php` from the project root using your local PHP CLI. For XAMPP on Windows, the PHP executable is commonly at `D:\xampp\php\php.exe`. The script saves credentials to `config/admin.php`, which should remain private.
 
-If you modify any SCSS files, regenerate the CSS with:
+### Build custom CSS (optional)
+
+If you modify SCSS files, run:
 
 ```bash
 npm install
@@ -96,29 +69,25 @@ npm run build:css
 
 ## Roadmap
 
-### ✅ Done
-- All 17 frontend pages built
-- All navigation and footer links wired up
-- Reusable JS radio-filter system (`setupRadioFilter`)
-- Privacy Policy with anchored table of contents
-- FAQ with category filtering
-- News & Promos with category filtering
-- Confirmation screens (order placed, message sent, account created, reset link sent)
+### Included in the repository
 
-### 🔲 Up Next
-- [ ] Cart logic — `Add` buttons update order summary via `localStorage`
-- [ ] Backend integration (auth, orders, menu data)
-- [ ] Database for users, orders, and menu items
-- [ ] Dynamic menu and order management
-- [ ] Admin / staff dashboard
-- [ ] Real food photos (replace `assets/images/photoplaceholder.png`)
-- [ ] Fill in business details (address, hours, phone, email)
-- [ ] Confirm delivery partner names and URLs for `deliveryapps.html`
-- [ ] Deployment
+- Original 17-page static frontend
+- PHP customer-facing pages and shared backend helpers
+- MySQL schema and initial data
+- Admin login and dashboard/management pages
+- Menu filtering and customer order-related pages
+
+### Remaining
+
+- Configure and verify the customer and admin flows in a local PHP/MySQL environment
+- Confirm business details and delivery partner names/URLs
+- Replace remaining placeholder food images and content
+- Test email configuration and production deployment
 
 ## Notes
 
-- **No backend yet** — all forms use `event.preventDefault()` and show a client-side status message.
-- **Intentional placeholders:** delivery partner links in `pages/orders/deliveryapps.html` use `href="#"` (real URLs not confirmed); staff/admin sign-in link in `pages/account/signin.html` uses `href="#"` (no admin page yet); business info (address, hours, phone, email) are placeholder text across several pages.
-- Shared layout (header, footer, navbar) is repeated across all pages — keep them consistent when updating.
-- CSS rule: `@media` queries are always placed at the bottom of `assets/css/style.css`.
+- The static pages in `pages/` and the PHP application in `costumer/` coexist; the root `index.html` is not the PHP application's entry point.
+- `config/mail.php` and `config/admin.php` are ignored by Git. Keep credentials and generated admin settings out of commits.
+- Some business details and delivery partner links are still placeholders and need confirmation.
+- Shared PHP helpers are in `include/`. Shared page layout is also repeated across the static HTML pages; keep those versions consistent when editing them.
+- In `assets/css/style.css`, `@media` queries are kept at the bottom of the file.
