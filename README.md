@@ -1,17 +1,16 @@
 # Pastil sa Daet Website
 
-A website for **Pastil sa Daet**, a local food business in Daet, Camarines Norte. This repository contains the original static frontend and the merged PHP/MySQL customer and admin application.
+A website for **Pastil sa Daet**, a local food business in Daet, Camarines Norte. This repository contains the PHP/MySQL customer-facing site and admin application.
 
 ## Project Status
 
-🟡 **Frontend and backend are in the repository.** The static HTML pages remain available, while the PHP application in `costumer/` loads menu and other data from MySQL. The admin pages are in `admin/`. Configure a local PHP/MySQL environment and test the application before deployment.
+🟡 **PHP/MySQL application.** The customer-facing site and admin application are integrated. Configure a local PHP/MySQL environment and verify the flows before deployment.
 
 ## Project Structure
 
 ```text
 .
-├── index.html                 # Original static frontend entry point
-├── pages/                     # Original 17-page static frontend
+├── index.php                  # Redirects to the customer-facing site
 ├── costumer/                  # PHP customer-facing application
 ├── admin/                     # PHP admin dashboard and management pages
 ├── admin-login.php
@@ -29,11 +28,11 @@ A website for **Pastil sa Daet**, a local food business in Daet, Camarines Norte
 └── README.md
 ```
 
-The static website starts at the root `index.html`. The PHP application starts at `costumer/index.php`; use this entry point to try the database-backed site.
+The root `index.php` redirects to `costumer/index.php`. The customer-facing pages and backend features are part of the PHP application.
 
 ## Pages and Features
 
-The original static pages are under `pages/` and include account, information, and order screens. The PHP customer application in `costumer/` includes the home page, menu, sign-in, contact, order history and details, and related customer pages. The `admin/` directory contains dashboard and management pages for products, orders, customers, messages, and gallery items.
+The `costumer/` directory includes the home page, menu, sign-in and account pages, contact, order history and details, and related customer pages. The `admin/` directory contains dashboard and management pages for products, orders, customers, messages, and gallery items.
 
 ## Tech Stack
 
@@ -52,7 +51,7 @@ The original static pages are under `pages/` and include account, information, a
 4. Import `db/pastil_db.sql` using a database tool such as phpMyAdmin.
    - **Warning:** The SQL file contains `DROP TABLE IF EXISTS` statements. Importing it into an existing `pastil_db` will replace those tables and their data.
 5. Set the local database connection values in `config/db.php`. Do not commit credentials.
-6. Open `http://localhost/Pastil-sa-Daet-Website/costumer/index.php` in your browser. Adjust the URL if you use a different project folder or local server.
+6. Open `http://localhost/Pastil-sa-Daet-Website/` in your browser. The root redirects to the customer-facing site. Adjust the URL if you use a different project folder or local server.
 
 To enable email features, configure a local `config/mail.php` using `config/mail.example.php` as a reference. Keep real mail credentials private.
 
@@ -71,7 +70,6 @@ npm run build:css
 
 ### Included in the repository
 
-- Original 17-page static frontend
 - PHP customer-facing pages and shared backend helpers
 - MySQL schema and initial data
 - Admin login and dashboard/management pages
@@ -86,8 +84,7 @@ npm run build:css
 
 ## Notes
 
-- The static pages in `pages/` and the PHP application in `costumer/` coexist; the root `index.html` is not the PHP application's entry point.
+- Customer-facing pages in `costumer/` use shared PHP layout and backend helpers from `include/`.
 - `config/mail.php` and `config/admin.php` are ignored by Git. Keep credentials and generated admin settings out of commits.
 - Some business details and delivery partner links are still placeholders and need confirmation.
-- Shared PHP helpers are in `include/`. Shared page layout is also repeated across the static HTML pages; keep those versions consistent when editing them.
-- In `assets/css/style.css`, `@media` queries are kept at the bottom of the file.
+- `.htaccess` enables PHP processing for the customer-facing `.html` pages that contain PHP code.

@@ -7,6 +7,7 @@
     }
     unset($_SESSION['message_sent']);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
