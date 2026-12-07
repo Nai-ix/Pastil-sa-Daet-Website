@@ -9,6 +9,6 @@
     "sass": "^1.106.1"
   },
     "scripts": {
-    "build:css": "sass --load-path=node_modules scss/custom.scss assets/css/bootstrap-custom.css && postcss assets/css/bootstrap-custom.css --use autoprefixer -o assets/css/bootstrap-custom-prefixed.css"
+    "build:css": "sass --load-path=node_modules scss/custom.scss assets/styles/bootstrap-custom.css && postcss assets/styles/bootstrap-custom.css --use autoprefixer -o assets/styles/bootstrap-custom-prefixed.css"
   }
 }
